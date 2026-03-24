@@ -1,0 +1,312 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+\setstretch{1.15}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+
+\newcommand{\T}{\leq_T}
+\newcommand{\strictT}{<_T}
+
+\title{What Is Intelligence?\\A Computability-Theoretic Research Program from Turing's Relative Uncomputability}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper proposes a computability-theoretic framework for one structural aspect of intelligence in the age of AI. Its starting point is that AI remains computation, so strong claims about artificial intelligence implicitly rely on some view of intelligence as mechanizable. But in Turing's sense, computation is reduction to finitely specifiable, local, rule-governed steps. The difficulty is that the specification of those steps repeatedly reappears at a higher level. Turing's theory of oracle machines and relative computability provides the right formal language for this phenomenon. A fixed computational layer may be represented by an oracle $A$, with its solvable tasks given by the sets Turing reducible to $A$. Relative uncomputability then implies that each fixed layer has a principled boundary, marked canonically by the jump $A'$. The paper proposes that progressive re-specification across layers should be modeled by a historically extended limiting process rather than by a single static oracle. The result is a framework in which mechanization is local to a fixed layer, while intelligence is approached through progressive re-specification across layers.
+\end{abstract}
+
+\section{Introduction}
+
+The central tension of this paper is simple to state. Artificial intelligence is still computation. If AI exhibits intelligence-like performance, then at least some aspects of intelligence appear to be mechanizable. But in the Church--Turing sense, to say that a process is computable is to say something much stronger: that it can, in principle, be reduced to elementary rule-governed operations requiring no fresh insight at the level of execution.
+
+That reductionist force is often obscured in ordinary discussion. Turing's analysis began from the idealized activity of a human computer proceeding step by step according to explicit rules. In that setting, the question ``Is intelligence computable?'' is not merely whether machines can perform impressive tasks. It is whether the relevant aspect of intelligence can be reduced to a fixed stock of finitely specifiable rules.
+
+The difficulty is that rules do not write themselves. Once a lower layer of activity is formalized and mechanized, the problem reappears at the level of specification, revision, interpretation, and reframing. Modern AI makes this structure easier to see. Systems can now write code, search over strategies, and propose decompositions; but objectives still have to be fixed, prompts revised, outputs evaluated, and failures interpreted. The problem moves upward.
+
+This suggests that the right formal object is not a single machine in isolation, but a relation between layers of computation. The present paper therefore stays within classical computability theory and asks whether oracle machines and relative computability can be used to formalize this layered phenomenon. The proposal is to distinguish between local mechanization within a fixed computational layer and progressive re-specification across increasingly strong layers.
+
+The paper is deliberately narrow in scope. It is not a contribution to philosophy of mind, cognitive science, AI benchmarking, or complexity theory. Its purpose is to formulate the problem in the strongest available classical language: Turing machines, oracle machines, relative computability, Turing reducibility, jump, and limit computation. The interpretive claim comes later: if this formal picture is right, then one important aspect of intelligence is better modeled by progressive re-specification across layers than by closure inside any one fixed layer.
+
+This also helps explain the paper's relation to Turing himself. Turing formalized computation and introduced the machinery of relative computability, and he clearly took seriously the possibility of machine intelligence. But he did not produce a formal theory of intelligence comparable to his theory of computation. One plausible reason is historical: he did not live to see the layered development of computing in its later form, including programming languages, compilers, large software stacks, and AI systems that themselves generate code, plans, and revisions. The present proposal can therefore be read not as a departure from Turing's framework, but as an attempt to use conceptual resources already present in it to address a historical development that became fully visible only later.
+
+\section{Relative Computability and Fixed Layers}
+
+Turing's oracle machine is the natural starting point because it expresses a fundamental fact often hidden in contemporary discussions: computational power is always relative to a background of available information or specification. Ordinary Turing computability is simply the special case in which the background oracle is empty. More generally, if a machine has access to an oracle $A$, then the tasks it can solve are exactly the sets reducible to $A$.
+
+This matters here because mechanization is never absolute. What becomes routine at one stage of mathematical or technical development may depend on an accumulated stock of symbolic resources, conventions, encodings, libraries, languages, and methods that did not exist at an earlier stage. Oracle computation provides the cleanest abstract way to represent such a fixed layer.
+
+\begin{definition}
+For sets $A,B \subseteq \mathbb{N}$, we write $B \T A$ if there exists an oracle Turing machine that computes the characteristic function of $B$ when given oracle access to $A$. We write $B \strictT A$ if $B \T A$ but $A \not\T B$.
+\end{definition}
+
+\begin{definition}
+Given an oracle $A$, the \emph{Turing jump} $A'$ is the halting problem relative to $A$:
+\[
+A' = \{ e \in \mathbb{N} : \Phi_e^A(e)\downarrow \}.
+\]
+\end{definition}
+
+\begin{theorem}[Classical jump theorem]
+For every set $A$, one has $A \strictT A'$.
+\end{theorem}
+
+\begin{remark}
+The jump theorem is the basic formal expression of relative uncomputability. No matter how strong a fixed layer may be, there is a canonical way to define a task beyond it.
+\end{remark}
+
+\begin{definition}
+A set $B$ is \emph{limit-computable relative to $A$} if there exists an $A$-computable function $g(x,s)$ such that for every $x$ the limit
+\[
+\lim_{s \to \infty} g(x,s)
+\]
+exists and equals the characteristic function of $B$ at $x$.
+\end{definition}
+
+\begin{theorem}[Relative limit lemma, classical]
+For every oracle $A$ and every set $B$, one has $B \T A'$ if and only if $B$ is limit-computable relative to $A$.
+\end{theorem}
+
+\begin{remark}
+This theorem is crucial for the present project. It gives a precise bridge between two vocabularies:
+\begin{itemize}[leftmargin=1.5em]
+    \item oracle ascent via $A'$,
+    \item and revision or stabilization through a limiting process over time.
+\end{itemize}
+If a meta-level process is represented as repeated revision that eventually stabilizes, then the correct classical object is not ordinary $A$-computability but $A'$-computability.
+\end{remark}
+
+\begin{definition}
+A \emph{fixed computational layer} is a chosen oracle $A$, understood up to Turing degree. The tasks mechanically solvable at that layer are the sets $B$ with $B \T A$.
+\end{definition}
+
+\begin{definition}
+A task is \emph{locally mechanized at layer $A$} if it is computable by an oracle machine with oracle $A$. The class of such tasks is
+\[
+\mathcal{C}(A) = \{ B : B \T A \}.
+\]
+\end{definition}
+
+This formalizes the sense in which mechanization is always relative to a background of already-available rules, encodings, abstractions, and informational resources. A machine never computes in a vacuum. Even ordinary computation is simply the special case $A = \emptyset$.
+
+\begin{proposition}[Local closure]
+For every oracle $A$, the class $\mathcal{C}(A)$ is closed under ordinary oracle-machine composition. In particular, if $B \T A$ and $C \T B$, then $C \T A$.
+\end{proposition}
+
+\begin{proposition}[Local incompleteness]
+For every oracle $A$, there exists a set not in $\mathcal{C}(A)$. In fact, $A' \notin \mathcal{C}(A)$.
+\end{proposition}
+
+\begin{remark}
+Taken together, these two propositions give the first structural thesis of the paper:
+\begin{itemize}[leftmargin=1.5em]
+    \item inside a fixed layer, mechanization closes locally;
+    \item but each fixed layer has a precise relative boundary.
+\end{itemize}
+This is the first formal version of the claim that reduction can succeed locally without exhausting the global phenomenon.
+\end{remark}
+
+\section{From Fixed Layers to Progressive Re-Specification}
+
+Once one adopts this picture, the real question is no longer whether a given task is computable relative to one fixed layer. The deeper question is how new layers arise. The intuitive phenomenon is familiar:
+\begin{itemize}[leftmargin=1.5em]
+    \item a lower-level procedure is formalized,
+    \item then a higher-level procedure selects or revises it,
+    \item then a still higher-level process evaluates the revision,
+    \item and so on.
+\end{itemize}
+
+Historically, computation has repeatedly advanced in precisely this way. Activities once carried out directly by people become routinized and encoded. That encoding then becomes the object of higher-level design. New languages, compilers, libraries, and systems absorb what was previously external. Yet the need for specification does not vanish. It is displaced upward. To formalize this phenomenon one needs a model of ascent across layers rather than closure within one layer.
+
+\begin{definition}
+A \emph{progressive computational sequence} is a sequence of oracles $(A_s)_{s \in \mathbb{N}}$ such that
+\[
+A_s \T A_{s+1}
+\]
+for all $s$.
+\end{definition}
+
+\begin{definition}
+A progressive sequence $(A_s)$ is \emph{strict} if $A_s \strictT A_{s+1}$ for all $s$.
+\end{definition}
+
+\begin{definition}
+A progressive sequence $(A_s)$ is \emph{jump-realizing} if
+\[
+A_s' \T A_{s+1}
+\]
+for all $s$.
+\end{definition}
+
+The jump-realizing condition says that each new layer is at least strong enough to settle the relative halting problems generated by the previous layer. This is a natural formal idealization of meta-level correction: the next layer can answer some of the very questions that were undecidable from inside the last one.
+
+\begin{proposition}[Stagewise escape]
+Let $(A_s)$ be jump-realizing. Then for every stage $s$, there exists a set $B_s$ such that $B_s \T A_{s+1}$ but $B_s \not\T A_s$.
+\end{proposition}
+
+\begin{proof}
+Take $B_s = A_s'$. By hypothesis, $A_s' \T A_{s+1}$. By the jump theorem, $A_s' \not\T A_s$.
+\end{proof}
+
+\begin{remark}
+This proposition gives a clean formal version of the idea that each successful mechanization leaves behind a new frontier. The next layer does not merely do the same thing faster or at greater scale; it can settle questions that were uncomputable relative to the previous layer.
+\end{remark}
+
+\section{Limit Processes and the Meaning of ``Oracle-Like''}
+
+At this point the notion of a limiting process becomes essential. The paper should not say that a single human being is literally an oracle in Turing's original sense. That would be too strong and too crude. The more careful proposal is that humanity, viewed historically, behaves \emph{oracle-like} relative to fixed layers because it repeatedly supplies new stable specifications that were not computable within the previous layer.
+
+That is why the language of limiting process is useful.
+
+\begin{definition}
+A \emph{re-specification process over $A$} is a family of $A$-computable approximations $g(x,s)$ whose pointwise limit, when it exists, determines the stabilized outcome of a higher-level revision process.
+\end{definition}
+
+By the relative limit lemma, such stabilized outcomes are exactly the $A'$-computable sets. So a one-step shift from execution to stable revision naturally corresponds to passing from $A$ to $A'$.
+
+This suggests the following interpretation:
+\begin{itemize}[leftmargin=1.5em]
+    \item a fixed computational layer corresponds to one oracle $A$;
+    \item revision, correction, and stabilization over that layer correspond naturally to $A'$;
+    \item iterated meta-levels correspond to iterated jumps $A'', A''', \dots$;
+    \item an open historical process is better modeled by a sequence $(A_s)$ than by one frozen oracle.
+\end{itemize}
+
+\section{Historical Oracle Processes}
+
+The intended theoretical move can now be stated more sharply. The point is not to claim that one individual mind stands outside computation. The point is to model the historically extended role by which new layers of effective procedure are repeatedly generated.
+
+\begin{definition}
+A \emph{historical oracle process} is a strict progressive sequence $(H_s)_{s \in \mathbb{N}}$ of computational layers intended to model historically accumulated capacities for specification, correction, abstraction, and reframing.
+\end{definition}
+
+\begin{definition}
+A historical oracle process is \emph{jump-realizing} if each stage eventually supplies resources strong enough to decide at least some questions uncomputable at the previous stage.
+\end{definition}
+
+On this formulation, the claim is not that one human at one moment transcends computability. The claim is instead:
+\begin{quote}
+At any fixed stage $H_s$, some tasks may already be mechanized and therefore computable relative to $H_s$. But the historical process $(H_s)$ is not adequately represented by any one fixed layer, because each stage can generate a new relative boundary and later stages can cross it.
+\end{quote}
+
+Interpreted in relation to human inquiry, design, correction, and reframing, this suggests a more disciplined claim than either ``humans are uncomputable'' or ``humans are just computable.'' The sharper thesis is:
+\begin{quote}
+Mechanization is local to a fixed layer, while intelligence is better modeled through progressive re-specification across layers.
+\end{quote}
+
+\section{Why Modern AI Fits the Framework}
+
+Modern AI systems do not remove the need for this picture. They make the structure easier to see.
+
+When AI writes code, suggests decompositions, or evaluates candidates, some previously external activity becomes internal to a newly mechanized layer. But the surrounding activities persist:
+\begin{itemize}[leftmargin=1.5em]
+    \item choosing objectives,
+    \item revising prompts,
+    \item interpreting failures,
+    \item selecting abstractions,
+    \item deciding what counts as success,
+    \item and reframing the task itself.
+\end{itemize}
+
+Formally, the claim is not that AI never increases computational power. The claim is that once a new level is absorbed into a fixed system, the same question reappears at the next meta-level. Hence the relevant object is not one machine but a tower of relative layers.
+
+\section{Program of Results}
+
+The framework above suggests a concrete program of formal results. Some of the following are essentially classical once the definitions are in place; others should be read as targets for a later theorem-proof version of the paper.
+
+\begin{theorem}[Potential Theorem 1: local closure versus escape]
+For every fixed computational layer $A$, the class $\mathcal{C}(A)$ is locally closed under oracle computation, but there exists a canonically associated task, namely $A'$, that is not solvable within that same layer.
+\end{theorem}
+
+\noindent\textit{Status.} Essentially classical.
+
+\noindent\textit{Role in the paper.} This would formalize the distinction between successful mechanization at one level and the persistence of a higher-level boundary.
+
+\begin{theorem}[Potential Theorem 2: revision corresponds to the jump]
+If meta-level correction over a layer $A$ is modeled as an $A$-computable process of repeated revision that converges pointwise, then every stabilized outcome is computable in $A'$. Conversely, every $A'$-computable set can be represented by such a convergent revision process.
+\end{theorem}
+
+\noindent\textit{Status.} Essentially classical, provided the intended notion of revision is exactly limit-computability relative to $A$.
+
+\noindent\textit{Role in the paper.} This theorem would identify the right classical object for limiting re-specification.
+
+\begin{theorem}[Potential Theorem 3: iterated meta-levels yield iterated jumps]
+Suppose stage-$n$ re-specification is defined by $n$ nested levels of stable revision over a base oracle $A$. Then the resulting task class coincides, up to Turing equivalence, with computation relative to the $n$th jump $A^{(n)}$.
+\end{theorem}
+
+\noindent\textit{Status.} Likely provable, but only after the notion of ``nested stable revision'' is defined with real care.
+
+\noindent\textit{Role in the paper.} This would convert the informal talk of ``higher meta-levels'' into a standard hierarchy from computability theory.
+
+\begin{theorem}[Potential Theorem 4: no finite stage captures a strict historical oracle process]
+Let $(H_s)$ be a strict jump-realizing historical oracle process. Then for every stage $s$ there exists a task solvable at some later stage but not solvable at stage $s$. Hence no finite stage $H_s$ captures the full process.
+\end{theorem}
+
+\noindent\textit{Status.} Likely provable from the present abstract setup, though its broader significance depends heavily on how the historical oracle process is interpreted.
+
+\noindent\textit{Role in the paper.} This theorem would formalize the claim that the historical process cannot be identified with any one frozen snapshot of its own development.
+
+\begin{theorem}[Potential Theorem 5: internal self-modification is degree-bounded]
+Fix an oracle $A$. Let $F$ be an $A$-computable total function on indices of $A$-oracle Turing machines, and let $(e_s)_{s \in \mathbb{N}}$ be the sequence defined by
+\[
+e_{s+1}=F(e_s).
+\]
+Then for every finite stage $s$, the task computed by the machine with index $e_s$ is in $\mathcal{C}(A)$. Hence finite internal self-modification driven by an $A$-computable index-update rule never leaves the $A$-degree. In particular, no such finite stage computes $A'$.
+\end{theorem}
+
+\noindent\textit{Status.} Likely provable and much more concrete than the earlier formulation. In this form the result should be close to a closure argument about $A$-computable transformations of indices.
+
+\noindent\textit{Role in the paper.} This theorem isolates one precise sense in which ``self-improvement'' can remain computationally internal to a fixed layer. To cross beyond the $A$-degree, one needs not merely iteration or self-modification, but access to genuinely stronger information or a limiting process of the sort captured in Theorem 2.
+
+\begin{conjecture}[Potential Conjecture 6: open-ended progression requires externalized ascent]
+Any mathematically adequate model of open-ended intelligence must be represented not by a single fixed oracle but by a nonstationary sequence of layers whose relative power is unbounded in the relevant hierarchy.
+\end{conjecture}
+
+\noindent\textit{Status.} Research-level and presently speculative.
+
+\noindent\textit{Role in the paper.} This is the broad conceptual thesis: intelligence, at the level of history rather than snapshot, is better modeled by structured ascent than by closure inside one machine.
+
+\medskip
+
+\noindent A useful summary is therefore:
+\begin{itemize}[leftmargin=1.5em]
+    \item Theorems 1 and 2 are classical or near-classical once the framework is fixed.
+    \item Theorems 3 and 4 look like realistic formal targets.
+    \item Theorem 5 is delicate because the modeling choices matter.
+    \item Conjecture 6 should be presented as a research thesis rather than a routine theorem.
+\end{itemize}
+
+\section{Next Formal Steps}
+
+Several notions still need sharpening before the paper can become a full theorem-proof manuscript.
+\begin{itemize}[leftmargin=1.5em]
+    \item What exactly counts as a ``task'' in the intelligence setting: a set of naturals, a partial function, a problem class, or a family of specification acts?
+    \item Whether the relevant hierarchy should be the jump hierarchy, the arithmetic hierarchy, the hyperarithmetical hierarchy, or a degree-theoretic notion of cofinal ascent.
+    \item Whether a historical oracle process should be defined extensionally as a sequence of sets, or intensionally as a sequence of rule-generating operators.
+    \item How much of the framework should be stated as classical theorem, and how much should remain interpretive.
+\end{itemize}
+
+These are not objections to the project. They are exactly the next formal steps.
+
+\section{Condensed Thesis}
+
+The conceptual core can now be stated compactly. A fixed machine, even an oracle machine, captures computation only relative to one settled background of rules and information. Relative uncomputability shows that every such background has a precise boundary. The Turing jump and the relative limit lemma then suggest that correction, revision, and stabilization should be modeled not inside the same layer, but at a stronger relative level. The right formal object for this aspect of intelligence is therefore not merely a machine but a progressive structure of layer-to-layer ascent. On this view, mechanization is local to a fixed layer, while intelligence is better modeled through progressive re-specification across layers.
+
+\end{document}
