@@ -16,6 +16,10 @@
 \titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
 
+\renewenvironment{abstract}
+  {\small\begin{center}\bfseries Abstract\end{center}\noindent}
+  {\par}
+
 \newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
@@ -32,7 +36,7 @@
     module minimum height=1.25cm
 }
 
-\title{What Is Intelligence?\\A Limiting-Process Interpretation of Relative Uncomputability}
+\title{What Is Intelligence?\\A Limiting-Process Interpretation of Turing's Relative Uncomputability}
 \author{}
 \date{}
 
@@ -40,34 +44,44 @@
 \maketitle
 
 \begin{abstract}
-This paper proposes a computability-theoretic framework for one structural aspect of intelligence in the age of AI. Its starting point is that AI remains computation, so strong claims about artificial intelligence implicitly rely on some view of intelligence as mechanizable. But in Turing's sense, computation is reduction to finitely specifiable, local, rule-governed steps. The difficulty is that the specification of those steps repeatedly reappears at a higher level. A formal approach is therefore useful not because it eliminates the conceptual difficulty, but because it makes the location of the difficulty explicit and mathematically discussable. Turing's theory of oracle machines and relative computability provides the right formal language for this phenomenon. A fixed computational layer may be represented by an oracle $A$, with its solvable tasks given by the sets Turing reducible to $A$. Relative uncomputability then implies that each fixed layer has a principled boundary, marked canonically by the jump $A'$. The sharp thesis is not that AI systems should themselves be treated as oracles. The sharper claim is that AI systems remain internal to fixed computational layers, while humanity, understood historically and collectively, is better modeled as the oracle-like source of progressive re-specification across layers. The result is a framework in which mechanization is local to a fixed layer, while intelligence is approached through progressive re-specification across layers.
+Strong claims about artificial intelligence presuppose that intelligence is mechanizable. But in Turing's sense \cite{Turing1936}, mechanization means reduction to finitely specifiable, local, rule-governed steps requiring no fresh intelligence at the level of execution; the fresh intelligence enters instead at the level of guiding such mechanization. Human intelligence nevertheless continues to set the benchmark that machine intelligence is meant to approach. Taken together, these two aspects suggest a limiting process: once some activity is mechanized, the tasks of guiding that mechanization reappear at a higher level, where the same structure recurs. This paper formalizes that structure using Turing's theory of oracle machines \cite{Turing1939}. On this view, each successful act of mechanization establishes a computational layer relative to some background oracle $A$, with its mechanically solvable tasks given by the sets Turing reducible to $A$, and with its principled relative boundary marked canonically by $A'$. The sharper claim is that AI systems remain internal to established computational layers, whereas humanity, understood historically and collectively, is better modeled as playing an oracle-like role relative to such layers in the progressive re-specification that moves beyond them. The relevant feature of human intelligence is therefore neither absolutely computable nor absolutely uncomputable, but persistently relatively uncomputable with respect to any established computational layer. Looked at from a stronger layer, what lies below becomes computable; looked at from a weaker layer, a further uncomputable domain remains open. Intelligence is therefore not a closure, but a limiting process.
 \end{abstract}
 
 \section{Introduction}
 
-The central tension of this paper is simple to state. Artificial intelligence is still computation. If AI exhibits intelligence-like performance, then at least some aspects of intelligence appear to be mechanizable. But in the Church--Turing sense, to say that a process is computable is to say something much stronger: that it can, in principle, be reduced to elementary rule-governed operations requiring no fresh insight at the level of execution.
+\subsection*{The Tension}
 
-That reductionist force is often obscured in ordinary discussion. Turing's analysis began from the idealized activity of a human computer proceeding step by step according to explicit rules. In that setting, the question ``Is intelligence computable?'' is not merely whether machines can perform impressive tasks. It is whether the relevant aspect of intelligence can be reduced to a fixed stock of finitely specifiable rules.
+Strong claims about artificial intelligence presuppose that intelligence is mechanizable, while human intelligence continues to function as the benchmark that machine intelligence is meant to approach. If that benchmark still stands, then intelligence has not yet been fully mechanized in the sense relevant here. The issue is not merely that current systems may lack enough computing power, data, or engineering refinement. In Turing's sense, mechanization means something much stronger: reduction to elementary rule-governed operations requiring no fresh intelligence at the level of execution.
 
-The difficulty is that rules do not write themselves. Once a lower layer of activity is formalized and mechanized, the problem reappears at the level of specification, revision, interpretation, and reframing. Modern AI makes this structure easier to see. Systems can now write code, search over strategies, and propose decompositions; but objectives still have to be fixed, prompts revised, outputs evaluated, and failures interpreted. The problem moves upward.
+That point is often obscured in ordinary discussion. Turing's analysis began from the idealized activity of a human computer proceeding step by step according to explicit rules. In that setting, the question is not merely whether machines can perform impressive tasks or whether enough scale will eventually close the gap. It is whether the relevant aspect of human intelligence can be fixed in finitely specifiable rules at all.
 
-This suggests that the right formal object is not a single machine in isolation, but a relation between layers of computation. The present paper therefore stays within classical computability theory and asks whether oracle machines and relative computability can be used to formalize this layered phenomenon. The proposal is to distinguish between local mechanization within a fixed computational layer and progressive re-specification across increasingly strong layers.
+\subsection*{Why a Limiting Process}
 
-The paper is deliberately narrow in scope. It is not a contribution to philosophy of mind, cognitive science, AI benchmarking, or complexity theory. Its purpose is to formulate the problem in the strongest available classical language: Turing machines, oracle machines, relative computability, Turing reducibility, jump, and limit computation. The rationale for doing so is not merely stylistic. Without a formal approach, the discussion easily oscillates between loose optimism and loose skepticism about machine intelligence, while leaving unclear exactly where the relevant boundary claims are being made. A formal framework forces sharper questions: what is fixed at a given stage, what counts as a higher layer, what kind of revision is being modeled, and what it would mean to cross a genuine computational boundary.
+The difficulty is that rules do not write themselves. Once a lower layer of activity is formalized and mechanized, the tasks of guiding that mechanization reappear at a higher level. Modern AI makes this structure easier to see. Inference is routine computation within a fixed trained system, while training is itself a designed optimization process whose architecture, objective, data, evaluation criteria, and stopping conditions are specified from outside. Systems can now write code, search over strategies, and propose decompositions; but objectives still have to be fixed, prompts revised, outputs evaluated, and failures interpreted. More computing power, more data, and better engineering can extend performance within such a framework, but they do not by themselves close the standing gap between present systems and the ultimate target of general intelligence. Each advance mechanizes some previously difficult activity while relocating the relevant intelligence to a higher level of specification, evaluation, and revision. Progress therefore has a recursive form: the same structure repeatedly moves upward.
 
-The formal resources used in the paper are intentionally conservative. They are all classical: oracle computation, Turing reducibility, the jump operator, limit computation, and standard degree-theoretic constructions \cite{Turing1939,Rogers1967,Soare2009,Soare2016}. The novelty claimed here lies not in new computability-theoretic machinery, but in the way these established tools are organized and interpreted: the distinction between local mechanization and progressive re-specification, the notion of a historical oracle process, and the application of these ideas to intelligence and the strongest forms of the AGI thesis.
+This suggests that the right formal object is not a single machine in isolation, but a dynamic relation between layers of computation. The present paper therefore stays within classical computability theory \cite{Rogers1967,Soare2009,Soare2016} and asks whether oracle machines and relative computability \cite{Turing1939,Soare2009,Soare2016} can be used to formalize this layered phenomenon. The proposal is to distinguish between local mechanization within a fixed computational layer and a progressive limiting process of re-specification across increasingly strong layers. In this way, the paper aims at a structural account of intelligence organized around relative uncomputability, but grounded throughout in the reductionist analysis of what can be mechanized at each fixed stage.
 
-The paper's main claim can therefore be stated plainly. It does not depend on any narrow or tendentious definition of AI. Whatever else an AI system may be, insofar as it operates by effective procedure it belongs to the domain of computation. AI systems, however powerful, therefore remain computation within some fixed or engineered layer. If genuinely new effective layers are introduced, their source is not the already fixed computation merely as fixed. In the actual historical development of computing, that source has been humanity, understood collectively through acts of specification, correction, abstraction, and reframing. In that structural-historical sense, humanity enters necessarily into the limiting process studied here.
+\subsection*{Formal Framework}
 
-This also helps explain the paper's relation to Turing himself. Turing formalized computation and introduced the machinery of relative computability \cite{Turing1939}, and he clearly took seriously the possibility of machine intelligence \cite{Turing1950}. But he did not produce a formal theory of intelligence comparable to his theory of computation. Still, his work already contains a suggestive tension. Computation is formalized relative to fixed procedures, while the discussion of intelligence points toward development, learning, and non-final comparison rather than closure inside any one settled machine. One plausible reason the tension was not developed into a layered formal theory is historical: Turing did not live to see the later stratification of computing into programming languages, compilers, software stacks, and AI systems that themselves generate code, plans, and revisions. The present proposal can therefore be read not as a departure from Turing's framework, but as an attempt to use conceptual resources already present in it to make explicit a progressive structure that his work had already begun to suggest.
+The paper is deliberately narrow in scope. It is not a contribution to philosophy of mind, cognitive science, or LLM benchmarking. Its purpose is to formulate the problem in classical computability-theoretic terms: Turing machines, oracle machines, relative computability, Turing reducibility, jump, and limit computation. The rationale for doing so is not merely stylistic. A formal approach is necessary because it allows the paper to set aside diffuse debates about the nature of mind or the metaphysical boundary between humans and machines, and to ask instead what is fixed at a given stage, what counts as a higher layer, and how the stages are linked.
 
-Two classical ingredients are central in what follows. One is Turing's oracle-machine analysis of relative computability. The other is the limit-computation tradition culminating in the relativized limit lemma. The paper's formal program is best understood as an attempt to organize these classical ideas around progressive re-specification.
+The formal resources used in the paper are intentionally conservative. They are all classical: oracle computation, Turing reducibility, the jump operator, limit computation, and standard degree-theoretic constructions \cite{Turing1939,Rogers1967,Soare2009,Soare2016}. The novelty claimed here lies not in new computability-theoretic machinery, but in the way these established tools are organized and interpreted: the distinction between local mechanization and progressive re-specification, the notion of a historical oracle process, and, in particular, the use of oracle-theoretic structure in layered and recursive form to model humanity's historical role in progressive re-specification across computational layers.
+
+\subsection*{Main Claim}
+
+The paper's main claim can therefore be stated plainly. Whatever else an AI system may be, insofar as it operates by effective procedure it belongs to the domain of computation. AI systems, however powerful, therefore remain computation within some fixed or engineered layer. Human intelligence, by contrast, is not a static end-goal for machine intelligence to approximate, but a historically developing capacity built through and upon lower computational layers. The point of the present framework is to clarify the structural relation between human and machine intelligence: machine intelligence remains internal to fixed layers, whereas human intelligence appears historically in the progressive re-specification through which new layers are introduced.
+
+\subsection*{Relation to Turing}
+
+This also helps explain the paper's relation to Turing himself. Turing formalized computation \cite{Turing1936} and introduced the machinery of relative computability \cite{Turing1939}, and he clearly took seriously the possibility of machine intelligence \cite{Turing1950}. But he did not produce a formal theory of intelligence comparable to his theory of computation. Even so, his work already contains a suggestive tension. Computation is formalized relative to fixed procedures, while the discussion of intelligence points toward development, learning, and non-final comparison rather than closure inside any one settled machine. The present proposal develops that tension in a new direction. What is new here is twofold. First, Turing's oracle-machine framework is not treated as a static relation between one machine and one oracle, but is reorganized as a recursive progression across layers of relative computability. Second, this staged oracle structure is used to clarify the historical role of human intelligence, not as a literal oracle, but as the source of progressive re-specification through which new effective layers are introduced. One plausible reason Turing did not develop the tension into a layered formal theory is historical: he did not live to see the later stratification of computing into programming languages, compilers, software stacks, and AI systems that themselves generate code, plans, and revisions. The present paper can therefore be read as an attempt to bring Turing's work on computation, relative computability, and machine intelligence into a single unified framework.
+
+Two classical ingredients guide what follows. One is Turing's oracle-machine analysis of relative computability, which provides the right formal language for fixed computational layers and their relative boundaries. The other is the limit-computation tradition culminating in the relativized limit lemma, which provides the right formal language for revision, stabilization, and stagewise ascent. The paper's formal program is to bring these two strands together into a single account of how fixed computational layers are revised and replaced by stronger ones over time.
 
 \section{Relative Computability and Fixed Layers}
 
-Turing's oracle machine is the natural starting point because it expresses a fundamental fact often hidden in contemporary discussions: computational power is always relative to a background of available information or specification \cite{Turing1939,Soare2009,Soare2016}. Ordinary Turing computability is simply the special case in which the background oracle is empty. More generally, if a machine has access to an oracle $A$, then the tasks it can solve are exactly the sets reducible to $A$.
+Turing's oracle machine is the natural starting point because it makes explicit a fact often hidden in contemporary discussions: computational power is always relative to a background of available information or specification \cite{Turing1939,Soare2009,Soare2016}. Ordinary Turing computability is the special case in which that background oracle is empty. That case is mathematically natural, but it is also an idealization. Actual computing practice operates within historically layered technical settings rather than against an empty background. Those settings, however, largely postdate Turing's introduction of oracle machines. Even so, the framework helps make that setting formally visible. More generally, if a machine is given oracle access to a set $A$, then it can solve exactly those problems $B$ such that $B \le_T A$.
 
-This matters here because mechanization is never absolute. What becomes routine at one stage of mathematical or technical development may depend on an accumulated stock of symbolic resources, conventions, encodings, libraries, languages, and methods that did not exist at an earlier stage. Oracle computation provides the cleanest abstract way to represent such a fixed layer.
+This matters here because mechanization is never absolute. What becomes routine at one stage of mathematical or technical development may depend on an accumulated stock of symbolic resources, languages, libraries, and methods that did not exist at an earlier stage. Oracle computation provides the cleanest abstract way to represent such a settled computational background.
 
 \begin{definition}
 For sets $A,B \subseteq \mathbb{N}$, we write $B \T A$ if there exists an oracle Turing machine that computes the characteristic function of $B$ when given oracle access to $A$. We write $B \strictT A$ if $B \T A$ but $A \not\T B$.
@@ -110,7 +124,7 @@ If a meta-level process is represented as repeated revision that eventually stab
 \end{remark}
 
 \begin{definition}
-A \emph{fixed computational layer} is a chosen oracle $A$, understood up to Turing degree. The tasks mechanically solvable at that layer are the sets $B$ with $B \T A$.
+A \emph{computational layer relative to $A$} is the regime of computation determined by a chosen background oracle $A$, understood up to Turing degree. The tasks mechanically solvable at that layer are the sets $B$ with $B \T A$.
 \end{definition}
 
 \begin{definition}
@@ -149,14 +163,14 @@ This is the first formal version of the claim that reduction can succeed locally
     note/.style={font=\small}
 ]
 \node[outer] (layer) {};
-\node at (layer.north) [below=0.55cm] {Fixed computational layer $A$};
+\node at (layer.north) [below=0.55cm] {Layer relative to background $A$};
 \node[inner] (class) at (layer.center) {Tasks computable from $A$:\\ $\mathcal{C}(A)$};
 \draw[densely dashed] ([xshift=-1.0cm,yshift=0.35cm]layer.north) -- ([xshift=2.0cm,yshift=0.35cm]layer.north);
 \node[note] at ([xshift=2.9cm,yshift=0.4cm]layer.north) {relative boundary};
 \node[align=left] (jump) at ([xshift=4.0cm,yshift=2.2cm]layer.north) {$A'$\\not in $\mathcal{C}(A)$};
 \draw[->, line width=0.8pt] ([xshift=0.9cm,yshift=0.35cm]layer.north) -- (jump.west);
 \end{tikzpicture}
-\caption{A fixed computational layer $A$ determines the locally mechanized class $\mathcal{C}(A)$. Its canonical relative boundary is represented by the jump $A'$.}
+\caption{A computational layer relative to background $A$ determines the locally mechanized class $\mathcal{C}(A)$. Its canonical relative boundary is represented by the jump $A'$.}
 \label{fig:fixed-layer-jump}
 \end{figure}
 
@@ -240,7 +254,7 @@ This proposition gives a clean formal version of the idea that each successful m
 
 \section{Limit Processes and the Meaning of ``Oracle-Like''}
 
-At this point the notion of a limiting process becomes essential. The paper should not say that a single human being is literally an oracle in Turing's original sense. That would be too strong and too crude. The more careful proposal is that humanity, viewed historically, plays an \emph{oracle-like} role relative to fixed layers because it repeatedly supplies new stable specifications that are not generated by the previously fixed layer merely as fixed.
+At this point the notion of a limiting process becomes essential. The paper should not say that a single human being is literally an oracle in Turing's original sense. That would be too strong and too crude. Nor should ``oracle-like'' be taken as an absolute designation. In the present framework, it is always relative to an established computational layer. The more careful proposal is that humanity, viewed historically, plays an \emph{oracle-like} role relative to established layers because it repeatedly supplies new stable specifications that are not generated from within the previously established background alone.
 
 That is why the language of limiting process is useful.
 
@@ -252,7 +266,7 @@ By the relative limit lemma, such stabilized outcomes are exactly the $A'$-compu
 
 This suggests the following interpretation:
 \begin{itemize}[leftmargin=1.5em]
-    \item a fixed computational layer corresponds to one oracle $A$;
+    \item a computational layer is determined relative to one background oracle $A$;
     \item revision, correction, and stabilization over that layer correspond naturally to $A'$;
     \item iterated meta-levels correspond to iterated jumps $A'', A''', \dots$;
     \item an open historical process is better modeled by a sequence $(A_s)$ than by one frozen oracle.
@@ -418,7 +432,7 @@ That contrast is one of the clearest mathematical expressions of the paper's bro
 The framework above already yields a substantial theorem-proof core. The first, second, fourth, and fifth theorems can be proved directly from the classical material assembled earlier. What remains open is not whether the basic framework has mathematical content, but how far the same pattern can be pushed once one asks for a precise theory of iterated meta-level revision.
 
 \begin{theorem}[Theorem 1: local closure versus escape]
-For every fixed computational layer $A$, the class $\mathcal{C}(A)$ is locally closed under oracle computation, but there exists a canonically associated task, namely $A'$, that is not solvable within that same layer.
+For every computational layer determined relative to $A$, the class $\mathcal{C}(A)$ is locally closed under oracle computation, but there exists a canonically associated task, namely $A'$, that is not solvable within that same layer.
 \end{theorem}
 
 \begin{proof}
@@ -517,6 +531,7 @@ Several objections can be stated briefly. Self-modification, tool use, larger da
 
 The paper's formal backbone relies on a small number of classical ideas and source traditions:
 \begin{itemize}[leftmargin=1.5em]
+    \item Turing's analysis of computability, originating in ``On Computable Numbers, with an Application to the Entscheidungsproblem'' \cite{Turing1936}.
     \item Turing's oracle machines and relative computability, originating in ``Systems of Logic Based on Ordinals'' \cite{Turing1939}.
     \item Turing's machine-intelligence framing in ``Computing Machinery and Intelligence'' \cite{Turing1950}.
     \item The jump operator and its strictness in relative computability \cite{Rogers1967,Sacks1963,Soare2016}.
@@ -527,6 +542,11 @@ The paper's formal backbone relies on a small number of classical ideas and sour
 The present draft does not attempt a full scholarly apparatus yet, but the intended mathematical lineage is entirely classical recursion theory.
 
 \begin{thebibliography}{9}
+
+\bibitem{Turing1936}
+A.~M. Turing.
+\newblock On computable numbers, with an application to the {E}ntscheidungsproblem.
+\newblock {\em Proceedings of the London Mathematical Society}, 42(2):230--265, 1937.
 
 \bibitem{Turing1939}
 A.~M. Turing.
