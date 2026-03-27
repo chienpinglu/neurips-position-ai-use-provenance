@@ -1,0 +1,702 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{smartdiagram}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,fit,positioning,shadows.blur}
+
+\setstretch{1.15}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
+
+\renewenvironment{abstract}
+  {\par\begingroup\small\parindent=0pt\begin{center}\bfseries Abstract\end{center}\noindent\ignorespaces}
+  {\par\endgroup}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+\numberwithin{equation}{section}
+
+\newcommand{\T}{\leq_T}
+\newcommand{\strictT}{<_T}
+
+\smartdiagramset{
+    uniform color list=gray!25 for 4 items,
+    text width=2.7cm,
+    module minimum width=2.9cm,
+    module minimum height=1.25cm
+}
+
+\title{What Is Intelligence?\\A Limiting-Process Interpretation of Turing's Relative Uncomputability}
+\author{Chien-Ping Lu}
+\date{}
+
+\hypersetup{
+    pdftitle={What Is Intelligence? A Limiting-Process Interpretation of Turing's Relative Uncomputability},
+    pdfauthor={Chien-Ping Lu},
+    pdfsubject={A computability-theoretic interpretation of intelligence using oracle machines, relative uncomputability, and limiting processes},
+    pdfkeywords={intelligence, Turing, oracle machines, relative computability, Turing jump, limit computation, recursion theory, computability theory}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Strong AI claims suggest that intelligence is mechanizable. But in Turing's sense \cite{Turing1936}, mechanization means reduction to finitely specifiable, local, rule-governed steps. Human intelligence nevertheless remains the benchmark that machine intelligence is meant to approach in Turing's own framing of the problem \cite{Turing1950}. Taken together, these two aspects suggest a limiting process: once some activity is mechanized, the task of guiding that mechanization reappears at a higher level. This paper formalizes that structure using Turing's theory of oracle machines \cite{Turing1939}. Each successful act of mechanization establishes a computational layer relative to an oracle $A$, with its mechanically solvable tasks given by the sets Turing reducible to $A$ and with a relatively uncomputable counterpart, $A'$. The jump marks the open boundary of a layer. The central phenomenon is the step-mechanization by which that boundary is later approached through a stronger layer, which in turn generates a further jump of its own. Whatever has been step-mechanized into a given computational layer belongs to the artificial intelligence available at that layer, while what remains open relative to that layer has often been associated with human intelligence. Intelligence, artificial or human, is therefore not a closure but a limiting process.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection*{The Tension}
+
+Strong AI claims suggest that intelligence is mechanizable, while human intelligence continues to function as the benchmark that machine intelligence is meant to approach in Turing's own framing of the problem \cite{Turing1950}. If that benchmark still stands, then intelligence has not yet been fully mechanized in the sense relevant here. The issue is not merely whether present systems lack enough computing power, data, or engineering refinement. In Turing's 1936 sense, the relevant standard is whether a process is ``calculable by finite means'' \cite{Turing1936}, that is, reducible to finitely specifiable, rule-governed procedure.
+
+That point is often obscured in ordinary discussion. Turing's analysis began from the idealized activity of a human computer proceeding step by step according to explicit rules. In his 1950 reformulation, the benchmark remains explicitly comparative: ``Will the interrogator decide wrongly as often when the game is played like this as he does when the game is played between a man and a woman?'' \cite{Turing1950} In that setting, the question is not merely whether machines can perform impressive tasks or whether enough scale will eventually close the gap. It is whether the relevant performance can be fixed in finitely specifiable rules at all.
+
+\subsection*{Why a Limiting Process}
+
+A simple fact helps resolve this tension: rules do not write themselves. Once a lower layer of activity is formalized and mechanized, the work of guiding that mechanization reappears at a higher level. The point is structural rather than empirical. Settled execution presupposes higher-order acts of specification, evaluation, correction, and revision. Refinements of procedure can enlarge performance within a given framework, yet they do not by themselves eliminate the distinction between execution inside a layer and the introduction of a stronger layer. Each advance mechanizes some previously difficult activity while relocating the relevant work to a higher level of specification, evaluation, and revision. Progress therefore has a recursive form: the same structure repeatedly moves upward.
+
+Seen structurally, this suggests a distinction between within-layer improvement and cross-layer ascent. So long as the operative architecture, objective, and evaluative framework remain fixed, further gains in scale, optimization, or internal search are best understood as enlargements of performance within an already established mechanized layer. By contrast, when progress requires a genuine reframing of the task, a redesign of the operative procedure, or the introduction of a stronger effective framework, the relevant transition is no longer merely internal iteration but a form of step-mechanization across layers. Formally, the structure at issue is stated in agent-neutral terms.
+
+This suggests that the right formal object is not a single machine in isolation, but a dynamic relation between layers of computation. The present paper therefore stays within classical computability theory \cite{Rogers1967,Soare2009,Soare2016} and asks whether oracle machines and relative computability \cite{Turing1939,Soare2009,Soare2016} can be used to formalize this layered phenomenon. The resulting hierarchy can be treated uniformly as a progression of oracle machines, with ordinary Turing computation appearing as the base case relative to the empty oracle. Operationally, one needs to distinguish two moves. The jump $J(A)=A'$, inherited from classical Turing theory, marks the canonical open boundary of a layer. By contrast, the step-mechanization operator $S(A)$ is introduced in this paper to mark a stronger effective layer that absorbs part of that boundary into procedure while remaining strictly below the full jump. Historical progress is therefore modeled not by identifying the next mechanized layer with the full boundary itself, but by partial upward steps toward it. The proposal is therefore to distinguish between local mechanization within a mechanized computational layer and a progressive limiting process of step-mechanization across successively stronger layers. Relative to any given computational layer, what lies below is computable; yet beyond that same layer there remains an open domain of relative uncomputability. This use of the relative halting problem is formal rather than empirical: it serves as the canonical representative of what remains unmechanized at a layer, not as a literal benchmark that concrete engineered systems must be shown to satisfy in practice. In this way, the paper aims at a structural account of intelligence organized around relative uncomputability, but grounded throughout in the reductionist analysis of what can be mechanized at each established layer.
+
+\subsection*{Formal Framework}
+
+The paper is deliberately narrow in scope. It is not a contribution to philosophy of mind, cognitive science, or empirical benchmarking. Its purpose is to formulate the problem in classical computability-theoretic terms: Turing machines, oracle machines, relative computability, Turing reducibility, jump, step-mechanization, and limit computation. The rationale for doing so is not merely stylistic. A formal approach is necessary because it allows the paper to set aside diffuse debates about the nature of mind or the metaphysical status of different putative bearers of intelligence, and to ask instead what is mechanized at a given layer, what counts as a higher layer, and how the layers are linked.
+
+The formal resources used in the paper are intentionally conservative. They are all classical: oracle computation, Turing reducibility, the jump operator, limit computation, and standard degree-theoretic constructions \cite{Turing1939,Rogers1967,Soare2009,Soare2016}. The novelty claimed here lies not in new computability-theoretic machinery, but in the way these established tools are organized and interpreted: the distinction between local mechanization and progressive limiting processes of step-mechanization, the notion of a progressive oracle sequence, and, in particular, the use of oracle-theoretic structure in layered and recursive form to model the transitions through which one computational layer gives way to a stronger one. Here ``mechanization'' and ``step-mechanization'' name structural relations between effective layers, not the identity of any agent by which a new layer is introduced. The formal core is now best stated with two operators: the jump $J(A)=A'$, inherited from classical recursion theory, which marks the canonical boundary of a layer, and the step operator $S(A)$, introduced here, which marks a stronger layer obtained by partial step-mechanization toward that boundary. Interpretive applications remain secondary to that formal pattern.
+
+\subsection*{Main Claim}
+
+The paper's main claim can therefore be stated more sharply. Turing computability captures what can be fixed in local, stepwise, rule-governed procedure. That is precisely why it cannot by itself exhaust the phenomenon of intelligence. Formally, every mechanized layer carries a canonical relatively uncomputable boundary, given by the jump $J(A)=A'$. Progress toward intelligence is then modeled not by one final escape from computability, but by successive step-mechanizations $S(A)$ through which stronger layers are formed, always satisfying $A \strictT S(A) \strictT A'$. Whatever realizes an effective procedure belongs, in that respect, to the domain of computation; the interpretive claim is that intelligence is tied not to one fixed computable layer, but to the open-ended pressure by which such layers are repeatedly extended.
+
+\subsection*{Relation to Turing}
+
+This also helps explain the paper's relation to Turing himself. Turing formalized computation \cite{Turing1936} and introduced the machinery of relative computability \cite{Turing1939}, and he clearly took seriously the problem of machine intelligence \cite{Turing1950}. In that sense, the basic tension is already his: computation is formalized as fixed effective procedure, while intelligent performance is posed comparatively through the question ``Can machines think?''
+
+He also supplied much of the mathematical machinery needed to bridge these two sides, above all through oracle computation and relative uncomputability. But he did not produce a formal theory of intelligence comparable to his theory of computation. The present proposal develops that latent connection in a new direction. The present paper asks a different but related question: what formal structure intelligence itself would have if analyzed within Turing's own machinery of computation and relative computability.
+
+What is new here is twofold. First, Turing's oracle-machine framework is not treated as a static relation between one machine and one oracle, but is reorganized into a two-part layered scheme: the jump marks the canonical direction beyond a layer, while step-mechanization models how stronger layers may be historically built toward that boundary. This layered interpretation is also closer to computing practice, where mechanized systems do not appear as self-sufficient from the outset, but remain embedded in higher levels of specification, revision, and further step-mechanization. Second, this staged structure is used to clarify the role of intelligence not as a literal oracle or hidden force, but as the open-ended pressure by which new layers are introduced when existing rule-governed procedures cease to suffice. The present paper can therefore be read as an attempt to carry forward a line of thought already implicit in Turing's work on computation, relative computability, and machine intelligence, and thereby to give a more explicit formal answer to the question of intelligence that his work had already placed on the table.
+
+\subsection*{Classical Ingredients and Roadmap}
+
+Two classical ingredients guide what follows. One is Turing's oracle-machine analysis of relative computability, which provides the right formal language for mechanized computational layers and their relative boundaries. The other is the limit-computation tradition culminating in the relativized limit lemma, which provides the right formal language for revision, stabilization, and layerwise ascent. The paper's formal program is to bring these two strands together into a single account of how mechanized computational layers are revised and replaced by stronger ones over time. There is also a suggestive historical parallel in Turing's 1939 work on ordinal logics \cite{Turing1939}, where stronger formal systems are generated in stages. The present paper does not develop that ordinal framework directly; its formal machinery remains the more conservative theory of oracle computation and relative computability. Figure~\ref{fig:intro-relative-shift} gives the basic introductory picture.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={align=center},
+    stage/.style={draw, rounded corners=5pt, line width=0.9pt, minimum width=3.0cm, minimum height=1.25cm, fill=blue!8, blur shadow={shadow blur steps=5}},
+    jump/.style={draw, rounded corners=5pt, line width=0.9pt, minimum width=2.3cm, minimum height=0.9cm, fill=red!10},
+    solved/.style={draw, rounded corners=5pt, line width=0.9pt, minimum width=2.7cm, minimum height=0.9cm, fill=green!10},
+    note/.style={font=\small},
+    flow/.style={->, line width=0.95pt},
+    boundary/.style={->, densely dashed, line width=0.85pt}
+]
+\node[stage] (an) at (0,0) {Layer $A_n$};
+\node[jump] (anp) at (0,2.0) {$A_n'$\\not solvable in $A_n$};
+\draw[boundary] (an.north) -- (anp.south);
+\node[note] at (2.05,1.12) {canonical boundary};
+
+\node[stage] (anone) at (7.4,0) {Stronger layer\\$A_{n+1}$};
+\node[solved] (absorbed) at (7.4,2.0) {$A_n'$\\step-mechanized in $A_{n+1}$};
+\node[jump] (anonep) at (7.4,4.0) {$A_{n+1}'$\\still unsolved there};
+\draw[flow] (an.east) -- node[below, note] {step-mechanization} (anone.west);
+\draw[flow] (anp.east) .. controls (2.8,2.0) and (4.9,2.0) .. (absorbed.west);
+\draw[boundary] (anone.north) -- (anonep.south);
+\node[note] at (9.55,3.0) {new relative boundary};
+\end{tikzpicture}
+\caption{Introductory picture of the full cycle. Layer $A_n$ has the open boundary $A_n'$; once that boundary is step-mechanized into $A_{n+1}$, a new relative boundary $A_{n+1}'$ immediately appears.}
+\label{fig:intro-relative-shift}
+\end{figure}
+
+The paper proceeds as follows. Section~2 introduces the classical computability-theoretic framework of oracle computation, jump, limit computation, and computational layers. Section~3 develops the paper's progression-based formalism of step-mechanization across layers. Sections~4 and~5 connect limiting processes with progressive oracle sequences and whole-process non-capture. Sections~6 and~7 provide a brief engineering analogy and two proof schematics. Section~8 states the main theorem-proof core. Sections~9--11 then record further extensions, the condensed thesis, and the classical source lineage. Within that theorem core, Theorem~4 is the main bridge result connecting convergent revision with computation in $A'$. Theorem~5 gives the structural non-capture result, and Theorem~6 together with Propositions~5 and~6 provides the local contrast between finite self-modification and limit stabilization.
+Readers primarily interested in the conceptual upshot may read the introduction together with the condensed thesis in Section~10 before returning to the formal development beginning in Section~2.
+
+\section{Relative Computability and Mechanized Layers}
+
+Turing's oracle machine is the natural starting point because it provides the classical framework for relative computability \cite{Turing1939,Soare2009,Soare2016}. Ordinary Turing computability is simply the special case in which the oracle is empty. The present paper takes that classical baseline as its starting point by setting $A_0=\emptyset$, and then asks what becomes visible once one moves beyond the empty-oracle case.
+
+For present purposes, the key point is that Turing's original framework studies computation relative to one oracle at a time. The later argument of this paper begins from that setting, treats settled layers as relative to nonempty oracles, and then asks what follows when one passes from a single oracle to an iterated step-mechanizing progression beginning from $A_0=\emptyset$.
+
+A brief orientation may help. In computability theory, practical problems enter the analysis only after they have been encoded in a precise formal form. In the present paper, the basic formal object is a decision problem, represented by a set $B \subseteq \mathbb{N}$, or equivalently by its characteristic function $\chi_B$, where
+\begin{equation}
+\chi_B(x)=
+\begin{cases}
+1 & \text{if } x \in B,\\
+0 & \text{if } x \notin B.
+\end{cases}
+\end{equation}
+Likewise, an oracle is formally a set $A \subseteq \mathbb{N}$, equivalently its characteristic function $\chi_A$, made available for computation through membership queries.
+
+An oracle Turing machine is an ordinary Turing machine augmented with access to a fixed set $A \subseteq \mathbb{N}$. During a computation, the machine may query whether a given number belongs to $A$, and the oracle returns an immediate yes-or-no answer. Equivalently, the machine may be viewed as consulting the characteristic function of $A$. In this way, the machine computes not in isolation, but relative to the information encoded by $A$. Ordinary Turing computability is recovered as the limiting case in which the oracle is empty, so that the machine receives no additional information beyond its own effective procedure.
+
+\begin{definition}
+For sets $A,B \subseteq \mathbb{N}$, we write $B \T A$ if there exists an oracle Turing machine that computes the characteristic function of $B$ when given oracle access to $A$. We write $B \strictT A$ if $B \T A$ but $A \not\T B$.
+\end{definition}
+
+\begin{definition}
+A \emph{decision problem} in the present paper is represented by a set $B \subseteq \mathbb{N}$, equivalently by its characteristic function $\chi_B$ as above.
+\end{definition}
+
+Accordingly, practical problems enter the present framework only insofar as they can be encoded in this decision-problem form.
+
+The most important example for present purposes is the halting problem: given a machine description, determine whether the corresponding computation eventually halts. Relative to an oracle $A$, the same question can be asked for computations that are themselves allowed to query $A$. That is exactly what the jump $A'$ records.
+
+\begin{definition}
+Given an oracle $A$, the \emph{Turing jump} $A'$ is the halting problem relative to $A$:
+\begin{equation}
+A' = \{ e \in \mathbb{N} : \Phi_e^A(e)\downarrow \}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[Classical jump theorem]
+For every set $A$, one has $A \strictT A'$.
+\end{theorem}
+
+\begin{remark}
+The jump theorem is the basic formal expression of relative uncomputability. No matter how strong a mechanized layer may be, there is a canonical set, namely $A'$, beyond it \cite{Rogers1967,Sacks1963,Soare2016}.
+\end{remark}
+
+\begin{definition}[Introduced here]
+A \emph{step-mechanization schema} is a degree-invariant assignment $A \mapsto S(A)$, meaning that $A \equiv_T B$ implies $S(A) \equiv_T S(B)$, such that for every oracle $A$ one has
+\begin{equation}
+A \strictT S(A) \strictT A'.
+\end{equation}
+For a fixed oracle $A$, the resulting set $S(A)$ is called a \emph{step-mechanization of $A$}.
+\end{definition}
+
+\begin{remark}
+The jump and the step play different roles. The jump $A'$ is canonical: it marks the full relative boundary of layer $A$. A step-mechanization is not canonical: it represents a genuinely stronger effective layer strictly below that full boundary. The degree-invariance clause is included so that the step depends only on the degree of the underlying layer, not on an arbitrary coding of one representative oracle. Under the present definition, one always has $A \strictT S(A) \strictT A'$. The full jump itself therefore belongs to a different idealized scheme, not to step-mechanization proper. The present paper leaves open a richer realization theory for which families of tasks a given admissible schema $S$ should decide. For the current theorem program, the point is more modest: to isolate the structural role that any such intermediate strengthening must play if it is to model layer-to-layer ascent below the full jump.
+\end{remark}
+
+\begin{remark}
+This yields the natural boundary-condition test for the present framework. Under a chosen step-mechanization schema, start with $A_0=\emptyset$. Then $A_0'=\emptyset'$ is the ordinary halting problem. The associated step $S(A_0)$ is a stronger layer with
+\begin{equation}
+\emptyset \strictT S(\emptyset) \strictT \emptyset'.
+\end{equation}
+Iterating the same pattern gives the step-based progression
+\begin{equation}
+A_0=\emptyset,\qquad A_{n+1}:=S(A_n).
+\end{equation}
+Thus each $A_n$ represents what has been mechanized at layer $n$, while $A_n'$ represents the open boundary relative to that layer. The jump by itself is only the marker of that boundary; step-mechanization proper is the later passage from that boundary to some stronger mechanized layer still strictly below the full jump.
+\end{remark}
+
+\begin{definition}
+A set $B$ is \emph{limit-computable relative to $A$} if there exists an $A$-computable function $g(x,s)$ such that for every $x$ the limit
+\begin{equation}
+\lim_{s \to \infty} g(x,s)
+\end{equation}
+exists and equals the characteristic function of $B$ at $x$.
+\end{definition}
+
+\begin{theorem}[Relative limit lemma, classical]
+For every oracle $A$ and every set $B$, one has $B \T A'$ if and only if $B$ is limit-computable relative to $A$.
+\end{theorem}
+
+\begin{remark}
+This theorem is crucial for the present project. It gives a precise bridge between two vocabularies \cite{Rogers1967,Soare2016}:
+\begin{itemize}[leftmargin=1.5em]
+    \item oracle ascent via $A'$,
+    \item and revision or stabilization through a limiting process over time.
+\end{itemize}
+If a meta-level process is represented as repeated revision that eventually stabilizes, then the correct classical object is not ordinary $A$-computability but computability in $A'$.
+\end{remark}
+
+\begin{definition}[Introduced here]
+A \emph{computational layer relative to $A$} is the regime consisting of oracle Turing machines with oracle $A$ together with the class of decision problems they solve, namely
+\begin{equation}
+\mathcal{C}(A)=\{B : B \T A\}.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Introduced here]
+A decision problem represented by a set $B$ is \emph{locally mechanized at layer $A$} if $B \T A$.
+\end{definition}
+
+This formalizes the sense in which mechanization is always relative. Once a layer relative to an oracle $A$ is mechanized, the machine computes only relative to $A$. Even ordinary computation is simply the special case $A = \emptyset$.
+
+\begin{proposition}[Local closure]
+For every oracle $A$, the class $\mathcal{C}(A)$ is closed under ordinary oracle-machine composition. In particular, if $B \T A$ and $C \T B$, then $C \T A$.
+\end{proposition}
+
+\begin{proposition}[Local incompleteness]
+For every oracle $A$, there exists a set not in $\mathcal{C}(A)$. In fact, $A' \notin \mathcal{C}(A)$.
+\end{proposition}
+
+\begin{remark}
+Taken together, these two propositions give the first structural thesis of the paper:
+\begin{itemize}[leftmargin=1.5em]
+    \item inside a mechanized layer, mechanization closes locally;
+    \item but each mechanized layer has a precise relative boundary.
+\end{itemize}
+This is the first formal version of the claim that reduction can succeed locally without exhausting the global phenomenon; see Figure~\ref{fig:fixed-layer-jump}.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={align=center},
+    outer/.style={draw, rounded corners=2pt, minimum width=9.0cm, minimum height=4.4cm, line width=0.8pt, fill=gray!3},
+    inner/.style={draw, rounded corners=2pt, minimum width=6.2cm, minimum height=2.1cm, fill=gray!10},
+    note/.style={font=\small}
+]
+\node[outer] (layer) {};
+\node at (layer.north) [below=0.55cm] {Layer relative to oracle $A$};
+\node[inner] (class) at (layer.center) {Decision problems solved from $A$:\\ $\mathcal{C}(A)$};
+\draw[densely dashed] ([xshift=-1.0cm,yshift=0.35cm]layer.north) -- ([xshift=2.0cm,yshift=0.35cm]layer.north);
+\node[note] at ([xshift=2.9cm,yshift=0.4cm]layer.north) {relative boundary};
+\node[align=left] (jump) at ([xshift=4.0cm,yshift=2.2cm]layer.north) {$A'$\\not in $\mathcal{C}(A)$};
+\draw[->, line width=0.8pt] ([xshift=0.9cm,yshift=0.35cm]layer.north) -- (jump.west);
+\end{tikzpicture}
+\caption{A computational layer relative to oracle $A$ determines the locally mechanized class $\mathcal{C}(A)$ of decision problems. Its canonical relative boundary is represented by the jump $A'$.}
+\label{fig:fixed-layer-jump}
+\end{figure}
+
+\section{From Mechanized Layers to Progressive Step-Mechanization}
+
+Once one adopts this picture, the real question is no longer whether a given decision problem is computable relative to one mechanized layer. The deeper question is how new layers arise. The intuitive phenomenon can be stated schematically:
+\begin{itemize}[leftmargin=1.5em]
+    \item a lower-level procedure is formalized,
+    \item then a higher-level procedure selects or revises it,
+    \item then a still higher-level process evaluates the revision,
+    \item and so on.
+\end{itemize}
+
+Historically, computation has repeatedly advanced in precisely this way. Activities once carried out directly by people become routinized and encoded. That encoding then becomes the object of higher-level design. New languages, compilers, libraries, and systems absorb what was previously external. Yet the need for specification does not vanish. It is displaced upward. To formalize this phenomenon one needs a model of ascent across layers rather than closure within one layer. The point is not that later systems literally decide relativized halting sets in practice. The point is that the relative halting problem gives the cleanest formal representative of a previously open boundary toward which stronger layers may be built.
+
+The general picture proceeds by a step operator: from a layer $A$, one first forms some stronger layer $S(A)$ with
+\begin{equation}
+A \strictT S(A) \strictT A'.
+\end{equation}
+Iterating this operator gives the progression
+\begin{equation}
+A_{n+1}:=S(A_n).
+\end{equation}
+Then the sequence
+\begin{equation}
+\emptyset,\ S(\emptyset),\ S^2(\emptyset),\ \dots
+\end{equation}
+provides the basic example of step-based ascent: each new layer is stronger than the previous one while remaining below its predecessor's full jump, and each new layer in turn generates a new boundary of its own.
+
+\begin{definition}[Introduced here]
+A progressive sequence $(A_n)$ is \emph{generated by a step operator $S$} if $A_0=\emptyset$ and
+\begin{equation}
+A_{n+1}:=S(A_n)
+\end{equation}
+for all $n$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+A \emph{progressive computational sequence} is a sequence of oracles $(A_s)_{s \in \mathbb{N}}$ such that
+\begin{equation}
+A_s \T A_{s+1}
+\end{equation}
+for all $s$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+A progressive sequence $(A_s)$ is \emph{strict} if $A_s \strictT A_{s+1}$ for all $s$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+A progressive sequence $(A_s)$ is \emph{jump-realizing} if
+\begin{equation}
+A_s' \T A_{s+1}
+\end{equation}
+for all $s$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+A progressive sequence $(A_s)$ is \emph{step-mechanizing} if for each $s$ one has
+\begin{equation}
+A_s \strictT A_{s+1} \strictT A_s'.
+\end{equation}
+\end{definition}
+
+The step-mechanizing condition says that each new layer gives a genuine strengthening of the previous one while still remaining strictly below its full jump. The jump-realizing condition is stronger: it says that each new layer is already strong enough to settle the relative halting problems generated by the previous layer. The present framework is centered on the strict intermediate relation $A_s \strictT A_{s+1} \strictT A_s'$.
+
+\begin{proposition}[Layerwise escape]
+Let $(A_s)$ be strict. Then for every layer $s$, there exists a set $B_s$ such that $B_s \T A_{s+1}$ but $B_s \not\T A_s$.
+\end{proposition}
+
+\begin{proof}
+Take $B_s=A_{s+1}$. Trivially $B_s \T A_{s+1}$. Since the sequence is strict, $A_{s+1} \not\T A_s$.
+\end{proof}
+
+\begin{remark}
+This proposition gives a clean formal version of the idea that each successful mechanization leaves behind a new frontier. The next layer does not merely do the same thing faster or at greater scale; it solves at least some decision problem not solvable at the previous layer. In the sharper jump-realizing case, one may take the witness to be exactly the previous layer's jump. Figure~\ref{fig:progressive-layers} illustrates this layerwise pattern of ascent.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={align=center},
+    layerbox/.style={draw, rounded corners=2pt, minimum width=1.8cm, minimum height=1.45cm, fill=gray!6},
+    jumpmark/.style={font=\normalsize},
+    ann/.style={font=\scriptsize}
+]
+\node[layerbox] (a0) at (0,0) {$A_0$};
+\node[layerbox, right=2.8cm of a0] (a1) {$A_1$};
+\node[layerbox, right=2.8cm of a1] (a2) {$A_2$};
+\node[layerbox, right=2.8cm of a2] (a3) {$A_3$};
+\node[jumpmark] at ($(a0.north)+(0,0.65)$) {$A_0'$};
+\node[jumpmark] at ($(a1.north)+(0,0.65)$) {$A_1'$};
+\node[jumpmark] at ($(a2.north)+(0,0.65)$) {$A_2'$};
+\node[jumpmark] at ($(a3.north)+(0,0.65)$) {$A_3'$};
+\draw[->] (a0.east) -- node[above, ann] {step-mechanization} node[below, ann] {stronger layer} (a1.west);
+\draw[->] (a1.east) -- node[above, ann] {step-mechanization} node[below, ann] {stronger layer} (a2.west);
+\draw[->] (a2.east) -- node[above, ann] {step-mechanization} node[below, ann] {stronger layer} (a3.west);
+\draw[-] ($(a0.north)+(0,0.1)$) -- ($(a0.north)+(0,0.38)$);
+\draw[-] ($(a1.north)+(0,0.1)$) -- ($(a1.north)+(0,0.38)$);
+\draw[-] ($(a2.north)+(0,0.1)$) -- ($(a2.north)+(0,0.38)$);
+\draw[-] ($(a3.north)+(0,0.1)$) -- ($(a3.north)+(0,0.38)$);
+\draw[densely dashed, ->] ($(a0.north)+(0.15,0.55)$) .. controls +(0.35,0.35) and +(-0.35,0.35) .. ($(a1.north)+(-0.15,0.55)$);
+\draw[densely dashed, ->] ($(a1.north)+(0.15,0.55)$) .. controls +(0.35,0.35) and +(-0.35,0.35) .. ($(a2.north)+(-0.15,0.55)$);
+\draw[densely dashed, ->] ($(a2.north)+(0.15,0.55)$) .. controls +(0.35,0.35) and +(-0.35,0.35) .. ($(a3.north)+(-0.15,0.55)$);
+\end{tikzpicture}
+\caption{A progressive sequence of layers models repeated step-mechanization. Each layer is taken to exceed part of the preceding layer's relative boundary.}
+\label{fig:progressive-layers}
+\end{figure}
+
+\section{Limiting Processes and the Meaning of ``Oracle-Like''}
+
+At this point the notion of a limiting process becomes essential. The paper should not say that any single agent is literally an oracle in Turing's original sense. That would be too strong and too crude. Nor should ``oracle-like'' be taken as an absolute designation. In the present framework, it is always relative to an established computational layer. The more careful proposal is structural: what remains not yet mechanized relative to an established layer may be called \emph{oracle-like} only in the limited sense that it is not generated from within that layer alone.
+
+That is why the language of limiting process is useful.
+
+\begin{definition}[Introduced here]
+A \emph{step-mechanization process over $A$} is a family of $A$-computable approximations $g(x,s)$ whose pointwise limit, when it exists, determines a stabilized outcome representing one formal route toward a stronger layer above $A$.
+\end{definition}
+
+By the relative limit lemma, such stabilized outcomes are exactly the $A'$-computable sets. So a one-step shift from execution to stable revision naturally corresponds to passing from $A$ to $A'$.
+
+This suggests the following interpretation:
+\begin{itemize}[leftmargin=1.5em]
+    \item a computational layer is determined relative to one oracle $A$;
+    \item stabilized limiting processes over that layer correspond naturally to $A'$;
+    \item in a step-based progression generated by $S$, one sets $A_0=\emptyset$ and $A_{n+1}=S(A_n)$;
+    \item open-ended ascent is better modeled by a sequence $(A_s)$ than by one frozen oracle.
+\end{itemize}
+
+\section{Progressive Oracle Sequences}
+
+The intended theoretical move can now be stated more sharply. The point is not to claim that one individual agent stands outside computation. The point is to model the historically extended role by which new layers of effective procedure are repeatedly generated.
+
+\begin{definition}[Introduced here]
+A \emph{progressive oracle sequence} is a strict progressive sequence $(H_s)_{s \in \mathbb{N}}$ of computational layers. In interpretation, it is intended to model historically accumulated capacities for step-mechanization, correction, abstraction, and reframing.
+\end{definition}
+
+\begin{definition}[Introduced here]
+A progressive oracle sequence is \emph{step-mechanizing} if for each $s$ one has
+\begin{equation}
+H_s \strictT H_{s+1} \strictT H_s'.
+\end{equation}
+\end{definition}
+
+\begin{definition}[Introduced here]
+A progressive oracle sequence is \emph{jump-realizing} if for each $s$ one has
+\begin{equation}
+H_s' \T H_{s+1}.
+\end{equation}
+\end{definition}
+
+\begin{definition}
+Given a progressive oracle sequence $(H_s)$, its \emph{whole-process oracle} is the countable join
+\begin{equation}
+H_{\oplus} = \bigoplus_{s \in \mathbb{N}} H_s
+= \{ \langle s,x \rangle : x \in H_s \}.
+\end{equation}
+\end{definition}
+
+On this formulation, the claim is not that any one stage or agent transcends computability. The claim is instead:
+\begin{quote}
+At any layer $H_s$, some decision problems may already be mechanized and therefore computable relative to $H_s$. But the broader historical progression is not adequately represented by any one mechanized layer, because each layer can generate a new relative boundary and later layers can cross it.
+\end{quote}
+
+Interpreted structurally, this suggests a more disciplined claim than either ``internal iteration is sufficient'' or ``one fixed procedure exhausts the process.'' The sharper interpretive thesis is:
+\begin{quote}
+At any given mechanized layer, internal iteration remains bounded by the computational resources of that layer, whereas transitions to stronger layers occur at the level of step-mechanization, correction, abstraction, and reframing.
+\end{quote}
+
+\begin{proposition}[Whole-process non-capture]
+Let $(H_s)$ be a strict progressive oracle sequence, and let $H_{\oplus}$ be its whole-process oracle. Then for every layer $s$, one has $H_{\oplus} \not\T H_s$.
+\end{proposition}
+
+\begin{proof}
+For each $s$, the oracle $H_{\oplus}$ computes $H_{s+1}$ by projecting to the $(s+1)$st component of the join. If $H_{\oplus} \T H_s$, then transitivity would give $H_{s+1} \T H_s$, contradicting strictness.
+\end{proof}
+
+\begin{remark}
+This proposition strengthens the layerwise picture by providing a single global object for the whole process. It captures, in a standard degree-theoretic way, the idea that no finite layer contains the entire historical progression.
+\end{remark}
+
+\section{An Engineering Analogy}
+
+Complex engineered systems do not remove the need for this picture; they merely make the layered displacement easier to see.
+
+In a familiar coding setting, execution can itself become mechanized, and later rule-specification can also become mechanized, yet higher-order activities still remain: setting objectives, selecting abstractions, judging outcomes, and reframing the task. Figure~\ref{fig:coding-layer-analogy} is included only as an illustration of this upward displacement of specification.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    >=Latex,
+    every node/.style={align=center},
+    layerbox/.style={
+        draw,
+        rounded corners=2pt,
+        font=\footnotesize,
+        text width=2.7cm,
+        minimum width=2.9cm,
+        minimum height=1.45cm,
+        fill=gray!12
+    }
+]
+\node[layerbox] (m1) at (-5.1,0) {Mechanized execution\\settled procedure};
+\node[layerbox] (m2) at (-1.7,0) {Rule specification\\specify procedures};
+\node[layerbox] (m3) at (1.7,0) {Automated generation\\inside mechanized environment};
+\node[layerbox] (m4) at (5.1,0) {Meta-level reframing\\set aims and criteria};
+\draw[->] (m1.east) -- (m2.west);
+\draw[->] (m2.east) -- (m3.west);
+\draw[->] (m3.east) -- (m4.west);
+\end{tikzpicture}
+\caption{Illustrative coding analogy for upward displacement across layers of execution, specification, engineered generation, and meta-level reframing.}
+\label{fig:coding-layer-analogy}
+\end{figure}
+
+Formally, the point is not any contingent engineering claim about current tools. It is that once a new level is absorbed into a mechanized system, the same structural question reappears at the next meta-level. Hence the relevant object is not one machine but a tower of relative layers.
+
+\section{Two Proof Schematics}
+
+Before stating the broader theorem program, it is useful to record two proof patterns that already emerge from the present framework. These are not the deepest claims in the paper, but they show that the framework is mathematically operative rather than merely interpretive.
+
+\subsection{Whole-Process Non-Capture}
+
+The proposition on whole-process non-capture is short, but it does genuine conceptual work. The key observation is that the join
+\begin{equation}
+H_{\oplus}=\bigoplus_{s \in \mathbb{N}} H_s
+\end{equation}
+uniformly encodes each layer of the process. In particular, for every $s$, the oracle $H_{\oplus}$ can recover the entire set $H_{s+1}$ simply by projecting to the $(s+1)$st coordinate.
+
+Now suppose toward contradiction that $H_{\oplus} \T H_s$ for some fixed layer $s$. Then, by transitivity of Turing reducibility, one would obtain
+\begin{equation}
+H_{s+1} \T H_{\oplus} \T H_s.
+\end{equation}
+But strictness of the progressive oracle sequence says $H_s \strictT H_{s+1}$, hence $H_{s+1} \not\T H_s$. This contradiction shows that no finite layer computes the joined oracle of the entire process.
+
+What matters here is not merely the contradiction itself, but the form of it. The whole process can be represented as one standard recursion-theoretic object, and that object still lies beyond every finite layer. This is stronger than saying only that each layer misses its own jump.
+
+\subsection{Finite Iteration Versus Limit Ascent}
+
+The internal self-modification theorem and its companion proposition isolate a second proof pattern. Suppose that one begins with an oracle $A$ and allows an $A$-computable rule
+\begin{equation}
+e_{s+1}=F(e_s)
+\end{equation}
+to update indices of $A$-oracle machines. At every finite layer $s$, the machine coded by $e_s$ is still just an $A$-oracle machine. Its output therefore remains in $\mathcal{C}(A)$ by definition of oracle computation. No amount of finite index updating changes the oracle $A$.
+
+The situation changes once one passes from finite iteration to stabilization. If the evolving system produces an $A$-computable approximation $g(x,s)$ that converges pointwise, then the limit object is no longer merely a finite-layer output. By the relative limit lemma, the stabilized set belongs to the $A'$-degree.
+
+This yields a sharp structural contrast:
+\begin{itemize}[leftmargin=1.5em]
+    \item finite internal iteration stays within the original degree;
+    \item stabilized revision can raise the degree by one jump.
+\end{itemize}
+
+That contrast is one of the clearest mathematical expressions of the paper's broader thesis. Mere repetition inside a mechanized layer does not by itself explain progression. Progress enters when one considers the limiting behavior of revision, correction, and stabilization.
+
+\section{Main Theorems}
+
+The framework above yields a substantial theorem-proof core. The results below operate at four different levels, and it is useful to mark that distinction explicitly. The first theorem concerns any single layer and its canonical jump boundary. The second theorem is the main jump-based bridge: it uses the relative limit lemma to connect convergent revision with computation in $A'$. The third theorem is a structural non-capture result for strict progressive sequences; its substantive content lies in the whole-process oracle, not merely in the immediate witness $H_{s+1}$. The final theorem-proposition pair analyzes finite internal self-modification together with its contrastive limit-stabilization companion; this pair gives the closest proved result in the paper to the intended step-mechanization picture. Together these results establish that the new direction has real mathematical content, even though a full theory of step-mechanization would require further development.
+
+\begin{theorem}[Local closure versus escape]
+For every computational layer determined relative to $A$, the class $\mathcal{C}(A)$ is locally closed under oracle computation, but there exists a canonically associated set, namely $A'$, that is not solvable within that same layer.
+\end{theorem}
+
+\begin{proof}
+Local closure is exactly the local-closure proposition proved earlier. For escape, the jump theorem gives $A' \not\T A$. Since
+\begin{equation}
+\mathcal{C}(A)=\{B : B \T A\},
+\end{equation}
+it follows that $A' \notin \mathcal{C}(A)$. Thus $\mathcal{C}(A)$ is closed under internal oracle computation while still possessing a canonical external boundary.
+\end{proof}
+
+\begin{theorem}[Revision corresponds to the jump]
+If meta-level correction over a layer $A$ is modeled as an $A$-computable process of repeated revision that converges pointwise, then every stabilized outcome is computable in $A'$. Conversely, every $A'$-computable set can be represented by such a convergent revision process.
+\end{theorem}
+
+\begin{proof}
+Let $B$ be the stabilized outcome. By assumption there is an $A$-computable approximation $g(x,s)$ such that
+\begin{equation}
+\lim_{s \to \infty} g(x,s)
+\end{equation}
+exists for every $x$ and equals the characteristic function of $B$. By definition, $B$ is limit-computable relative to $A$. The relative limit lemma therefore yields $B \T A'$.
+
+Conversely, if $B \T A'$, then the same lemma implies that $B$ is limit-computable relative to $A$. Hence there exists an $A$-computable approximation $g(x,s)$ converging pointwise to the characteristic function of $B$. This is exactly the required convergent revision process.
+\end{proof}
+
+\begin{remark}
+This is the central bridge theorem of the paper. It is the main formal justification for treating limiting revision, stabilization, and correction as naturally associated with the jump rather than with ordinary computation inside a fixed layer.
+\end{remark}
+
+\begin{remark}[Further technical extension]
+A natural further extension would be the following: if layer-$n$ step-mechanization is defined by $n$ nested levels of stable revision over a base oracle $A$, then the resulting class of decision problems should coincide, up to Turing equivalence, with computation relative to the $n$th jump $A^{(n)}$. Establishing this would require a sufficiently robust formal notion of ``nested stable revision,'' which is not developed here.
+\end{remark}
+
+\begin{theorem}[Structural non-capture for strict progressive sequences]
+Let $(H_s)$ be a strict progressive oracle sequence. Then for every layer $s$ there exists a set solvable at some later layer but not solvable at layer $s$. Moreover, if $H_{\oplus} = \bigoplus_s H_s$ is the associated whole-process oracle, then $H_{\oplus} \not\T H_s$ for every finite layer $s$. Hence no finite layer $H_s$ captures the full process.
+\end{theorem}
+
+\begin{proof}
+Fix $s$. Since the process is strict, one has $H_{s+1} \not\T H_s$ while trivially $H_{s+1} \T H_{s+1}$. Thus the set
+\begin{equation}
+B_s = H_{s+1}
+\end{equation}
+is solvable at the later layer $H_{s+1}$ but not at layer $H_s$.
+
+For the whole-process claim, the whole-process non-capture proposition proved earlier shows that $H_{\oplus} \not\T H_s$ for every $s$. Consequently no finite layer computes the joined oracle of the entire progressive sequence. Combining the two clauses, no finite layer captures the full process.
+\end{proof}
+
+\begin{remark}
+The first clause is only the immediate layerwise witness $H_{s+1}$. The stronger content is the second clause: the joined oracle $H_{\oplus}$ remains beyond every finite stage of the sequence.
+\end{remark}
+
+The next theorem and proposition should be read as a pair. The theorem by itself records the degree-boundedness of finite internal self-modification, while the proposition that follows extracts the stronger conclusion relevant to step-mechanization: no finite internally generated stage realizes genuine cross-layer ascent.
+
+\begin{theorem}[Internal self-modification is degree-bounded]
+Fix an oracle $A$. Let $F$ be an $A$-computable total function on indices of $A$-oracle Turing machines, and let $(e_s)_{s \in \mathbb{N}}$ be the sequence defined by
+\begin{equation}
+e_{s+1}=F(e_s).
+\end{equation}
+Then for every finite layer $s$, the set decided by the machine with index $e_s$ is in $\mathcal{C}(A)$. Hence finite internal self-modification driven by an $A$-computable index-update rule never leaves the $A$-degree. In particular, no such finite layer computes $A'$.
+\end{theorem}
+
+\begin{proof}
+For each finite layer $s$, the index $e_s$ is, by construction, an index of an $A$-oracle Turing machine. Let $B_s$ denote the set decided by that machine. Then, by the definition of oracle computation, one has $B_s \T A$, so $B_s \in \mathcal{C}(A)$.
+
+Thus every finite layer of the self-modification process remains internal to the original oracle layer $A$. Since $A' \notin \mathcal{C}(A)$ by the local incompleteness proposition, no such finite layer computes $A'$.
+\end{proof}
+
+\begin{proposition}[Finite internal iteration does not realize step-mechanization]
+Under the hypotheses of the previous theorem, no finite stage of the internally self-modifying process yields a set $C$ with
+\begin{equation}
+A \strictT C.
+\end{equation}
+In particular, no finite internally generated stage is a step-mechanization of $A$.
+\end{proposition}
+
+\begin{proof}
+Let $B_s$ be the set decided at finite stage $s$. By the previous theorem, $B_s \T A$. If one had $A \strictT B_s$, then by definition $B_s \not\T A$, a contradiction. Hence no finite stage yields a set strictly above $A$. Since every step-mechanization $S(A)$ must satisfy $A \strictT S(A)$, no finite stage realizes a step-mechanization of $A$.
+\end{proof}
+
+\begin{remark}
+This is the precise recursion-theoretic content of the claim that mere within-layer extension does not by itself produce cross-layer ascent. So long as the update process remains internal to the original oracle layer, every finite stage stays bounded by that same layer.
+\end{remark}
+
+\begin{proposition}[Companion to internal self-modification: stabilization can raise the degree]
+Fix an oracle $A$. Suppose that an internally self-modifying $A$-oracle system produces an $A$-computable approximation $g(x,s)$ whose pointwise limit exists for every $x$. Then the stabilized output
+\begin{equation}
+B(x)=\lim_{s \to \infty} g(x,s)
+\end{equation}
+is computable in $A'$.
+\end{proposition}
+
+\begin{proof}
+This is an immediate application of the relative limit lemma.
+\end{proof}
+
+\noindent\textit{Interpretive role.} Self-modification is not irrelevant; the point is that finite internal iteration stays within the original degree and therefore does not by itself realize step-mechanization of the base layer. The natural route to stronger power is not finite index updating by itself, but limit stabilization.
+
+\begin{conjecture}[Open-ended progression requires externalized ascent]
+Within the present framework, any mathematically adequate model of open-ended intelligence must be represented not by a single settled oracle but by a strict progressive sequence of layers, and in the intended stronger case by a step-mechanizing sequence, whose relative power is unbounded in the relevant hierarchy.
+\end{conjecture}
+
+This is the broad conceptual thesis that extends beyond the proved core. The preceding theorems establish the local-versus-progressive structure in mathematically explicit form; the further technical extension above and the conjecture indicate natural directions for later development, especially if one seeks a sharper theorem characterizing open-ended ascent in terms of strict or step-mechanizing progression.
+The paper does not prove that no single stronger oracle, perhaps high in the classical hierarchies, could represent some later stabilized stage. Its narrower claim is that open-ended ascent, in the sense studied here, is not captured by computation within any one already settled layer alone.
+
+\section{Further Extensions}
+
+Even with this proved core in place, several further extensions remain available.
+\begin{itemize}[leftmargin=1.5em]
+    \item Whether the present formalization by sets of naturals (decision problems) should later be generalized to partial functions, broader problem classes, or families of specification acts.
+    \item Whether the relevant hierarchy should be the jump hierarchy, the arithmetic hierarchy, the hyperarithmetical hierarchy, or a degree-theoretic notion of cofinal ascent.
+    \item How a realization theory for admissible step-mechanization schemas should be stated, for example by requiring $S(A)$ to solve some designated family of tasks outside $\mathcal{C}(A)$ but still below $A'$.
+    \item Whether a progressive oracle sequence should be defined extensionally as a sequence of sets, or intensionally as a sequence of rule-generating operators.
+    \item How much of the framework should be stated as classical theorem, and how much should remain interpretive.
+\end{itemize}
+
+These are not objections to the project. They are natural directions for further development.
+
+\section{Condensed Thesis}
+
+The conceptual core can now be stated compactly. A single machine, even an oracle machine, captures computation only relative to one settled oracle. Relative uncomputability shows that every such oracle has a precise boundary. The Turing jump and the relative limit lemma then suggest that correction, revision, and stabilization should be modeled not inside the same layer, but at a stronger relative level. The right formal object for this aspect of intelligence is therefore not merely a machine but a progressive structure of layer-to-layer ascent. No single settled mechanized layer exhausts that structure. This is the sense in which the paper answers its title question: intelligence is interpreted not as a static essence, but as the limiting-process structure by which mechanized layers are repeatedly exceeded.
+
+Several objections can be stated briefly. Self-modification, tool use, larger data resources, and expanding memory do not by themselves escape computation within a mechanized layer; at most they enlarge the operative system, which still carries a relative boundary once stabilized. A stronger objection is that the bearer of progressive step-mechanization might itself eventually be mechanized. The present paper does not deny this as an abstract possibility. It denies only that such a conclusion follows from computation within one settled layer alone.
+
+\section{Classical Sources}
+
+The paper's formal backbone relies on a small number of classical ideas and source traditions:
+\begin{itemize}[leftmargin=1.5em]
+    \item Turing's analysis of computability, originating in ``On Computable Numbers, with an Application to the Entscheidungsproblem'' \cite{Turing1936}.
+    \item Turing's oracle machines and relative computability, originating in ``Systems of Logic Based on Ordinals'' \cite{Turing1939}.
+    \item Turing's machine-intelligence framing in ``Computing Machinery and Intelligence'' \cite{Turing1950}.
+    \item The jump operator and its strictness in relative computability \cite{Rogers1967,Sacks1963,Soare2016}.
+    \item The limit-computation tradition, especially the relativized form of Shoenfield's limit lemma \cite{Rogers1967,Soare2016}.
+    \item Degree-theoretic and oracle-computation methods for representing whole processes via joins of oracle sequences \cite{Soare2009,Soare2016}.
+\end{itemize}
+
+The paper does not attempt a full scholarly apparatus for every surrounding debate, but the intended mathematical lineage is entirely classical recursion theory.
+
+\begin{thebibliography}{9}
+
+\bibitem{Turing1936}
+A.~M. Turing.
+\newblock On computable numbers, with an application to the {E}ntscheidungsproblem.
+\newblock {\em Proceedings of the London Mathematical Society}, 42(2):230--265, 1937.
+
+\bibitem{Turing1939}
+A.~M. Turing.
+\newblock Systems of logic based on ordinals.
+\newblock {\em Proceedings of the London Mathematical Society}, 45(2):161--228, 1939.
+
+\bibitem{Turing1950}
+A.~M. Turing.
+\newblock Computing machinery and intelligence.
+\newblock {\em Mind}, 59(236):433--460, 1950.
+
+\bibitem{Sacks1963}
+G.~E. Sacks.
+\newblock Recursive enumerability and the jump operator.
+\newblock {\em Transactions of the American Mathematical Society}, 108(2):223--239, 1963.
+
+\bibitem{Rogers1967}
+H.~Rogers, Jr.
+\newblock {\em Theory of Recursive Functions and Effective Computability}.
+\newblock McGraw-Hill, New York, 1967.
+
+\bibitem{Soare2009}
+R.~I. Soare.
+\newblock Turing oracle machines, online computing, and three displacements in computability theory.
+\newblock {\em Annals of Pure and Applied Logic}, 160(3):368--399, 2009.
+
+\bibitem{Soare2016}
+R.~I. Soare.
+\newblock {\em Turing Computability: Theory and Applications}.
+\newblock Springer, Berlin, 2016.
+
+\end{thebibliography}
+
+\end{document}
