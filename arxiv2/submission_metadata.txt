@@ -1,0 +1,27 @@
+Title:
+The Computational Boundary of Inference: Capability Internalization, Training, and the Turing Jump
+
+Authors:
+Chien-Ping Lu
+
+Abstract:
+Claims about recursive self-improvement in AI often slide from repeated internal revision to the possibility of qualitatively stronger capability. This paper isolates a basic obstruction to that move in classical computability theory. For an oracle $A$, let $\mathcal{C}(A)=\{B : B \leq_T A\}$ be the corresponding computational layer. We prove that finite internal self-modification remains inside $\mathcal{C}(A)$, while stabilized revision is governed instead by the jump $A'$ via the relativized limit lemma. Together with a local closure versus escape theorem, this yields a clean formal separation between within-layer iteration and ascent to a stronger relative level. The point is not that stronger layers never arise, but that they are not explained by finite repetition inside one already settled layer. The resulting separation gives a computability-theoretic limit on a broad class of recursive-improvement narratives in which repeated internal updating is treated as sufficient for qualitative capability ascent.
+
+Comments:
+10 pages, no figures.
+
+Suggested primary category:
+math.LO
+
+Suggested secondary categories:
+cs.LO
+cs.AI
+
+Keywords:
+computability theory, recursion theory, oracle machines, relative computability, Turing jump, limit computation, self-modification, self-correction
+
+Fields to fill manually if desired:
+Affiliation:
+Email:
+ORCID:
+License:
