@@ -1,0 +1,58 @@
+\begin{thebibliography}{7}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Kamoi et~al.(2024)Kamoi, Zhang, Zhang, Han, and
+  Zhang]{Kamoi2024SelfCorrection}
+Ryo Kamoi, Yusen Zhang, Nan Zhang, Jiawei Han, and Rui Zhang.
+\newblock When can llms actually correct their own mistakes? a critical survey
+  of self-correction of llms.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 1417--1440, 2024.
+
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Yazdanbakhsh, and
+  Clark]{Madaan2023SelfRefine}
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah
+  Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank
+  Gupta, Bodhisattwa~Prasad Majumder, Katherine Hermann, Amir Yazdanbakhsh, and
+  Peter Clark.
+\newblock Self-refine: Iterative refinement with self-feedback.
+\newblock \emph{arXiv preprint arXiv:2303.17651}, 2023.
+
+\bibitem[Pan et~al.(2024)Pan, Saxon, Xu, Nathani, Wang, and
+  Wang]{Pan2024CorrectionSurvey}
+Liangming Pan, Michael Saxon, Wenda Xu, Deepak Nathani, Xinyi Wang, and
+  William~Yang Wang.
+\newblock Automatically correcting large language models: Surveying the
+  landscape of diverse automated correction strategies.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 484--506, 2024.
+
+\bibitem[Rogers(1967)]{Rogers1967}
+Jr. Rogers, Hartley.
+\newblock \emph{Theory of Recursive Functions and Effective Computability}.
+\newblock McGraw-Hill, New York, 1967.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`\i}, Raileanu, Lomeli,
+  Zettlemoyer, Cancedda, and Scialom]{Schick2023Toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`\i}, Roberta Raileanu, Maria
+  Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock \emph{arXiv preprint arXiv:2302.04761}, 2023.
+
+\bibitem[Soare(2016)]{Soare2016}
+Robert~I. Soare.
+\newblock \emph{Turing Computability: Theory and Applications}.
+\newblock Springer, Berlin, 2016.
+
+\bibitem[Turing(1939)]{Turing1939}
+Alan~M. Turing.
+\newblock Systems of logic based on ordinals.
+\newblock \emph{Proceedings of the London Mathematical Society}, 45\penalty0
+  (1):\penalty0 161--228, 1939.
+
+\end{thebibliography}

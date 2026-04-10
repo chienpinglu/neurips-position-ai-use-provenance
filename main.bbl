@@ -1,0 +1,93 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Behrouz et~al.(2025)Behrouz, Zhong, and
+  Mirrokni]{BehrouzZhongMirrokni2025Titans}
+Ali Behrouz, Peilin Zhong, and Vahab Mirrokni.
+\newblock Titans: Learning to memorize at test time.
+\newblock \emph{arXiv preprint arXiv:2501.00663}, 2025.
+
+\bibitem[Ershov(1970)]{Ershov1970}
+Yu.~L. Ershov.
+\newblock On a hierarchy of sets. iii.
+\newblock \emph{Algebra and Logic}, 9:\penalty0 20--31, 1970.
+
+\bibitem[Gold(1967)]{Gold1967}
+E.~Mark Gold.
+\newblock Language identification in the limit.
+\newblock \emph{Information and Control}, 10\penalty0 (5):\penalty0 447--474,
+  1967.
+
+\bibitem[Hardt and Sun(2024)]{HardtSun2024TTTNN}
+Moritz Hardt and Yu~Sun.
+\newblock Test-time training on nearest neighbors for large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Kamoi et~al.(2024)Kamoi, Zhang, Zhang, Han, and
+  Zhang]{Kamoi2024SelfCorrection}
+Ryo Kamoi, Yusen Zhang, Nan Zhang, Jiawei Han, and Rui Zhang.
+\newblock When can llms actually correct their own mistakes? a critical survey
+  of self-correction of llms.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 1417--1440, 2024.
+
+\bibitem[Madaan et~al.(2023)Madaan, Tandon, Gupta, Hallinan, Gao, Wiegreffe,
+  Alon, Dziri, Prabhumoye, Yang, Gupta, Majumder, Hermann, Yazdanbakhsh, and
+  Clark]{Madaan2023SelfRefine}
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah
+  Wiegreffe, Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, Shashank
+  Gupta, Bodhisattwa~Prasad Majumder, Katherine Hermann, Amir Yazdanbakhsh, and
+  Peter Clark.
+\newblock Self-refine: Iterative refinement with self-feedback.
+\newblock \emph{arXiv preprint arXiv:2303.17651}, 2023.
+
+\bibitem[Pan et~al.(2024)Pan, Saxon, Xu, Nathani, Wang, and
+  Wang]{Pan2024CorrectionSurvey}
+Liangming Pan, Michael Saxon, Wenda Xu, Deepak Nathani, Xinyi Wang, and
+  William~Yang Wang.
+\newblock Automatically correcting large language models: Surveying the
+  landscape of diverse automated correction strategies.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  12:\penalty0 484--506, 2024.
+
+\bibitem[Putnam(1965)]{Putnam1965}
+Hilary Putnam.
+\newblock Trial and error predicates and the solution to a problem of
+  mostowski.
+\newblock \emph{The Journal of Symbolic Logic}, 30\penalty0 (1):\penalty0
+  49--57, 1965.
+
+\bibitem[Rogers(1967)]{Rogers1967}
+Jr. Rogers, Hartley.
+\newblock \emph{Theory of Recursive Functions and Effective Computability}.
+\newblock McGraw-Hill, New York, 1967.
+
+\bibitem[Schick et~al.(2023)Schick, Dwivedi-Yu, Dess{\`\i}, Raileanu, Lomeli,
+  Zettlemoyer, Cancedda, and Scialom]{Schick2023Toolformer}
+Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`\i}, Roberta Raileanu, Maria
+  Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
+\newblock Toolformer: Language models can teach themselves to use tools.
+\newblock \emph{arXiv preprint arXiv:2302.04761}, 2023.
+
+\bibitem[Shoenfield(1959)]{Shoenfield1959}
+J.~R. Shoenfield.
+\newblock On degrees of unsolvability.
+\newblock \emph{Annals of Mathematics}, 69\penalty0 (3):\penalty0 644--653,
+  1959.
+
+\bibitem[Soare(2016)]{Soare2016}
+Robert~I. Soare.
+\newblock \emph{Turing Computability: Theory and Applications}.
+\newblock Springer, Berlin, 2016.
+
+\bibitem[Turing(1939)]{Turing1939}
+Alan~M. Turing.
+\newblock Systems of logic based on ordinals.
+\newblock \emph{Proceedings of the London Mathematical Society}, 45\penalty0
+  (1):\penalty0 161--228, 1939.
+
+\end{thebibliography}
