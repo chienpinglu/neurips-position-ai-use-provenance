@@ -1,5 +1,5 @@
 Title:
-The Computational Boundary of Inference: Capability Internalization, Training, and the Turing Jump
+Iteration Is Not Ascent: Capability Internalization, Training, and the Turing Jump
 
 Authors:
 Chien-Ping Lu
