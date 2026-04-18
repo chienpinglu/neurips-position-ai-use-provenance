@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -61,6 +61,13 @@ Timo Schick, Jane Dwivedi-Yu, Roberto Dess{\`\i}, Roberta Raileanu, Maria
   Lomeli, Luke Zettlemoyer, Nicola Cancedda, and Thomas Scialom.
 \newblock Toolformer: Language models can teach themselves to use tools.
 \newblock \emph{arXiv preprint arXiv:2302.04761}, 2023.
+
+\bibitem[Soare(2009)]{Soare2009}
+Robert~I. Soare.
+\newblock Turing oracle machines, online computing, and three displacements in
+  computability theory.
+\newblock \emph{Annals of Pure and Applied Logic}, 160\penalty0 (3):\penalty0
+  368--399, 2009.
 
 \bibitem[Soare(2016)]{Soare2016}
 Robert~I. Soare.
