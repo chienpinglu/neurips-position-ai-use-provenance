@@ -18,6 +18,9 @@
 \newtheorem{definition}{Definition}
 \newtheorem{proposition}{Proposition}
 \newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\theoremstyle{plain}
 
 \newcommand{\T}{\leq_T}
 \newcommand{\strictT}{<_T}
@@ -46,6 +49,18 @@
 \fbox{\begin{minipage}{0.94\linewidth}
 \footnotesize
 \textbf{Central position. Treating inference-time scaffolding inside one fixed deployed regime and successor-stage capability internalization in a later trained system as interchangeable evidence of capability growth is a category error that distorts evaluation, forecasting, and safety reasoning.} Without that distinction, the field systematically misidentifies what kind of progress has actually occurred.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\footnotesize
+\textbf{What this paper does \emph{not} claim.}
+(i)~That deployed ML systems literally instantiate oracle Turing machines, or that scaling, scaffolding, or RL post-training do not produce real capability gains.
+(ii)~That the unbounded computability framework is the correct \emph{resource} model for finite, polytime, token-budgeted systems; complexity-theoretic refinements are a separate and complementary concern.
+(iii)~That the relativized limit lemma is technically novel; it is classical, and is invoked only to keep a single distinction well-posed.
+(iv)~That ``ascent'' implies recursive self-improvement, runaway capability, or any specific safety scenario.
+(v)~That every ML setting cleanly admits a fixed deployed layer or successor system; in messy cases the framework is meant to discipline interpretation, not to force a verdict.
 \end{minipage}}
 \end{center}
 
@@ -186,19 +201,9 @@ Every finite-stage output remains Turing reducible to $A$. A set strictly above 
 
 \noindent This makes the first point sharper. The paper is not merely saying that one particular prompting loop fails to yield ascent; it is saying that finite internally generated revision over a fixed deployed layer is structurally the wrong kind of process to explain ascent.
 
-\begin{definition}
-A \emph{one-level limit process over $A$} is an $A$-computable approximation $g(x,s)$ such that for every $x$ the limit $\lim_{s \to \infty} g(x,s)$ exists.
-\end{definition}
-
-\begin{theorem}[Settled limits at the outer boundary]
-For every oracle $A$ and every set $B$, one has $B \T A'$ if and only if $B$ is the settled limit of a one-level limit process over $A$.
-\end{theorem}
-
-\begin{proof}
-If $B$ is the settled limit of such a process, then by definition it is limit-computable relative to $A$, so the relativized limit lemma yields $B \T A'$. Conversely, if $B \T A'$, the same lemma gives an $A$-computable approximation converging pointwise to $B$, which is exactly the required limit process.
-\end{proof}
-
-\noindent This is the refinement promised earlier. It is conditional rather than central: when the object one actually wants to reason about is the settled limit of a within-layer process and not any of its finite stages, limit-computability is the appropriate formal language and the comparison sits at the jump. Deeper nesting pushes the same logic to higher levels such as $A''$, but in this paper a single application is enough. A complementary bounded-side treatment develops related closure ideas in complexity-theoretic terms.
+\begin{remark}[Settled-limit refinement]
+A within-layer process whose stage-by-stage outputs converge pointwise is exactly an $A$-computable approximation in the sense of the previous definition. By the relativized limit lemma, its settled limit $B$ satisfies $B \T A'$ rather than $B \in \mathcal{C}(A)$. This is the refinement promised in the introduction. It is conditional rather than central: it applies only when the object one actually wants to reason about is the settled limit and not any finite stage. The paper does not claim this remark is technically novel; it is recorded only to keep that one distinction formally well-posed. A complementary bounded-side treatment develops related closure ideas in complexity-theoretic terms.
+\end{remark}
 
 \begin{definition}
 Let $S_A$ be a settled deployed system over $A$, and let $D$ be a task. An \emph{external guidance resource} for $D$ relative to $S_A$ is a set $E$ such that $D \T A \oplus E$. It is \emph{externally essential} if $D \not\T A$.
@@ -231,20 +236,14 @@ Current work on self-correction, tool use, and deployment-time adaptation in mod
 \paragraph{Training and internalization.}
 Training does not automatically constitute ascent, but it is a privileged empirical route by which ascent can become visible. When supervision, reward signals, search traces, retrieval structure, or human guidance that were previously outside one deployed system become built into a later one, the relevant event is capability internalization. Large-scale pre-training is one important example; finetuning, distillation, and retraining are others. What matters is not generic parameter improvement, but absorption of guidance that was previously external and genuinely needed relative to the old deployed regime.
 
-\paragraph{No-border claims and nested learning.}
-Claims that nested learning or sufficiently rich adaptation erase the distinction between inference and genuine capability growth \citep{BehrouzEtAl2025NestedLearning} should therefore be read with care. A paper such as ``Nested Learning'' can be read as moving from the observation that multi-level adaptation yields smooth capability gains to the suggestion that the border between inference-time adjustment and deeper capability change has softened. The present paper does not deny the empirical observation. It asks a sharper question: is the process still generated by one fixed deployed update law, or has external guidance become native capability in a successor system? Nested procedures may be powerful while still remaining within one fixed-law regime. The border does not disappear merely because progress looks smooth, and treating the two formal possibilities as one is exactly the conflation that makes scaffolded gains too easy to overread as evidence of open-ended capability growth.
+\paragraph{Three named opposing views.}
+The position defended here cuts against three currently influential readings, each named for clarity. (a)~\emph{Pure scaling.} Empirical scaling laws \citep{Kaplan2020ScalingLaws,Hoffmann2022Chinchilla} are sometimes read as showing that aggregate compute, parameters, and data are themselves the relevant axes of capability, with the deployment / training distinction relegated to engineering detail. (b)~\emph{Test-time compute as capability.} Recent work on test-time scaling, chain-of-thought, and reasoning-style inference \citep{Snell2024TestTimeCompute,OpenAI2024o1,DeepSeek2025R1} is regularly summarized as ``the model can now reason,'' even when the gain is produced by a longer fixed-policy inference procedure on top of a deployed base. (c)~\emph{No-border adaptation.} Nested-learning views \citep{BehrouzEtAl2025NestedLearning} suggest that once adaptation is sufficiently rich and multi-level, the border between inference-time adjustment and deeper capability change softens. The present paper denies none of the empirical observations. It denies only the inferential slide they invite: in each case, the right structural question is whether the process is still generated by one fixed deployed update law, or whether external guidance has become native capability in a later trained system. Smooth empirical curves, by themselves, do not answer that question.
 
-\paragraph{Worked example: one workflow, two readings.}
-Consider a model-assisted coding workflow. A deployed agent repeatedly calls the same retrieval stack, unit-test harness, and verifier under one fixed control policy: that is within-layer activity, and benchmark gains here are evidence about what the deployed regime can extract, not about a stronger underlying capability. If later distillation makes guidance that previously came from the verifier or human edits natively available in a successor model, the relevant event is capability internalization in a successor system. The same pipeline supports two genuinely different readings, and the paper's claim is that they should not be silently merged. (If one specifically asks about the settled limit approached by repeated correction rather than any finite stage, that is the refinement above; in routine reporting it rarely needs to be invoked separately.)
+\paragraph{Case study: reasoning models and test-time compute.}
+The reasoning-model wave---OpenAI's o1 \citep{OpenAI2024o1} and the openly-described DeepSeek-R1 \citep{DeepSeek2025R1}---is the cleanest contemporary illustration of the conflation. Two structurally different operations are routinely reported under one label. First, RL post-training on reasoning traces converts a base language model into a distinct deployed reasoning model; in the paper's terms, this is successor-stage internalization, with the post-trained system occupying a stronger relative level than the base it was trained from. Second, that deployed reasoning model is then run with longer inference traces and larger test-time compute budgets, and benchmark performance climbs further \citep{Snell2024TestTimeCompute}; that climb is within-layer activity inside the already-deployed reasoning system, governed by its own fixed inference procedure. The standard public framing collapses both into ``the model got better at reasoning.'' On the present taxonomy these are different events with different evidential force: the first changed which system is deployed, the second changed only the inference budget within that system. A safety evaluation or capability forecast that does not separate them systematically conflates ``how good is this deployed system'' with ``how much inference can we afford to spend.'' The same logic applies to agentic benchmark gains \citep{Jimenez2024SWEbench,Yao2023ReAct}: a scaffolded controller repeatedly querying tools and verifiers can extract substantially more from a fixed deployed model, but until the relevant capability is internalized into a successor system, that gain is workflow evidence, not model evidence.
 
-\paragraph{Concrete misreading 1: training-time and test-time scaling.}
-\emph{Common reading.} Training-time scaling and test-time scaling are placed side by side as though they were the same kind of evidence expressed in two different ways, and aggregate serving compute is sometimes folded into the same picture under the generic label of ``more compute.'' \emph{What the paper says instead.} Gains from richer test-time scaffolding are, in the first instance, evidence about what can be extracted from one fixed deployed regime, whereas gains from training may reflect what a later system has internalized as native capability. Aggregate serving compute is different again: it is mainly a throughput fact about how many users or requests a deployment can support, not evidence that a stronger capability has been learned or internalized. Similar curves, budgets, or benchmark gains therefore do not by themselves justify the same interpretation. \emph{What should be reported.} Claims of improvement should state whether the gain comes from a fixed inference scaffold, from a later trained system, or merely from more deployment-time serving capacity; rarer claims about the settled limit of a within-layer process should also be flagged as such.
-
-\paragraph{Concrete misreading 2: agentic scaffolded success.}
-\emph{Common reading.} Strong results from coding agents, tool-using systems, or other agentic workflows are often overread as if the underlying model had already acquired the same capability natively, or as if richer orchestration itself showed ascent. \emph{What the paper says instead.} Success may come from a fixed controller repeatedly querying tools, retrieval, verifiers, or external feedback under one deployed regime. That can matter greatly while still remaining within-layer. The familiar observation that a weaker model with more retries, more search, or a larger inference budget often cannot match a stronger model is exactly what one should expect if within-regime iteration is not interchangeable with access to a stronger capability base. \emph{What should be reported.} Agentic benchmark gains should be reported first as workflow-level evidence unless there is separate evidence that the capability has been internalized into a successor system.
-
-\paragraph{The cost of conflation: a concrete case.}
-Suppose a system improves from 40\% to 85\% on a coding benchmark after adding a verifier loop, retrieval stack, and human-feedback channel to a fixed deployed model. Under current reporting practice, this is frequently summarized as ``the model improved.'' On the present taxonomy, nothing about the model changed; the workflow did. The gain is within-layer evidence about what can be extracted from one settled regime, not evidence that the model has internalized the relevant capability. If a later evaluation drops the scaffold and tests the base model alone, performance reverts. The practical consequence is direct: a safety evaluation or capability forecast built on the scaffolded score systematically overstates what the deployed model can do natively. This is not a hypothetical failure mode; it is a predictable consequence of treating workflow gains and model gains as the same kind of evidence.
+\paragraph{Reporting prescription.}
+Operationally, claims of improvement should state which deployed system is being evaluated, what fixed inference procedure (scaffold, tool stack, reasoning budget, RL-distilled control loop) is used at evaluation time, and whether any later claim is being made that the same capability has been internalized into a strictly newer trained system. The familiar fact that a weaker model with more retries or a larger inference budget often cannot match a stronger model is exactly what one should expect if within-regime iteration is not interchangeable with access to a stronger capability base.
 
 \section{Workflow Archetypes}
 
