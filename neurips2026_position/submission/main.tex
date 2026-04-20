@@ -252,12 +252,12 @@ The reasoning-model wave---OpenAI's o1 \citep{OpenAI2024o1} and the openly-descr
 ]
 \draw[->, gray!50!black, line width=0.6pt] (-0.3,0) -- (8.0,0);
 \node[font=\footnotesize] at (4.0,-0.5) {within-layer axis (inference budget)};
-\draw[->, gray!50!black, line width=0.6pt] (0,-0.3) -- (0,4.6);
-\node[font=\footnotesize, rotate=90] at (-0.55,2.15) {successor-stage axis};
+\draw[->, gray!50!black, line width=0.6pt] (0,-0.3) -- (0,5.4);
+\node[font=\footnotesize, rotate=90] at (-0.55,2.5) {successor-stage axis};
 
 \node[sys] (v3) at (1.6, 0.5) {DeepSeek-V3\\39.2};
 \node[sys, fill=blue!8] (rzero) at (1.6, 2.0) {DeepSeek-R1-Zero\\71.0};
-\node[sys, fill=blue!18] (r1) at (1.6, 3.8) {DeepSeek-R1\\79.8};
+\node[sys, fill=blue!18] (r1) at (1.6, 4.6) {DeepSeek-R1\\79.8};
 \node[sys, fill=red!10] (rzero64) at (5.7, 2.0) {DeepSeek-R1-Zero\\+ cons@64\\86.7};
 
 \draw[succarrow] (v3.north) -- (rzero.south) node[midway, right, annot] {RL post-training};
