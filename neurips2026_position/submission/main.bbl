@@ -18,6 +18,16 @@ Ali Behrouz, Peilin Zhong, and Vahab Mirrokni.
 \newblock Titans: Learning to memorize at test time.
 \newblock \emph{arXiv preprint arXiv:2501.00663}, 2025{\natexlab{b}}.
 
+\bibitem[Chervonyi et~al.(2025)Chervonyi, Trinh, Ol\v{s}\'{a}k, Yang, Nguyen,
+  Menegali, Jung, Kim, Verma, Le, and Luong]{Chervonyi2025AlphaGeometry2}
+Yuri Chervonyi, Trieu~H. Trinh, Miroslav Ol\v{s}\'{a}k, Xiaomeng Yang, Hoang~H.
+  Nguyen, Marcelo Menegali, Junehyuk Jung, Junsu Kim, Vikas Verma, Quoc~V. Le,
+  and Thang Luong.
+\newblock Gold-medalist performance in solving olympiad geometry with
+  {AlphaGeometry2}.
+\newblock \emph{Journal of Machine Learning Research}, 26\penalty0
+  (241):\penalty0 1--39, 2025.
+
 \bibitem[{DeepSeek-AI}(2025)]{DeepSeek2025R1}
 {DeepSeek-AI}.
 \newblock {DeepSeek-R1}: Incentivizing reasoning capability in {LLMs} via
@@ -34,14 +44,6 @@ Moritz Hardt and Yu~Sun.
 Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et~al.
 \newblock Training compute-optimal large language models.
 \newblock \emph{arXiv preprint arXiv:2203.15556}, 2022.
-
-\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
-  Narasimhan]{Jimenez2024SWEbench}
-Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
-  Press, and Karthik Narasimhan.
-\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
-\newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2024.
 
 \bibitem[Kamoi et~al.(2024)Kamoi, Zhang, Zhang, Han, and
   Zhang]{Kamoi2024SelfCorrection}
@@ -112,18 +114,16 @@ Robert~I. Soare.
 \newblock \emph{Turing Computability: Theory and Applications}.
 \newblock Springer, Berlin, 2016.
 
+\bibitem[Trinh et~al.(2024)Trinh, Wu, Le, He, and
+  Luong]{Trinh2024AlphaGeometry}
+Trieu~H. Trinh, Yuhuai Wu, Quoc~V. Le, He~He, and Thang Luong.
+\newblock Solving olympiad geometry without human demonstrations.
+\newblock \emph{Nature}, 625\penalty0 (7995):\penalty0 476--482, 2024.
+
 \bibitem[Turing(1939)]{Turing1939}
 Alan~M. Turing.
 \newblock Systems of logic based on ordinals.
 \newblock \emph{Proceedings of the London Mathematical Society}, 45\penalty0
   (1):\penalty0 161--228, 1939.
-
-\bibitem[Yao et~al.(2023)Yao, Zhao, Yu, Du, Shafran, Narasimhan, and
-  Cao]{Yao2023ReAct}
-Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan,
-  and Yuan Cao.
-\newblock {ReAct}: Synergizing reasoning and acting in language models.
-\newblock \emph{International Conference on Learning Representations (ICLR)},
-  2023.
 
 \end{thebibliography}
