@@ -131,7 +131,7 @@ In plain ML terms, $\mathcal{C}(A_0)$ is everything the deployed system can prod
 \[
 A_0 \strictT A_1 \T A_0',
 \]
-a step-by-step climb in which each ascent strictly raises the deployed oracle but stays within the jump of its predecessor. Iterating gives $A_0 \strictT A_1 \strictT A_2 \strictT \cdots$ with no maximum element in the Turing degrees: the ascent ladder has no top, and the only way to a higher landing $\mathcal{C}(A_{n+1})$ is a fresh ascent step $A_n \strictT A_{n+1}$---progress has the shape of a staircase, not a slope. The unbounded setting is deliberately chosen, because it sharpens the structural separation rather than the quantitative ceiling: the same kind-distinction holds even under unlimited compute, so no bounded amount of engineering---larger budgets, deeper scaffolds, longer reasoning traces---collapses it.
+a step-by-step climb in which each ascent strictly raises the deployed oracle but stays within the jump of its predecessor. Iterating gives $A_0 \strictT A_1 \strictT A_2 \strictT \cdots$ with no maximum element in the Turing degrees: the ascent ladder has no top, and the only way to a higher landing $\mathcal{C}(A_{n+1})$ is a fresh ascent step $A_n \strictT A_{n+1}$---progress has the shape of a staircase, not a slope (formally: the y-axis traverses Turing degrees, the x-axis the principal ideal $\{X : X \T A_n\}$). The unbounded setting is deliberately chosen, because it sharpens the structural separation rather than the quantitative ceiling: the same kind-distinction holds even under unlimited compute, so no bounded amount of engineering---larger budgets, deeper scaffolds, longer reasoning traces---collapses it.
 
 We record one classical result so the settled-limit case can be stated cleanly. Intuitively, an object is limit-computable relative to $A_0$ when an $A_0$-computable procedure produces a stage-by-stage guess about it that eventually stabilizes pointwise, even if no single stage knows when stability has been reached. The relativized limit lemma below (a classical statement applied here at $A_0$) identifies exactly this class with the computational content of the jump $A_0'$, which is why settled limits of within-layer processes cannot in general be classified inside $\mathcal{C}(A_0)$ but are well-posed at $A_0'$. This is the only role the lemma plays in the paper.
 
@@ -242,9 +242,9 @@ The reasoning-model wave---OpenAI's o1 \citep{OpenAI2024o1} and the openly-descr
     annot/.style={font=\footnotesize\itshape, fill=white, inner sep=2pt}
 ]
 \draw[->, gray!50!black, line width=0.6pt] (-0.3,0) -- (8.0,0);
-\node[font=\footnotesize] at (4.0,-0.5) {within-layer axis};
+\node[font=\footnotesize] at (4.0,-0.5) {within-layer axis ($\T A_n$)};
 \draw[->, gray!50!black, line width=0.6pt] (0,-0.3) -- (0,5.4);
-\node[font=\footnotesize, rotate=90] at (-0.55,2.5) {successor-stage axis};
+\node[font=\footnotesize, rotate=90] at (-0.55,2.5) {successor-stage axis ($\deg_T A_n$)};
 \node[sys] (v3) at (1.6, 0.5) {DeepSeek-V3\\39.2};
 \node[sys, fill=blue!8] (rzero) at (1.6, 2.0) {R1-Zero\\71.0};
 \node[sys, fill=blue!18] (r1) at (1.6, 4.6) {R1\\79.8};
@@ -267,8 +267,8 @@ The reasoning-model wave---OpenAI's o1 \citep{OpenAI2024o1} and the openly-descr
 ]
 \draw[->, gray!50!black, line width=0.6pt] (-0.55,-0.4) -- (-0.55,5.5);
 \draw[->, gray!50!black, line width=0.6pt] (-0.55,0) -- (4.2,0);
-\node[font=\footnotesize, rotate=90] at (-1.0,2.55) {successor-stage axis};
-\node[font=\footnotesize] at (2.0,-0.45) {coverage / support axis};
+\node[font=\footnotesize, rotate=90] at (-1.0,2.55) {successor-stage axis ($\deg_T A_n$)};
+\node[font=\footnotesize] at (2.0,-0.45) {coverage axis ($\T A_n$)};
 \node[sys] (ag1) at (1.2,0.85) {AlphaGeometry\\54};
 \node[sys, fill=blue!18] (ag2) at (1.2,4.2) {AlphaGeometry2\\84};
 \draw[succarrow] (ag1.north) -- (ag2.south) node[pos=0.72, right, annot] {expanded language\\stronger engine\\Gemini+search};
@@ -339,9 +339,9 @@ First, claims about recursive improvement should name which axis they sit on: fi
 
 \section{Conclusion}
 
-ML progress moves along two structurally distinct axes. Scaffolded composition explores the layer determined by one fixed deployed oracle. Ascent is the production of a strictly stronger successor oracle on which a new layer can then be built. The paper's formal core shows that each fixed-oracle layer has a precise structural reach (Theorem~\ref{thm:degree-bounded}) and that ascent is a different kind of event in which a later training stage produces a strictly stronger successor oracle that natively realizes capability previously requiring external guidance (Proposition~\ref{prop:internalization-ascent}). The role of the formalism is descriptive: to make movement across the broader ML landscape distinguishable rather than to literalize any single named model. Both kinds of progress can be substantial; they are structurally distinct, not graded. They also have different historical resonance, though both trace to Turing himself: scaffolded composition continues the conventional computing progression that has run since his 1936 analysis of computability; ascent is a case of \emph{delayed actualization}, a piece of Turing's 1939 work on relative computability that stayed largely inside recursion theory until modern ML supplied the universal answering substrate it required.
+ML progress moves along two structurally distinct axes. Scaffolded composition explores the layer $\mathcal{C}(A_n)$ determined by one fixed deployed oracle, with a precise structural ceiling (Theorem~\ref{thm:degree-bounded}). Ascent produces a strictly stronger successor oracle that natively realizes capability previously requiring external guidance (Proposition~\ref{prop:internalization-ascent}). Both kinds of progress can be substantial; they are structurally distinct, not graded. They also have different historical resonance, though both trace to Turing himself: scaffolded composition continues the conventional computing progression that has run since his 1936 analysis of computability; ascent is a case of \emph{delayed actualization}, a piece of Turing's 1939 work on relative computability that stayed largely inside recursion theory until modern ML supplied the universal answering substrate it required.
 
-The intervention is structural: a vocabulary ML reporting can adopt to keep scaffolded composition and ascent from collapsing into one undifferentiated narrative. A rejection of this position must do more than express discomfort with the formalism: it must either deny that the distinction matters, or propose a better explicit comparison language to replace it. Both kinds of progress are real and complementary---scaffolded composition is how a settled deployed layer's full structural reach is exercised, and ascent is how the broader landscape moves on. Scaffolding is not ascent, not because scaffolding fails, but because ascent names the structurally different event in which a successor layer is strictly stronger than its predecessor.
+The intervention is structural---a vocabulary that keeps scaffolded composition and ascent from collapsing into one narrative; rejecting it requires either denying the distinction matters or proposing a better comparison language. Scaffolding is not ascent: the former exhausts a settled layer, the latter produces a strictly stronger successor.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
