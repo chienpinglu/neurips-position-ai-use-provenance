@@ -118,13 +118,6 @@ Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar.
   scaling model parameters.
 \newblock \emph{arXiv preprint arXiv:2408.03314}, 2024.
 
-\bibitem[Soare(2009)]{Soare2009}
-Robert~I. Soare.
-\newblock Turing oracle machines, online computing, and three displacements in
-  computability theory.
-\newblock \emph{Annals of Pure and Applied Logic}, 160\penalty0 (3):\penalty0
-  368--399, 2009.
-
 \bibitem[Soare(2016)]{Soare2016}
 Robert~I. Soare.
 \newblock \emph{Turing Computability: Theory and Applications}.
@@ -135,6 +128,13 @@ Robert~I. Soare.
 Trieu~H. Trinh, Yuhuai Wu, Quoc~V. Le, He~He, and Thang Luong.
 \newblock Solving olympiad geometry without human demonstrations.
 \newblock \emph{Nature}, 625\penalty0 (7995):\penalty0 476--482, 2024.
+
+\bibitem[Turing(1937)]{Turing1936}
+Alan~M. Turing.
+\newblock On computable numbers, with an application to the
+  entscheidungsproblem.
+\newblock \emph{Proceedings of the London Mathematical Society}, 42\penalty0
+  (2):\penalty0 230--265, 1937.
 
 \bibitem[Turing(1939)]{Turing1939}
 Alan~M. Turing.
