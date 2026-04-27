@@ -1,0 +1,480 @@
+\documentclass{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{setspace}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\newtheorem{conjecture}{Conjecture}
+
+\newcommand{\T}{\leq_T}
+\newcommand{\strictT}{<_T}
+
+\title{Scaffolding is not Ascent:\\A Computability-Theoretic Theory of Inference, Stabilized Revision, and Capability Internalization}
+\author{Chien-Ping Lu}
+\date{}
+
+\hypersetup{
+    pdftitle={Scaffolding is not Ascent: A Computability-Theoretic Theory of Inference, Stabilized Revision, and Capability Internalization},
+    pdfauthor={Chien-Ping Lu},
+    pdfsubject={A computability-theoretic analysis of scaffolded composition, inference boundaries, stabilized revision, and capability internalization},
+    pdfkeywords={computability theory, recursion theory, oracle machines, Turing jump, limit computation, scaffolding, capability internalization}
+}
+
+\begin{document}
+
+\setstretch{1.08}
+\maketitle
+
+\begin{abstract}
+This paper develops the computability-theoretic backbone behind the claim that scaffolding is not ascent. For an oracle $A$, let $\mathcal{C}(A)=\{B:B\T A\}$ be the computational layer determined by $A$. The main separation is that finite scaffolded composition and finite internal self-modification remain inside $\mathcal{C}(A)$, while stabilized revision is governed by the jump $A'$ via the relativized limit lemma. Capability internalization is different again: if a successor system makes a task inference-realizable that was externally essential relative to the old layer, then the successor oracle must be strictly stronger. The resulting theory separates three formal locations that AI progress narratives often conflate: finite within-layer scaffolding, jump-level stabilization, and ascent to a stronger relative level. Stronger layers may arise, but they are not explained by finite repetition inside one already settled layer. They require capability internalization into a stronger successor layer.
+\end{abstract}
+
+\section{Introduction}
+
+The position paper associated with this project uses a light formal backbone to argue that ML progress should be interpreted along two axes: scaffolding within a fixed deployed system and ascent to a stronger successor system. That presentation intentionally suppresses much of the computability theory. The purpose of the present paper is to restore the full theory-centric version of the argument. The question is narrow: when a deployed capability source is held fixed, which forms of scaffolding or revision stay inside the corresponding computational layer, which forms reach the jump-level boundary, and what kind of event forces transition to a stronger layer?
+
+Scaffolded composition plays a central role in current AI practice. Systems are prompted, re-ranked, corrected, equipped with tools, run through verifier loops, or allowed to regenerate parts of their own procedures under fixed deployed rules. In informal reasoning, these activities are often grouped together with training or post-training under one broad notion of progress. This paper asks for a theorem-level test of that grouping. Its contribution is a formal separation result: under the modeling assumptions introduced below, finite within-layer scaffolding, stabilized revision, and successor-layer internalization are not the same kind of process.
+
+The argument has three parts. First, one must identify the boundary of inference inside an already settled mechanized layer. Second, one must identify what it means for some task to require guidance not available within that layer. Third, one must ask how such guidance, including human feedback when it is genuinely needed, is internalized into a new settled layer. In contemporary AI engineering, the formal event of interest is that internalization itself: training matters chiefly as one empirical route by which externally essential guidance can be transformed into inference-realizable capability in a stronger successor deployed system. The mathematical burden of the paper is therefore not to identify any particular training procedure with a jump, but to show why finite within-layer activity is not enough and why genuine internalization forces ascent.
+
+We work in classical oracle computability \citep{Turing1939,Rogers1967,Soare2016}. The oracle framework is not used here as a loose analogy. In the formalization, the deployed model's fixed callable capability is treated as the oracle $A$, while the surrounding scaffold and update machinery are treated as the effective procedure operating relative to $A$. What matters is not every engineering detail of the model's implementation, but the fixed deployed query-answer capability it makes available to the surrounding procedure. The methodological claim is conditional: when an ML workflow preserves the distinctions formalized here, the separation results below apply to that workflow. Once an oracle $A$ is fixed, the associated layer
+\[
+\mathcal{C}(A)=\{B : B \T A\}
+\]
+captures what is computable relative to that layer. The basic question is then: what kinds of revision remain internal to $\mathcal{C}(A)$, and what kinds correspond instead to movement toward a strictly stronger level?
+
+The answer proved here is sharp. Finite scaffolded composition and finite internal self-modification do not leave the original degree. Once a settled deployed system over $A$ is fixed, any inference-time procedure obtainable by finite composition of its available procedures remains inside $\mathcal{C}(A)$. Here ``fixed'' means that the governing effective update rule is fixed, not that internal state must remain literally unchanged at runtime. By contrast, if revision is modeled as an $A$-computable approximation that stabilizes in the limit, then the stabilized output is computable in $A'$, and conversely every $A'$-computable set arises from such a convergent revision process. Thus finite scaffolding and stabilized revision belong to different recursion-theoretic levels.
+
+The theory developed here lies in that separation framework and in its AI interpretation, not in a new theorem about jumps themselves. The closure and jump-escape facts are classical scaffolding in the mathematical sense. The synthesis begins when those background facts are used to distinguish finite scaffolded composition, stabilized revision, and successor-stage capability internalization as different formal locations. In that sense, ML is not merely an application domain for computability theory here; it is also the arena that brings these computability-theoretic distinctions back to the center of discussion.
+
+The framework is structural, but its role assignment is explicit rather than merely analogical. The paper does not claim that practical inference or training literally computes halting sets. It claims that once a deployed capability source is fixed and represented as oracle $A$, oracle computation supplies the exact language for distinguishing what remains inside that fixed mechanized layer from what requires a stronger relative level. On that reading, the paper establishes a separation result about scaffolded revision, self-modification, external guidance, and capability ascent narratives.
+
+This matters because many arguments about AI progress move too quickly from richer inference-time scaffolding to qualitative ascent. The results below do not deny that stronger systems may be built. They show instead that finite activity inside one already settled layer is not yet ascent, and that once a task is externally essential relative to a settled layer, finite internal revision still does not justify a transition to a strictly stronger degree.
+
+For readers approaching the topic through AI self-correction, tool use, and agentic scaffolding, the paper delivers a precise negative result about a broad family of progress stories. If the process under discussion is fully internal to one fixed effective layer, then no amount of finite scaffolding produces a stronger layer merely by accumulation. If the process instead involves stabilized revision, then the correct classical object is no longer ordinary computation inside the layer but jump-level computation relative to it. If, within this framework, a later system is to make such previously external guidance part of its own settled capability, then the relevant structural event is capability internalization into a stronger successor layer. Figure~\ref{fig:inference-internalization-boundary} summarizes this three-part separation: inside-layer closure, jump-level stabilization, and cross-layer ascent.
+
+The classical ingredients used here are not new. The study of limiting approximation, trial-and-error computation, eventual stabilization, and structured revision traces back to classical work by Shoenfield, Putnam, Gold, and Ershov \citep{Shoenfield1959,Putnam1965,Gold1967,Ershov1970}. The contribution is therefore not a new jump theorem, a new limit lemma, or a new theory of limiting computation. It is a new synthesis for AI progress: finite within-layer scaffolding, stabilized revision, and capability-internalizing ascent are not mathematically interchangeable.
+
+This paper is complementary to current work on self-correction, tool use, and deployment-time adaptation in modern AI \citep{Schick2023Toolformer,Madaan2023SelfRefine,Pan2024CorrectionSurvey,Kamoi2024SelfCorrection,HardtSun2024TTTNN,BehrouzZhongMirrokni2025Titans}. A companion paper develops the bounded-side analogue using the polynomial hierarchy \citep{Lu2026StagedBoundedAscent}. The aim here is different: not to propose a new scaffold or refinement procedure, but to identify the formal distinctions required when such procedures are treated as evidence of capability growth. A deployed system may exhibit rich online adaptation while still remaining within one fixed effective layer, provided that the adaptive rule governing those updates is already part of the settled system.
+
+\paragraph{Reading Across TCS and ML.}
+This paragraph states the intended formal role assignment. A \emph{settled deployed system} may be read as a deployed model or agent stack together with its already-specified update machinery. In the narrowest reading used throughout the paper, the deployed model is the oracle: more exactly, $A$ codes the model's fixed deployed callable behavior, while the scaffold or controller is the ordinary effective procedure operating relative to $A$. An \emph{inference-time procedure} may then be read as prompting, reflection, reranking, verifier-guided correction, fixed tool-use loops, or built-in runtime memory and parameter updates so long as the governing adaptive rule is already part of the deployed system. \emph{Finite internal revision} is the paper's technical model for repeated inference-time updating under such fixed rules. \emph{Stabilized revision} is the edge case in which the object of interest is not a finite stage but the eventual settled output of an approximation. An \emph{external guidance resource} may be read as bounded help supplied from outside the deployed layer, with human supervision the simplest concrete case and reward signals, search traces, retrieved structure, tool outputs, or environmental feedback as parallel examples. In the formal development below, this is made precise in oracle-machine terms by allowing an extra oracle $E$ beyond the baseline oracle $A$; the jump $A'$ then serves as the canonical one-level benchmark for what stabilized revision over $A$ can reach. \emph{Capability internalization} corresponds to finetuning, distillation, RLHF-style updating, retraining, or other processes that bake such guidance into the next deployed system. What licenses application is not vague resemblance alone, but preservation of this role structure.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.37\linewidth}p{0.55\linewidth}@{}}
+\toprule
+\textbf{Computability construct} & \textbf{ML construct} \\
+\midrule
+Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow \\
+Oracle $A$ & Fixed deployed model or heterogeneous deployed stack \\
+$B\T A$ & Task $B$ solvable using the deployed system as a callable resource \\
+$\mathcal{C}(A)=\{B:B\T A\}$ & Layer / structural reach of one deployed system \\
+Finite composition over $A$ & Within-layer activity; test-time scaffolding over one fixed deployment \\
+Auxiliary oracle/resource $E$, joined as $A\oplus E$ & External guidance: supervision, reward signal, tool output, retrieved content, or search trace \\
+Jump $A'$ & Canonical boundary for the stabilized limit of revision over $A$ \\
+Successor oracle $B$ with $A\strictT B$ & Ascent: a later deployed system with previously external guidance internalized \\
+\bottomrule
+\end{tabular}
+\caption{Conceptual dictionary for the theory paper. The mathematical claims below are about this role structure: procedures running relative to a fixed callable resource, the layer reachable from that resource, the jump boundary for stabilized revision, and successor resources produced by internalization.}
+\label{tab:theory-dictionary}
+\end{table}
+
+\begin{center}
+\fbox{\begin{minipage}{0.94\linewidth}
+\textbf{Methodological admissibility test for the ML bridge.} The ML interpretation in this paper should be read as a direct application of the formal results only when all three conditions below hold.
+\begin{enumerate}[leftmargin=1.5em]
+\item \emph{Fixed deployed layer.} The workflow contains a settled deployed system whose inference-time behavior is generated by procedures and governing update rules already available at deployment, so that the relevant baseline can be modeled as one computational layer $\mathcal{C}(A)$.
+\item \emph{Well-defined revision structure.} The behavior under study is either finite scaffolded activity inside that layer or a revision process whose pointwise stabilized output is the object of interest, so that the distinction between finite revision and limit revision is structurally meaningful.
+\item \emph{Genuine internalization event.} Any claimed capability gain comes from a successor deployed system that makes previously external and base-layer-insufficient guidance inference-realizable within its own settled layer.
+\end{enumerate}
+If one of these conditions fails, the ML discussion below should be read as heuristic motivation rather than as a direct formal classification of the workflow.
+\end{minipage}}
+\end{center}
+
+For the workflow class emphasized in this paper, the test is meant to be satisfied rather than merely posed. Fixed deployed inference stacks with built-in update rules meet the first condition by construction; iterative correction with a stabilized output meets the second when the limit object is what matters; and the third is meant to cover cases where bounded human intervention or comparable externally supplied support is later absorbed by finetuning, distillation, retraining, or related cross-stage deployment changes. The bridge is therefore offered here as a direct structural reading for that class of examples, while broader AI workflows may satisfy the conditions only partially.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    every node/.style={align=center},
+    layer/.style={draw, rounded corners=3pt, line width=0.8pt, fill=gray!6},
+    proc/.style={draw, rounded corners=3pt, line width=0.8pt, fill=blue!7},
+    bridge/.style={draw, rounded corners=3pt, line width=0.8pt, fill=green!8},
+    bound/.style={draw, rounded corners=3pt, line width=0.8pt, fill=red!8},
+    regime/.style={draw, rounded corners=8pt, line width=0.6pt, font=\scriptsize\bfseries, inner xsep=6pt, inner ysep=3pt},
+    note/.style={font=\scriptsize},
+    arrowlabel/.style={font=\scriptsize, fill=white, inner sep=2pt, text width=1.9cm},
+    flow/.style={->, line width=0.9pt},
+    soft/.style={->, dashed, line width=0.8pt}
+]
+\node[regime, fill=blue!10, draw=blue!45!black] at (-2.15,2.55) {Inside one settled layer};
+\node[regime, fill=red!10, draw=red!50!black] at (0.55,4.45) {Jump boundary};
+\node[regime, fill=green!10, draw=green!45!black] at (6.45,2.55) {Cross-layer ascent};
+\node[layer, minimum width=5.6cm, minimum height=4.0cm] (base) at (-0.85,0) {};
+\node at (-0.85,1.5) {Settled layer over $A$};
+\node[proc, minimum width=4.25cm, minimum height=0.9cm] (finite) at (-0.85,0.45)
+    {finite internal revision\\remains in $\mathcal{C}(A)$};
+\node[proc, minimum width=4.25cm, minimum height=0.9cm] (infer) at (-0.85,-0.95)
+    {fixed inference-time loops\\(prompting, reflection, tool use)};
+\draw[soft] (-2.8,1.85) -- (1.1,1.85);
+\node[note, text width=1.5cm, fill=white, inner sep=1.5pt] at (2.2,1.85) {canonical\\boundary};
+
+\node[bound, minimum width=2.45cm, minimum height=0.9cm] (jump) at (-0.85,3.55)
+    {$A'$\\jump};
+\draw[flow] (finite.north) -- node[left, arrowlabel, text width=1.0cm, xshift=-8pt, yshift=-7pt] {closure} (-1.8,1.85);
+\draw[flow] (0.1,1.85) -- node[right, arrowlabel, text width=1.7cm, xshift=6pt, yshift=4pt] {stabilized\\revision} (jump.south);
+
+\node[bridge, minimum width=2.7cm, minimum height=0.9cm] (guidance) at (6.45,0.95)
+    {external guidance\\outside $\mathcal{C}(A)$};
+\node[bridge, minimum width=2.85cm, minimum height=0.9cm] (internalize) at (6.45,-0.65)
+    {internalization via training,\\distillation, or finetuning};
+\node[layer, minimum width=2.85cm, minimum height=0.9cm] (successor) at (6.45,-2.25)
+    {successor system\\over stronger $B$};
+\draw[flow] (guidance.south) -- (internalize.north);
+\draw[flow] (internalize.south) -- node[right, arrowlabel, text width=2.05cm, xshift=8pt] {capability\\internalization} (successor.north);
+\draw[soft] (jump.east) .. controls (1.25,3.45) and (4.15,2.55) .. (guidance.north west);
+\node[note, text width=2.2cm, fill=white, inner sep=1.5pt] at (3.75,3.05) {temporary access to $A'$ may depend on};
+\draw[flow] (base.east) -- node[above, arrowlabel, text width=2.25cm, yshift=5pt] {ascent requires a new deployed system} (successor.west);
+\end{tikzpicture}
+\caption{Three formal locations that the paper separates. Inside one settled layer over $A$, finite internal revision and fixed inference-time procedures remain in $\mathcal{C}(A)$. When the object of interest is the stabilized limit of revision, the relevant boundary object is the jump $A'$. Cross-layer ascent occurs only when previously external guidance is internalized into a successor deployed system over a stronger oracle $B$.}
+\label{fig:inference-internalization-boundary}
+\end{figure}
+
+\section{Preliminaries}
+
+We use standard oracle computability and Turing reducibility \citep{Turing1939,Rogers1967,Soare2016}. The order of presentation matches the modeling claim of the paper. First fix a deployed baseline and represent its fixed callable capability by an oracle $A$. The surrounding scaffold or controller is then treated as an effective procedure operating relative to $A$. This lets us ask, in exact recursion-theoretic terms, what remains available inside that deployed layer, what appears only as the stabilized outcome of revision, and what requires passage to a strictly stronger successor layer. Decision problems are represented by sets of natural numbers. To keep the provenance of claims explicit, we distinguish below between classical recursion-theoretic notions, terminology adopted here for the paper's exposition, and framework-specific definitions introduced later.
+
+\begin{definition}[Classical notion: Turing reducibility]
+For a set $B \subseteq \mathbb{N}$, its \emph{characteristic function} is the total map $\chi_B : \mathbb{N} \to \{0,1\}$ given by $\chi_B(n)=1$ if $n \in B$ and $\chi_B(n)=0$ otherwise. For sets $A,B \subseteq \mathbb{N}$, we write $B \T A$ if there exists an oracle Turing machine that computes $\chi_B$ when given oracle access to $A$. We write $A \strictT B$ if $A \T B$ and $B \not\T A$.
+\end{definition}
+
+\begin{definition}[Classical notion: Turing jump]
+Fix a standard enumeration $(\Phi_e^A)_{e \in \mathbb{N}}$ of partial oracle-computable functions relative to $A$, where $\Phi_e^A(x)\downarrow$ means that the $e$th oracle Turing machine with oracle $A$ halts on input $x$. The \emph{Turing jump} $A'$ is the halting problem relative to $A$:
+\[
+A'=\{e \in \mathbb{N} : \Phi_e^A(e)\downarrow\}.
+\]
+\end{definition}
+
+\begin{theorem}[Classical jump theorem]
+\label{thm:jump}
+For every set $A$, one has $A \strictT A'$.
+\end{theorem}
+
+\begin{definition}[Terminology adopted here: computational layer]
+The \emph{computational layer relative to $A$} is
+\[
+\mathcal{C}(A)=\{B : B \T A\}.
+\]
+\end{definition}
+
+\noindent On the intended ML reading, $\mathcal{C}(A)$ is the boundary of what a fixed deployed layer can realize when the model's callable capability is held fixed and the surrounding workflow is allowed only effective procedures relative to that capability source. The formal backbone below then separates three questions: what finite within-layer activity can realize inside $\mathcal{C}(A)$, what stabilized revision reaches at the jump level $A'$, and when later internalization forces transition to a stronger layer.
+
+\begin{definition}[Classical notion: limit-computability]
+A set $B$ is \emph{limit-computable relative to $A$} if there exists an $A$-computable function $g(x,s)$ such that for every $x$ the limit $\lim_{s \to \infty} g(x,s)$ exists and equals the characteristic function of $B$ at $x$.
+\end{definition}
+
+\begin{theorem}[Relativized limit lemma]
+\label{thm:limitlemma}
+For every oracle $A$ and every set $B$, one has $B \T A'$ if and only if $B$ is limit-computable relative to $A$.
+\end{theorem}
+
+\section{Modeling Scaffolded and Stabilized Revision}
+
+This section makes explicit the modeling choices behind the later theorems. The aim is not to claim that every real AI system or machine-learning pipeline is best represented by these exact definitions. The aim is to isolate a mathematically clean version of a common informal contrast: finite scaffolded activity over one fixed deployed resource versus revision that stabilizes only in the limit. The definitions in this section are not classical recursion-theoretic primitives; they are paper-specific modeling definitions built on top of the classical notions fixed above.
+
+\begin{definition}[Modeling definition introduced here]
+Fix an oracle $A$. A \emph{finite internal revision process over $A$} consists of an $A$-computable total function $F$ on indices of $A$-oracle Turing machines together with a starting index $e_0$. The process generates a sequence
+\[
+e_{s+1}=F(e_s).
+\]
+\end{definition}
+
+\begin{definition}[Modeling definition introduced here]
+Fix an oracle $A$. A \emph{one-level stable revision process over $A$} is an $A$-computable approximation $g(x,s)$ such that for every $x$ the limit
+\[
+\lim_{s \to \infty} g(x,s)
+\]
+exists.
+\end{definition}
+
+\begin{definition}[Modeling definition introduced here]
+Fix an oracle $A$. A \emph{two-level nested stable revision process over $A$} is an $A$-computable function $h(x,s,t)$ such that for every pair $(x,s)$ the inner limit
+\[
+g(x,s)=\lim_{t \to \infty} h(x,s,t)
+\]
+exists, and for every $x$ the outer limit
+\[
+\lim_{s \to \infty} g(x,s)
+\]
+also exists.
+\end{definition}
+
+\begin{remark}
+These definitions abstract away from implementation details such as prompting, search, planning, tool use, or parameter updates. They only retain the structural distinction relevant here: whether revision is finitely iterated inside one settled layer, or whether it is represented by a convergent approximation whose limit may occupy a stronger relative degree.
+\end{remark}
+
+\section{Local Closure and Escape}
+
+The first result records the basic shape of a fixed layer: it is closed under internal oracle computation, yet it has a canonical relative boundary.
+
+\begin{theorem}[Paper result: local closure versus escape]
+\label{thm:closureescape}
+For every oracle $A$, the class $\mathcal{C}(A)$ is locally closed under oracle computation, but there exists a canonically associated set, namely $A'$, that is not solvable within that same layer.
+\end{theorem}
+
+\begin{proof}
+If $B \T A$ and $C \T B$, then oracle-machine composition gives $C \T A$, so $\mathcal{C}(A)$ is locally closed. For escape, the jump theorem gives $A' \not\T A$. Since $\mathcal{C}(A)=\{B : B \T A\}$, it follows that $A' \notin \mathcal{C}(A)$.
+\end{proof}
+
+\begin{remark}
+This theorem already separates two ideas that are often conflated in informal discussions of scaffolded improvement: internal enlargement of what can be done with a fixed layer, and transition to a stronger relative level. The former is compatible with local closure; the latter requires crossing a boundary.
+\end{remark}
+
+\section{Finite Scaffolding and Internal Revision Are Degree-Bounded}
+
+We now isolate the simplest formal model of scaffolded self-modification inside a fixed layer: an $A$-computable update rule over indices of $A$-oracle machines.
+
+\begin{theorem}[Paper result: finite scaffolded self-modification is degree-bounded]
+\label{thm:degreebounded}
+Fix an oracle $A$. Let $F$ be an $A$-computable total function on indices of $A$-oracle Turing machines, and let $(e_s)_{s \in \mathbb{N}}$ be the sequence defined by
+\[
+e_{s+1}=F(e_s).
+\]
+Then for every finite stage $s$, the set decided by the machine with index $e_s$ is in $\mathcal{C}(A)$. In particular, no such finite stage computes $A'$.
+\end{theorem}
+
+\begin{proof}
+For each finite stage $s$, the index $e_s$ is an index of an $A$-oracle Turing machine. Let $B_s$ denote the set decided by that machine. By definition of oracle computation, $B_s \T A$, so $B_s \in \mathcal{C}(A)$. Since $A' \notin \mathcal{C}(A)$ by Theorem~\ref{thm:closureescape}, no finite stage computes $A'$.
+\end{proof}
+
+\begin{proposition}[Framework consequence: finite scaffolding does not realize ascent]
+\label{prop:noascent}
+Under the hypotheses of the previous theorem, no finite stage of the internally self-modifying process yields a set $C$ with $A \strictT C$. In particular, no finite internally generated stage yields any intermediate strengthening strictly above $A$.
+\end{proposition}
+
+\begin{proof}
+Let $B_s$ be the set decided at finite stage $s$. By the previous theorem, $B_s \T A$. If one had $A \strictT B_s$, then by definition $B_s \not\T A$, a contradiction. Hence no finite stage yields a set strictly above $A$.
+\end{proof}
+
+\section{Stabilized Revision Corresponds to the Jump}
+
+Finite scaffolded updates stay within the original degree. The situation changes once one passes to convergent revision.
+
+\begin{theorem}[Paper bridge theorem: stabilized revision corresponds to the jump]
+\label{thm:jumpbridge}
+If a one-level stable revision process over a layer $A$ is modeled as an $A$-computable process of repeated revision that converges pointwise, then every stabilized outcome is computable in $A'$. Conversely, every $A'$-computable set can be represented by such a convergent revision process.
+\end{theorem}
+
+\begin{proof}
+Let $B$ be the stabilized outcome. By assumption there is an $A$-computable approximation $g(x,s)$ such that $\lim_{s \to \infty} g(x,s)$ exists for every $x$ and equals the characteristic function of $B$. By definition, $B$ is limit-computable relative to $A$. The relativized limit lemma therefore yields $B \T A'$.
+
+Conversely, if $B \T A'$, then the same lemma implies that $B$ is limit-computable relative to $A$. Hence there exists an $A$-computable approximation $g(x,s)$ converging pointwise to the characteristic function of $B$. This is exactly the required convergent revision process.
+\end{proof}
+
+\begin{proposition}[Immediate framework consequence: stabilization can raise the degree]
+\label{prop:stabilization}
+Fix an oracle $A$. Suppose an internally revising $A$-oracle system produces an $A$-computable approximation $g(x,s)$ whose pointwise limit exists for every $x$. Then the stabilized output
+\[
+B(x)=\lim_{s \to \infty} g(x,s)
+\]
+is computable in $A'$.
+\end{proposition}
+
+\begin{proof}
+This is an immediate application of the relativized limit lemma.
+\end{proof}
+
+\section{Two-Level Nested Revision and the Second Jump}
+
+The one-level bridge already separates finite scaffolded revision from stabilized revision. A natural next question is whether deeper revision depth tracks higher jump depth. The following theorem gives the first nontrivial next rung.
+
+\begin{theorem}[Paper extension theorem: two-level nested stable revision corresponds to the second jump]
+\label{thm:secondjump}
+For every oracle $A$ and every set $B$, the following are equivalent:
+\begin{itemize}[leftmargin=1.5em]
+\item $B$ is the stabilized outcome of a two-level nested stable revision process over $A$;
+\item $B \T A''$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+Suppose first that $B$ is the stabilized outcome of a two-level nested stable revision process $h(x,s,t)$ over $A$. For each pair $(x,s)$, the inner limit
+\[
+g(x,s)=\lim_{t \to \infty} h(x,s,t)
+\]
+exists by assumption. Treating the pair $\langle x,s\rangle$ as a single coded input, the inner approximation defines one limit-computable object relative to $A$ rather than a disconnected family of separate processes. Since $h$ is $A$-computable, the function $g$ is limit-computable relative to $A$ uniformly in $(x,s)$. By Theorem~\ref{thm:limitlemma}, $g$ is therefore computable in $A'$.
+
+Now for each $x$, the outer limit
+\[
+B(x)=\lim_{s \to \infty} g(x,s)
+\]
+exists. Hence $B$ is limit-computable relative to $A'$. Applying Theorem~\ref{thm:limitlemma} again gives
+\[
+B \T (A')' = A''.
+\]
+
+Conversely, suppose that $B \T A''$. Applying Theorem~\ref{thm:limitlemma} relative to $A'$ gives an $A'$-computable approximation $g(x,s)$ such that
+\[
+B(x)=\lim_{s \to \infty} g(x,s)
+\]
+for every $x$. Let
+\[
+G=\{\langle x,s\rangle : g(x,s)=1\}.
+\]
+Since $g$ is $A'$-computable, the set $G$ is computable in $A'$. Applying Theorem~\ref{thm:limitlemma} again, now relative to $A$, yields an $A$-computable approximation $h_0(u,t)$ such that
+\[
+\chi_G(u)=\lim_{t \to \infty} h_0(u,t)
+\]
+for every $u$. Define
+\[
+h(x,s,t)=h_0(\langle x,s\rangle,t).
+\]
+Then for every $x$ and $s$,
+\[
+g(x,s)=\lim_{t \to \infty} h(x,s,t),
+\]
+and, by construction,
+\[
+B(x)=\lim_{s \to \infty} g(x,s).
+\]
+Thus $h$ is a two-level nested stable revision process over $A$ whose stabilized outcome is exactly $B$.
+\end{proof}
+
+\begin{remark}
+The paper stops at the second jump because that already suffices for the present separation framework: revision depth can track jump depth beyond the one-level case. A uniform $n$-level theorem is a natural extension, but it is not needed for the claims established here.
+\end{remark}
+
+\section{Implications for Scaffolding and Ascent}
+
+The theorems above do not directly analyze gradient descent, language-model training, or agent architectures. Their relevance to AI is structural rather than implementational. They separate three ideas that are often allowed to blur together:
+\begin{itemize}[leftmargin=1.5em]
+\item scaffolded or internally revised activity inside one fixed effective layer;
+\item convergent revision that produces a stabilized limit object;
+\item genuine ascent to a stronger relative computational level.
+\end{itemize}
+
+This separation matters for at least three recurring patterns in AI discourse.
+
+First, arguments about agentic systems often treat richer scaffolding or repeated internal redesign as though it automatically compounds into a stronger layer. Theorem~\ref{thm:degreebounded} and Proposition~\ref{prop:noascent} show that this is too quick in the finite within-layer case.
+
+Second, arguments about self-correction often speak as though ``more correction'' is simply ``more of the same'' computation. Theorem~\ref{thm:jumpbridge} shows that once revision is represented by convergent approximation, the correct classical object is different: jump-level computation rather than ordinary computation within the original layer.
+
+Third, arguments about open-ended capability growth often lack a formal criterion for when successive revision stages count as genuinely deeper rather than merely longer. Theorem~\ref{thm:secondjump} supplies such a criterion at the first nontrivial next level: deeper nesting of stabilized revision corresponds to higher jump depth.
+
+\subsection*{Fixed Systems, External Guidance, and Internalization}
+
+To sharpen the distinction between within-layer revision and cross-layer ascent, it is useful to introduce one further structural vocabulary. The point is not to formalize every engineering detail of deployed AI systems. It is to isolate the minimal condition under which the present recursion-theoretic framework forces a distinction between inference-time activity and the formation of a stronger settled layer.
+
+\begin{definition}[Introduced here]
+A \emph{settled deployed system over $A$} is a fixed effective family of procedures, including any built-in state-update rules, whose realizable decision tasks all lie in the computational layer $\mathcal{C}(A)$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+Let $S_A$ be a settled deployed system over $A$. An \emph{inference-time procedure} of $S_A$ is any task-realizing procedure obtained by finite composition of procedures already available in $S_A$, with no change to the family of governing rules itself. A decision task $D$ is \emph{inference-realizable in $S_A$} if some inference-time procedure of $S_A$ realizes $D$.
+\end{definition}
+
+\begin{proposition}[Framework consequence: inference-time closure]
+Let $S_A$ be a settled deployed system over $A$. If a decision task $D$ is inference-realizable in $S_A$, then $D \in \mathcal{C}(A)$.
+\end{proposition}
+
+\begin{proof}
+By definition, each procedure available in $S_A$ realizes a task in $\mathcal{C}(A)$. An inference-time procedure is obtained from these by finite composition alone. Theorem~\ref{thm:closureescape} therefore implies that the resulting task still lies in $\mathcal{C}(A)$.
+\end{proof}
+
+\begin{definition}[Introduced here]
+Let $S_A$ be a settled deployed system over $A$, and let $D$ be a decision task. An \emph{external guidance resource for $D$ relative to $S_A$} is a set $E$ such that
+\[
+D \T A \oplus E.
+\]
+Thus the notion is defined entirely in oracle-machine terms: $E$ is an additional information resource beyond the baseline oracle $A$. It is \emph{externally essential} if moreover $D \not\T A$.
+\end{definition}
+
+\begin{definition}[Introduced here]
+Let $S_A$ be a settled deployed system over $A$, and let $D$ be a task with an externally essential guidance resource relative to $S_A$. A settled deployed system $S_B$ over $B$ is a \emph{successor system} of $S_A$ if $A \T B$. We say that $S_B$ \emph{capability-internalizes} $D$ relative to $S_A$ if $D$ is inference-realizable in $S_B$.
+\end{definition}
+
+\begin{proposition}[Framework consequence: capability internalization forces ascent]
+Let $S_A$ be a settled deployed system over $A$, and let $S_B$ be a successor system over $B$. If $S_B$ capability-internalizes a task $D$ that is externally essential relative to $S_A$, then
+\[
+A \strictT B.
+\]
+Consequently, $\mathcal{C}(A)\subsetneq\mathcal{C}(B)$.
+\end{proposition}
+
+\begin{proof}
+Since $S_B$ is a successor system of $S_A$, one has $A \T B$. Since $S_B$ capability-internalizes $D$, the inference-time closure proposition gives $D \T B$. If also $B \T A$, then transitivity would yield $D \T A$, contradicting external essentiality. Hence $A \strictT B$. For layer growth, $X\T A\T B$ gives $\mathcal{C}(A)\subseteq\mathcal{C}(B)$, while $B\in\mathcal{C}(B)$ and $B\notin\mathcal{C}(A)$.
+\end{proof}
+
+\begin{proposition}[Framework consequence: limit-guided internalization reaches beyond the base layer]
+Let $S_A$ be a settled deployed system over $A$, and let $D$ be the stabilized outcome of a one-level stable revision process over $A$. Suppose that $D \not\T A$, and that a successor system $S_B$ over $B$ capability-internalizes $D$ relative to $S_A$. Then
+\[
+A \strictT B
+\]
+and
+\[
+D \T A'.
+\]
+Consequently, the task internalized by $S_B$ is computable in $A'$ and so falls within the jump-level boundary associated with layer $A$. If in addition $A \strictT B \strictT A'$, then the transition from $A$ to $B$ witnesses an intermediate strengthening between the base layer and its jump boundary; if instead $A' \strictT B$, then it witnesses a strictly stronger step beyond that boundary.
+\end{proposition}
+
+\begin{proof}
+The strictness $A \strictT B$ is given by the previous proposition. Since $D$ is the stabilized outcome of a one-level stable revision process over $A$, Theorem~\ref{thm:jumpbridge} yields $D \T A'$.
+\end{proof}
+
+\subsection*{Relation to Capability Internalization}
+
+These definitions make one part of the intended AI interpretation structurally precise rather than merely analogical. Inference-time prompting, reranking, reflection, verifier-guided correction, fixed tool-calling procedures, and online memory or parameter updates governed by rules already built into the deployed system all count as within-layer activity so long as they are realized by inference-time procedures of a settled deployed system. By the inference-time closure proposition, such activity remains inside the original computational layer. If it is organized as convergent approximation, then it belongs to the stable-revision picture over that same base layer; but it still does not by itself constitute cross-layer ascent.
+
+The theory does not identify ascent with any single training procedure. In principle, any mechanism that turns externally essential guidance into inference-realizable capability in a successor settled system would count as capability internalization. Formally the guidance resource is existential, but operationally the clearest case is bounded human intervention, with evaluation signals, search traces, retrieval, and tool-use support treated as analogous externally supplied help. The point is that no metaphysical notion of ``outside help'' is needed: the formal question is simply whether some additional oracle resource $E$ is required beyond $A$, and in the stabilized-revision case the canonical benchmark for that extra strength is $A'$. This also means that not every empirical sense in which a capability is ``internalized'' need cross a layer: cross-layer ascent is forced only when the guidance being absorbed was previously externally essential relative to the old deployed layer. Training or retraining is simply the most familiar empirical example: supervision, human feedback, evaluation signals, search traces, or tool-use policies that were previously outside the deployed system can become built into the parameters or architecture of a later one. Large-scale pre-training is one especially important instance, since it is often the stage at which broad regularities and externally accumulated structure are first internalized into a deployed model; but the formal notion is intentionally broader and also includes later finetuning, distillation, post-training, and retraining phases. The formal object singled out by the theory is therefore capability internalization under successor-layer ascent, with training serving as a major empirical route by which such external guidance is mechanized.
+
+\begin{remark}
+This remains a structural interpretation of the workflow rather than a claim about literal hardware identity with Turing's original presentation. Within the formalization, however, the role assignment is direct: the deployed model is the oracle resource, the scaffold is the effective procedure, and the question is what that procedure can realize relative to the model's fixed deployed capability. The paper does not claim that gradient descent computes a Turing jump, nor that any specific internalization workflow realizes a designated degree. Its claim is narrower: once one fixes a deployed effective layer in this sense, within-layer activity is degree-bounded, whereas successful internalization of previously external and genuinely indispensable guidance forces ascent to a stronger successor layer.
+\end{remark}
+
+\begin{remark}
+None of this implies that practical AI systems literally instantiate these jump levels. In the present framework, a human-in-the-loop workflow should be classified in one of two ways: either the human contribution is already part of a larger settled effective layer, in which case the analysis simply relativizes to that enlarged baseline; or the human contribution remains externally essential relative to the deployed system over $A$, in which case the workflow is not mere internal activity inside that deployed layer. Only when such previously external guidance becomes inference-realizable in a successor deployed system does the framework classify the transition as capability internalization. The boundary itself is therefore supplied by the recursion-theoretic structure, not by an independent practical premise about sustaining human supervision.
+\end{remark}
+
+\section{Discussion}
+
+This paper establishes a strict formal boundary on within-layer scaffolding and revision. Its central message can be stated compactly:
+\begin{itemize}[leftmargin=1.5em]
+\item scaffolded inference-time activity inside a settled deployed system stays within the original computational layer;
+\item stabilized revision can reach the jump boundary of that layer;
+\item capability internalization of externally essential guidance forces ascent to a stronger successor layer;
+\item therefore repeated local scaffolding or revision does not by itself explain ascent to a stronger layer.
+\end{itemize}
+
+For the broader discussion around AI improvement, the consequences are immediate. Scaffolding, learning, adaptation, self-correction, and ascent cannot be treated as interchangeable notions. A system may repeatedly alter prompts, plans, intermediate programs, or internal procedures while remaining inside one fixed effective layer. The theorems above therefore block a common inference: that sufficiently rich scaffolded activity alone should count as qualitative ascent. It does not.
+
+The framework also shows exactly where stronger capability layers enter. First comes the boundary of inference: fixed prompting, reflection, verifier-guided correction, and fixed tool use remain bounded by the settled layer in which they operate. Second comes the externally essential gap: if some task lies outside that layer, then temporary success depends on guidance not already mechanized there. Third comes settlement of a new layer: if that guidance is no longer to remain external, it must be internalized into a stronger successor system. In contemporary AI engineering, the formal transition of interest is capability internalization itself, with machine-learning training serving as one central empirical process by which externally essential guidance can be transformed into inference-realizable capability in a stronger successor deployed system.
+
+This last point is interpretive, but still constrained by the formal separation above. The paper does not claim that gradient descent computes a Turing jump or that every training pipeline realizes a designated degree. It identifies capability internalization as the structural event, and training as one important practical route to it. Training is not merely more inference-time computation; it is a process by which supervision, human feedback, search traces, reward signals, or tool-use policies that were previously external to one deployed system may become built into a later one.
+
+The paper does not yet provide a full realization theory for intermediate strengthenings $B$ with $A \strictT B \strictT A'$. That is the natural next step: to classify which forms of scaffolding, search, or tool-mediated revision are best modeled as merely internal, which genuinely internalize externally essential guidance, and which kinds of architectural or environmental change alter the underlying layer itself.
+
+What the paper has already established is enough to constrain the field. Finite scaffolded composition, stabilized revision, and successor-layer ascent are distinct mathematical locations. Any serious theory of open-ended AI amplification must therefore say which one it is invoking and how transition between them is supposed to occur. If it does not, it leaves open exactly the structural boundary isolated here.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
