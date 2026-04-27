@@ -15,9 +15,9 @@ should be reported along two structurally distinct axes—**scaffolding** (what 
 fixed deployed system can do) and **ascent** (the production of a strictly stronger
 successor system). The paper argues that conflating these axes systematically
 mis-attributes capability, and proposes a reporting standard that keeps them
-separate. The supporting propositions reorganise classical recursion theory
+separate. The supporting propositions reorganise classical computability theory
 (Turing degrees, principal ideals, the relativized 1939 jump theorem) for ML; they
-do not introduce new theorems in recursion theory or new algorithms. As a Main-track
+do not introduce new theorems in computability theory or new algorithms. As a Main-track
 submission it would lack the new technical contribution that track requires; as a
 Datasets & Benchmarks submission it has no benchmark or dataset. The contribution
 is a framework, an attribution lens, falsifiable reporting predictions, and explicit
@@ -34,14 +34,15 @@ over a fixed deployed system, $X \leq_T A_0$) and **ascent** (the production of 
 strictly stronger successor, $A_0 <_T A_1$)—rather than collapsing them into a single
 "capability" trend. The thesis is summarised in less than three sentences in the
 abstract and the bold "Central position" box on page 1, the title states the
-position ("Scaffolding is not Ascent"), Section 5 ("Counterarguments") engages three
+position ("Scaffolding is not Ascent: Two Axes of ML Progress and the Turing
+Jumps"), Section 5 ("Counterarguments") engages three
 named opposing views in the main body rather than the appendix, and the paper
 closes with falsifiable reporting predictions.
 
 The formal backbone (Theorem 1, Propositions 1–4) is in service of the position, not
 a stand-alone technical contribution. The propositions reorganise classical
-recursion-theoretic results—Turing degrees, principal ideals, and the relativized
-1939 jump theorem—for ML attribution. There is no new theorem in recursion theory,
+computability-theoretic results—Turing degrees, principal ideals, and the relativized
+1939 jump theorem—for ML attribution. There is no new theorem in computability theory,
 no new algorithm, no benchmark, no model, and no dataset. A Main-track submission
 would correctly be rejected for lacking a new technical result; a Datasets &
 Benchmarks submission has no relevant artefact.
@@ -64,8 +65,9 @@ NeurIPS blog) is directly aligned with this paper's mode of argument.
 - The Counterarguments section must be in the main body, not in an appendix
   (currently §5; satisfied).
 - File ordering in the PDF (per 2026 Main Track Handbook): content → references
-  → appendices → checklist (currently satisfied: pages 1–9 content, 10–11 refs,
-  11 appendix, 11–13 checklist).
+  → appendices → checklist (currently satisfied: pages 1–9 content, 9–11 refs,
+  11–12 appendices, 12–14 checklist; total 14 pages after Table 1 moved to
+  Appendix B).
 - The NeurIPS Paper Checklist is mandatory; missing it = desk reject. (Currently
   drafted at the end of `main.tex`. Re-verify against the official 2026 checklist
   in the released style files when those are posted; the current draft is
