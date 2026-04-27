@@ -343,7 +343,7 @@ A visible workflow type wraps a fixed base model in long planning loops, tool an
 
 \section{Counterarguments}\label{sec:counter}
 
-The common objections to the two-axis position turn on a single move: collapsing the two axes back into one. The position responds by showing where each collapse breaks down.
+The common objections to the two-axis position turn on a single move: collapsing the two axes back into one. They come from two opposite directions---glorifying training or compute into the only axis that matters, and glorifying scaffolding into a substitute for the underlying system. The position responds by showing where each collapse breaks down.
 
 \paragraph{Compute as the single capability axis.}
 A widespread reading treats aggregate compute, parameters, and data as the relevant axes of capability, with the deployment/training distinction left as an engineering detail \citep{Kaplan2020ScalingLaws,Hoffmann2022Chinchilla}. The math forbids that collapse from a structural angle. Each successful ascent step $A_0 \strictT A_1$ strictly enlarges the reachable layer to $\mathcal{C}(A_1) \supsetneq \mathcal{C}(A_0)$ (Proposition~\ref{prop:internalization-ascent}), so the new oracle does not deliver capability on its own; it opens up strictly more terrain for scaffolding to explore. Compute spent on training a successor and compute spent on scaffolding the resulting larger layer therefore cannot be rolled into one axis: the first produces the layer enlargement, the second exercises what the enlargement makes reachable. Smooth scaling curves are evidence of behavioral change, not evidence that the structural distinction has vanished.
