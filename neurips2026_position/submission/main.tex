@@ -129,34 +129,7 @@ A_0 \strictT A_1 \T A_0',
 \]
 a step that strictly raises the deployed oracle while remaining below the predecessor's jump reference point. Iterating gives $A_0\strictT A_1\strictT A_2\strictT\cdots$ with no maximum element in the Turing degrees. Formally, the y-axis traverses Turing degrees; the x-axis is the principal ideal $\{X:X\T A_n\}$ below the current oracle. A higher landing $\mathcal{C}(A_{n+1})$ requires a fresh ascent step $A_n\strictT A_{n+1}$, which is why progress has the shape of a staircase rather than a slope. The unbounded setting is deliberately chosen because it sharpens the structural separation: a kind-distinction that survives unlimited compute is not collapsed by more engineering.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
-\toprule
-\textbf{Computability construct} & \textbf{ML construct} \\
-\midrule
-Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow \\
-Oracle $A_n$ & Fixed deployed model or heterogeneous deployed stack \\
-$X \T A_n$ & Task $X$ solvable using the deployed system as a callable resource \\
-$\mathcal{C}(A_n)=\{X:X\T A_n\}$ & Layer / structural reach of one deployed system \\
-Finite composition over $A_n$ & Within-layer activity; test-time scaffolding over one fixed deployment \\
-Revision notation $e_s,s,F,e_{s+1}=F(e_s)$ & At finite step $s$, procedure code $e_s$ is rewritten by the deployed rule $F$ into the next code $e_{s+1}$ \\
-Auxiliary oracle/resource $E$, joined as $A_n\oplus E$ & External guidance: supervision, reward signal, tool output, retrieved content, or search trace \\
-Successor oracle $A_{n+1}$ & Later trained system or stack with previously external guidance internalized \\
-$A_n \strictT A_{n+1}$ & Ascent: movement to a strictly higher Turing degree \\
-Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision process \\
-\bottomrule
-\end{tabular}
-\renewcommand{\arraystretch}{1}
-\vspace{0.8ex}
-\caption{Conceptual dictionary for the formal backbone. The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
-\label{tab:position-translation}
-\end{table}
-
-\noindent The close fit in Table~\ref{tab:position-translation} is why recursion theory is doing explanatory work rather than supplying decorative analogy. Once an ML deployment is viewed at this coarse structural level---procedures running relative to a fixed callable resource, tasks reachable from that resource, auxiliary resources joined to it, and successor resources produced by internalization---the corresponding computability-theoretic conclusions apply to the modeled structure. The claim is not that named systems come with literal known Turing degrees, but that the formal vocabulary captures the distinctions ML practice already needs to make.
+Recursion theory is doing explanatory work here rather than supplying decorative analogy because the formal vocabulary lines up tightly, construct by construct, with ML practice; we collect that correspondence for reference in Appendix~\ref{app:axes-table} (Table~\ref{tab:position-translation}). Once an ML deployment is viewed at this coarse structural level---procedures running relative to a fixed callable resource, tasks reachable from that resource, auxiliary resources joined to it, and successor resources produced by internalization---the corresponding computability-theoretic conclusions apply to the modeled structure. The claim is not that named systems come with literal known Turing degrees, but that the formal vocabulary captures the distinctions ML practice already needs to make.
 
 \begin{definition}
 A \emph{settled deployed system over $A$} is a fixed effective family of procedures, including any built-in update rules, whose realizable tasks lie in $\mathcal{C}(A)$.
@@ -380,6 +353,39 @@ The intervention is an attribution vocabulary. It keeps scaffolding and ascent f
 Anthropic's Claude Code makes the attribution risk concrete. Coding-agent benchmark gains from this product line come from two sources running together: stronger base Claude models, and an evolving harness of file-system tools, repository navigation, test-runner loops, plan-edit-verify cycles, and persistent task state. Headline numbers do not separate the two. Under the two-axis taxonomy, the harness-driven portion is within-layer activity over whichever Claude version is deployed (Theorem~\ref{thm:degree-bounded}); the model-side portion is ascent. Reading the headline as a single capability claim about the model is the compute-as-single-axis collapse, but it would be equally wrong to read the harness work as evidence that the deployed model is \emph{not} stronger: the framework simply says the headline does not adjudicate that question.
 
 The compounding argument cuts the other way too. A future Claude release can internalize part of today's harness into the model itself (Proposition~\ref{prop:internalization-ascent}), at which point a simpler scaffold over the new base may match or exceed today's loaded scaffold over today's base. The same product line will then have produced both kinds of progress in sequence, and only an explicit attribution split says which was which. The two-axis lens is not a verdict on which axis matters more for Claude Code; it is the vocabulary for saying which axis a given gain belongs to, and for predicting that the next release's headline will again confound the two unless the report is structured to separate them.
+
+Three structural notes sharpen what the framework predicts here. First, even if a newer Anthropic model internalizes pieces of the Claude Code harness---short-horizon plan-and-act patterns, basic file-editing reflexes---the full scaffolding (multi-tool orchestration, verifier-driven correction, persistent agent state, project-aware coordination) is too comprehensive to fold into a single ascent step: a portion of $E_{\text{scaffold}}$ may pass into the new layer $\mathcal{C}(A_{n+1})$, but most of it will remain external scaffolding around the stronger system. Second, even on the optimistic reading where much of today's scaffolding is absorbed, Proposition~\ref{prop:internalization-ascent} says a stronger $A_{n+1}$ enlarges $\mathcal{C}(A_{n+1})$, so the practical frontier of useful scaffolding moves up rather than disappearing; if Anthropic continues to invest seriously in the harness, the next-generation Claude Code is likely to be \emph{more} capable and \emph{more} comprehensive in its scaffolding rather than less---exactly the compounding pattern of Proposition~\ref{prop:compounding}. Third, the framework offers a directional structural prediction (axes compound; scaffolding does not collapse), not an attribution audit of any specific vendor: closed-weight deployment, undisclosed harness deltas, and selective capability disclosures mean the external signal needed to confirm or refute internalization or scaffolding-collapse claims may not be observable, so this is best read as a qualitative claim about the public trajectory of capable systems rather than as a verdict on any single product release.
+
+\section{Conceptual dictionary for the formal backbone}\label{app:axes-table}
+
+The construct-by-construct correspondence forward-pointed from \S\ref{sec:formal} is collected in Table~\ref{tab:position-translation}. The point is not that present-day systems come with literal Turing degrees, but that ML practice already runs on the same structural roles---procedures, callable resources, reachable tasks, external guidance, and successor systems---that recursion theory makes precise.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
+\toprule
+\textbf{Computability construct} & \textbf{ML construct} \\
+\midrule
+Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow \\
+Oracle $A_n$ & Fixed deployed model or heterogeneous deployed stack \\
+$X \T A_n$ & Task $X$ solvable using the deployed system as a callable resource \\
+$\mathcal{C}(A_n)=\{X:X\T A_n\}$ & Layer / structural reach of one deployed system \\
+Finite composition over $A_n$ & Within-layer activity; test-time scaffolding over one fixed deployment \\
+Revision notation $e_s,s,F,e_{s+1}=F(e_s)$ & At finite step $s$, procedure code $e_s$ is rewritten by the deployed rule $F$ into the next code $e_{s+1}$ \\
+Auxiliary oracle/resource $E$, joined as $A_n\oplus E$ & External guidance: supervision, reward signal, tool output, retrieved content, or search trace \\
+Successor oracle $A_{n+1}$ & Later trained system or stack with previously external guidance internalized \\
+$A_n \strictT A_{n+1}$ & Ascent: movement to a strictly higher Turing degree \\
+Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision process \\
+\bottomrule
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\vspace{0.8ex}
+\caption{Conceptual dictionary for the formal backbone. The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
+\label{tab:position-translation}
+\end{table}
 
 \section*{NeurIPS Paper Checklist}
 
