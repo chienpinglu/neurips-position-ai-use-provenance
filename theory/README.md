@@ -18,7 +18,6 @@ Contents:
 - `main.pdf`: compiled output of the current draft
 - `references.bib`: minimal bibliography for the current draft
 - `submission_direction.md`: historical notes, now superseded by the theory-centric direction
-- `neurips_2026.sty`: retained only for older variants in this folder; `main.tex` no longer uses it
 
 Still open:
 
