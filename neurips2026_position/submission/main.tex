@@ -129,7 +129,7 @@ A_0 \strictT A_1 \T A_0',
 \]
 a step that strictly raises the deployed oracle while remaining below the predecessor's jump reference point. Iterating gives $A_0\strictT A_1\strictT A_2\strictT\cdots$ with no maximum element in the Turing degrees. Formally, the y-axis traverses Turing degrees; the x-axis is the principal ideal $\{X:X\T A_n\}$ below the current oracle. A higher landing $\mathcal{C}(A_{n+1})$ requires a fresh ascent step $A_n\strictT A_{n+1}$, which is why progress has the shape of a staircase rather than a slope. The unbounded setting is deliberately chosen because it sharpens the structural separation: a kind-distinction that survives unlimited compute is not collapsed by more engineering.
 
-Computability theory is doing explanatory work here rather than supplying decorative analogy because the formal vocabulary lines up tightly, construct by construct, with ML practice; we collect that correspondence for reference in Appendix~\ref{app:axes-table} (Table~\ref{tab:position-translation}). Once an ML deployment is viewed at this coarse structural level---procedures running relative to a fixed callable resource, tasks reachable from that resource, auxiliary resources joined to it, and successor resources produced by internalization---the corresponding computability-theoretic conclusions apply to the modeled structure. The claim is not that named systems come with literal known Turing degrees, but that the formal vocabulary captures the distinctions ML practice already needs to make.
+Computability theory is doing explanatory work here rather than supplying decorative analogy because the formal vocabulary lines up tightly, construct by construct, with ML practice; we collect that correspondence for reference in Appendix~\ref{app:axes-table} (Table~\ref{tab:position-translation}); the same table also names the prototype data model in Appendix~\ref{app:tool} for each construct. Once an ML deployment is viewed at this coarse structural level---procedures running relative to a fixed callable resource, tasks reachable from that resource, auxiliary resources joined to it, and successor resources produced by internalization---the corresponding computability-theoretic conclusions apply to the modeled structure. The claim is not that named systems come with literal known Turing degrees, but that the formal vocabulary captures the distinctions ML practice already needs to make.
 
 \begin{definition}
 A \emph{settled deployed system over $A$} is a fixed effective family of procedures, including any built-in update rules, whose realizable tasks lie in $\mathcal{C}(A)$.
@@ -363,29 +363,119 @@ The construct-by-construct correspondence forward-pointed from \S\ref{sec:formal
 \begin{table}[ht]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\renewcommand{\arraystretch}{1.05}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.57\linewidth}@{}}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
 \toprule
-\textbf{Computability construct} & \textbf{ML construct} \\
+\textbf{Computability construct} & \textbf{ML construct} & \textbf{Python schema (\texttt{tools/two\_axis\_attribution/})} \\
 \midrule
-Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow \\
-Oracle $A_n$ & Fixed deployed model or heterogeneous deployed stack \\
-$X \T A_n$ & Task $X$ solvable using the deployed system as a callable resource \\
-$\mathcal{C}(A_n)=\{X:X\T A_n\}$ & Layer / structural reach of one deployed system \\
-Finite composition over $A_n$ & Within-layer activity; test-time scaffolding over one fixed deployment \\
-Revision notation $e_s,s,F,e_{s+1}=F(e_s)$ & At finite step $s$, procedure code $e_s$ is rewritten by the deployed rule $F$ into the next code $e_{s+1}$ \\
-Auxiliary oracle/resource $E$, joined as $A_n\oplus E$ & External guidance: supervision, reward signal, tool output, retrieved content, or search trace \\
-Successor oracle $A_{n+1}$ & Later trained system or stack with previously external guidance internalized \\
-$A_n \strictT A_{n+1}$ & Ascent: movement to a strictly higher Turing degree \\
-Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision process \\
+Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow & \texttt{ScaffoldSpec.builder} (higher-order function: \texttt{ModelSpec}\,$\to$\,(\texttt{Instance}\,$\to$\,\texttt{Solution})) \\
+Oracle $A_n$ & Fixed deployed model or heterogeneous deployed stack & \texttt{ModelSpec} (its \texttt{callable} carries the opaque behavior; \texttt{metadata} carries release date, vendor, params, and other auxiliary data) \\
+$X \T A_n$ & Task $X$ solvable using the deployed system as a callable resource & A scored cell from \texttt{run\_matrix}: an \texttt{Instance} drawn from \texttt{BenchmarkSpec.instances} resolved by some (\texttt{ModelSpec}, \texttt{ScaffoldSpec}) pair \\
+$\mathcal{C}(A_n)=\{X:X\T A_n\}$ & Layer / structural reach of one deployed system & No single field; conceptually the bounded ablation slice over \texttt{ScaffoldSpec}s while \texttt{ModelSpec} is held fixed (one row of the matrix) \\
+Finite composition over $A_n$ & Within-layer activity; test-time scaffolding over one fixed deployment & A single \texttt{ModelSpec} row inside \texttt{AttributionConfig}, evaluated across all \texttt{AttributionConfig.scaffolds} \\
+Revision notation $e_s,s,F,e_{s+1}=F(e_s)$ & At finite step $s$, procedure code $e_s$ is rewritten by the deployed rule $F$ into the next code $e_{s+1}$ & No code-side correspondent (the bounded tool does not model self-modifying scaffolds; iteration ceilings live in \texttt{ScaffoldSpec.metadata} but the scaffold structure itself is fixed per run) \\
+Auxiliary oracle/resource $E$, joined as $A_n\oplus E$ & External guidance: supervision, reward signal, tool output, retrieved content, or search trace & \texttt{BenchmarkSpec.instances} (the prompts the scaffold consumes) plus any runtime context the scaffold injects through its \texttt{builder} \\
+Successor oracle $A_{n+1}$ & Later trained system or stack with previously external guidance internalized & A second \texttt{ModelSpec} in \texttt{AttributionConfig.models}; the matrix runner's cross-model rows \\
+$A_n \strictT A_{n+1}$ & Ascent: movement to a strictly higher Turing degree & Empirically: a non-zero $\alpha_i$ component moving between consecutive \texttt{ModelSpec}s in \texttt{AxisDecomposition}; in any well-designed run both \texttt{ascent\_share} and \texttt{scaffold\_share} are materially $>0$ \\
+Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision process & No code-side correspondent (out of scope for any bounded reporting tool, per \S\ref{sec:counter}) \\
 \bottomrule
 \end{tabular}
 \renewcommand{\arraystretch}{1}
 \vspace{0.8ex}
-\caption{Conceptual dictionary for the formal backbone. The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
+\caption{Conceptual dictionary for the formal backbone: a two-column construct-by-construct correspondence with ML practice plus a third column naming the prototype data model in \texttt{tools/two\_axis\_attribution/} (Appendix~\ref{app:tool}) for each construct. The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
 \label{tab:position-translation}
 \end{table}
+
+\section{Operationalizing the reporting standard}\label{app:tool}
+
+The framework's reporting standard---separate scaffolding-axis gains from ascent-axis gains, surface their compounding rather than collapsing them---admits a direct code-side artifact. We sketch one here and then report numbers from a reference run on a synthetic playground. The artifact is an ablation-matrix orchestrator that takes a small bundle of (model, scaffold, benchmark) inputs and emits an attribution decomposition of any benchmark gain into ascent-axis, scaffolding-axis, and compounding (interaction) shares, with vendor-opacity caveats. A reference implementation is shipped under \texttt{tools/two\_axis\_attribution/} in the position-paper repository; the discussion below is independent of that implementation and applies to any tool that follows the same shape.
+
+\paragraph{Inputs (input schema).} A practitioner provides:
+\begin{itemize}
+\item A list of \emph{models} ($\geq 2$). Each model is the paper's ``fixed deployed system'' $A_n$: a callable resource together with metadata (release date, vendor, training compute estimate, context window, claimed capabilities) and a flag for closed-weight deployment. The callable is the model's only externally observable surface, matching the framework's treatment of the deployed system as opaque.
+\item A list of \emph{scaffolds} ($\geq 2$). Each scaffold is an effective procedure over a deployed system: a higher-order function $\textsc{Builder}: \mathit{ModelSpec} \to (\mathit{Instance} \to \mathit{Solution})$ that bundles prompts, retrieval, tools, verifier loops, and persistent state. Metadata records harness size, tool list, iteration ceiling, and verifier/rollback flags.
+\item A \emph{benchmark} exposing a sequence of instances and a scoring function $(\mathit{instance}, \mathit{candidate}) \to \mathbb{R}$. Scores are conventionally in $[0,1]$ but the decomposition is scale-invariant. Instances may carry a \texttt{category} attribute to support per-category attribution.
+\item A run configuration: number of seeds, confidence level for bootstrap intervals, optional per-cell parallelism.
+\end{itemize}
+The orchestrator then runs every $(m, s, k)$ cell in the $\text{models} \times \text{scaffolds} \times \text{seeds}$ cube through the benchmark and stores the per-instance scores, aggregate, runtime, and a cost proxy derived from the scaffold's iteration ceiling.
+
+\paragraph{Decomposition (formal partition).} Let $s_{ij}$ be the mean aggregate score for model $i$ and scaffold $j$, averaged over instances and seeds. Let $\bar s$ be the grand mean over the balanced design, $\bar s_{i \cdot}$ the model marginal, and $\bar s_{\cdot j}$ the scaffold marginal. The standard 2-way ANOVA-style identity gives the partition
+\[
+s_{ij} \;=\; \bar s \;+\; \alpha_i \;+\; \sigma_j \;+\; \gamma_{ij},
+\]
+with
+\[
+\alpha_i \;=\; \bar s_{i \cdot} - \bar s,
+\quad
+\sigma_j \;=\; \bar s_{\cdot j} - \bar s,
+\quad
+\gamma_{ij} \;=\; s_{ij} - \bar s - \alpha_i - \sigma_j.
+\]
+Aggregating to sums of squares on the full-data scale and adding the within-cell seed-noise residual yields the four-way share split $\mathit{SS}_{\text{total}} = \mathit{SS}_{\text{ascent}} + \mathit{SS}_{\text{scaffold}} + \mathit{SS}_{\text{compound}} + \mathit{SS}_{\text{noise}}$. The \emph{ascent share} is the fraction of the cross-cell spread carried by model marginals (the ascent axis of \S\ref{sec:formal}); the \emph{scaffolding share} is the fraction carried by scaffold marginals (procedure-axis activity within whichever $\mathcal{C}(A_n)$ is fixed); the \emph{compounding share} is the fraction carried by $\gamma_{ij}$---the non-additive residual that survives after both marginals have been subtracted out. We read $\gamma_{ij}$ as the empirical signature of Proposition~\ref{prop:compounding}: a cell-level bump that exists only in conjunction with both the specific model and the specific scaffold, and that vanishes if the two axes are recombined additively.
+
+\paragraph{Per-category decomposition.} The same partition can be run restricted to instances of a single category. The implementation applies the identity within each category and reports the (ascent, scaffold, compound) split per category alongside the global split. Category-level shares typically diverge: scaffolding-heavy categories are where harness work pays (tool-using procedures on multi-file edits); ascent-heavy categories are where the model itself is doing the lifting (long-context spec-to-implementation tasks). The divergence is a stylized version of the structural prediction in \S\ref{sec:formal}: the two axes do not act uniformly across task types, and treating a single global share as the headline conceals exactly the kind of axis-wise variation the framework calls out.
+
+\paragraph{Outputs.} For each run the orchestrator emits the cell-mean matrix, the axis components $\{\alpha_i\}$ and $\{\sigma_j\}$, the interaction matrix $\{\gamma_{ij}\}$, the four attribution shares with bootstrap confidence intervals when seeds suffice, and an explicit \emph{caveats block}: any model with a closed-weight flag triggers a footnote stating that the ascent-axis attribution reflects observable behavior only and does not adjudicate the internal causes of model-axis improvement, in the same spirit as the Claude Code appendix footnote of the main text (Appendix~\ref{app:claude-code}). Reports are produced in a machine-readable JSON form (cells, decomposition, caveats), a human-readable Markdown form (cell matrix, axis components, attribution shares with bar visualizations, per-category table, compounding heatmap, cost-vs-gain table), and a paper-ready LaTeX form (cell-mean and per-category tables, attribution-share table, auto-generated closed-weight footnote).
+
+\paragraph{Limitations.} This is a bounded reporting tool, not a verifier of the paper's formal claims.
+\begin{itemize}
+\item The attribution is only as good as the variation actually run: an ablation over two scaffolds describes only those two scaffolds, not the full procedure space.
+\item Closed-weight deployments constrain the ascent-axis decomposition to behavioral observation. The tool surfaces the constraint; it does not lift it.
+\item The tool does \emph{not} measure Turing degrees, reach $\mathcal{C}(A_n)$, or verify the formal jump-theorem claim of Theorem~\ref{thm:degree-bounded}. Those are claims about the formal model. The tool implements only the bounded-scaffold-pipeline reporting standard discussed in \S\ref{sec:counter}---bounded scaffold pipelines admitting decidable engineering evaluation---and nothing more.
+\item The compounding share is an empirical signal, not a proof of Proposition~\ref{prop:compounding}: a non-zero $\gamma_{ij}$ matrix is consistent with the proposition; a zero matrix on a particular benchmark is silent on the proposition because the absence of measurable interaction may reflect the chosen scaffold range rather than additivity in principle.
+\end{itemize}
+
+\paragraph{Reference implementation.} A working prototype lives at \texttt{tools/two\_axis\_attribution/} in the position-paper repository. The prototype ships a synthetic playground (4 model generations $\times$ 4 scaffold generations $\times$ 28 instances across 4 categories) calibrated so the attribution shares come out non-trivial in all four components, demonstrating that the decomposition is not a rounding artifact: both axes are visibly present, per-category shares diverge, and a small but stable compounding residual witnesses non-additive interaction. The playground is illustrative; it is not a primary-source empirical study and the prototype's value is the operational shape, not the synthetic numbers it produces.
+
+\paragraph{Reference run on the synthetic playground.}\label{par:playground-run}
+The reference implementation ships a synthetic playground of 4 model generations $\times$ 4 scaffold generations $\times$ 28 categorized benchmark instances $\times$ 10 seeds (160 cells total). Capability vectors and a productivity-bell scaffold-lift function are calibrated so the four shares land in the regime the framework predicts for a healthy staircase; per-category capability profiles vary so different categories surface different axis dominance. The cell-mean matrix from one such run is reported in Table~\ref{tab:playground-cells}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+model $\backslash$ scaffold & \texttt{bare\_call} & \texttt{react\_v1} & \texttt{agent\_v1} & \texttt{agent\_v2} & \textbf{model marg.} \\
+\midrule
+\texttt{mock\_v1\_2024\_jan} & 0.225 & 0.364 & 0.350 & 0.236 & \textbf{0.294} \\
+\texttt{mock\_v2\_2024\_jun} & 0.261 & 0.482 & 0.489 & 0.329 & \textbf{0.390} \\
+\texttt{mock\_v3\_2025\_jan} & 0.282 & 0.482 & 0.682 & 0.511 & \textbf{0.489} \\
+\texttt{mock\_v4\_2025\_sep} & 0.325 & 0.525 & 0.636 & 0.779 & \textbf{0.566} \\
+\midrule
+\textbf{scaffold marg.} & \textbf{0.273} & \textbf{0.463} & \textbf{0.539} & \textbf{0.463} & \textit{grand: 0.435} \\
+\bottomrule
+\end{tabular}
+\caption{Cell-mean attribution matrix from the reference run on the synthetic playground (4 model generations $\times$ 4 scaffold generations $\times$ 28 instances $\times$ 10 seeds). Higher is better; scores in $[0, 1]$.}
+\label{tab:playground-cells}
+\end{table}
+
+The four global attribution shares with bootstrap 95\% confidence intervals are: ascent $32.2\%$ [$26.0\%$, $39.0\%$]; scaffold $29.5\%$ [$23.6\%$, $36.6\%$]; compound $17.3\%$ [$14.4\%$, $23.5\%$]; noise $21.0\%$ [$14.5\%$, $19.7\%$]. Both axes are materially present, the compounding residual is non-trivial, and the noise floor is small enough that the structural decomposition is not swallowed by seed variation. Per-category shares are reported in Table~\ref{tab:playground-categories}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+category & $n$ & grand mean & ascent & scaffold & compound \\
+\midrule
+\texttt{multi\_file\_refactor} & 7 & 0.453 & 38.7\% & 35.0\% & 26.3\% \\
+\texttt{single\_file\_edit} & 7 & 0.412 & 43.0\% & 28.7\% & 28.3\% \\
+\texttt{spec\_to\_implementation} & 7 & 0.344 & 47.8\% & 19.5\% & 32.7\% \\
+\texttt{test\_debug} & 7 & 0.531 & 27.5\% & 58.0\% & 14.5\% \\
+\bottomrule
+\end{tabular}
+\caption{Per-category attribution shares. Categories vary in axis dominance: \texttt{test\_debug} is scaffold-heavy (richer harnesses pay off when the model can be guided through a verify-fix loop); \texttt{spec\_to\_implementation} is ascent-heavy (the model itself does most of the work); \texttt{multi\_file\_refactor} and \texttt{single\_file\_edit} are mixed. The variation is the playground's empirical signature of the framework's prediction that the two axes are not interchangeable across task categories.}
+\label{tab:playground-categories}
+\end{table}
+
+The top three (model, scaffold) cells by interaction magnitude are: amplification at \texttt{mock\_v4\_2025\_sep}~$\times$~\texttt{agent\_v2} ($\gamma = +0.184$, the strongest cell, where a frontier model and a verifier-loop harness compound); amplification at \texttt{mock\_v1\_2024\_jan}~$\times$~\texttt{bare\_call} ($\gamma = +0.093$, matched-generation alignment at the bottom of the staircase); and substitution at \texttt{mock\_v2\_2024\_jun}~$\times$~\texttt{agent\_v2} ($\gamma = -0.090$, where an advanced harness's lift is partially absorbed by an under-floor model). Mostly-positive $\gamma$ along matched-generation cells is the empirical pattern Proposition~\ref{prop:compounding} predicts; isolated negative cells flag specific (model, scaffold) pairs where the harness is engineering ahead of the model rather than amplifying it.
+
+These numbers come from a synthetic playground, not real models or benchmarks; they exist to demonstrate the tool's output schema and to show that the four-share decomposition produces interpretable structure when the underlying matrix has it. Three of the four mock models are tagged closed-weight to exercise the vendor-opacity caveat block, which fires correctly in the report. The shares should not be read as quantitative claims about any real ML system. The decomposition's value on real data depends entirely on the practitioner's ability to actually run a non-degenerate (model $\times$ scaffold) ablation matrix.
+
+Source, README, runnable example, and tests are at \texttt{tools/two\_axis\_attribution/} in the same repository as this paper.
 
 \section*{NeurIPS Paper Checklist}
 
