@@ -381,7 +381,7 @@ Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision
 
 \section{Operationalizing the reporting standard}\label{app:tool}
 
-A coding agent reading this paper can prototype the framework's reporting standard---separate scaffolding-axis gains from ascent-axis gains, surface their compounding rather than collapsing them---directly from Table~\ref{tab:position-translation}. The artifact is an ablation-matrix orchestrator that takes a small bundle of (model, scaffold, benchmark) inputs and emits an attribution decomposition of any benchmark gain into ascent-axis, scaffolding-axis, and compounding (interaction) shares, with vendor-opacity caveats. This appendix sketches the prototype's input schema, the decomposition math, and the output formats, and then reports an illustrative reference run on a calibrated synthetic playground to make the output schema concrete. The prototype implements the bounded reporting standard only; it does not compute Turing degrees or verify the formal jump-theorem claim of Theorem~\ref{thm:degree-bounded}, and the appendix is precise about which rows of Table~\ref{tab:position-translation} have code-side correspondents and which (e.g., the jump $A_n'$) by design do not.
+An implementer reading this paper can prototype the framework's reporting standard---separate scaffolding-axis gains from ascent-axis gains, surface their compounding rather than collapsing them---directly from Table~\ref{tab:position-translation}. The artifact is an ablation-matrix orchestrator that takes a small bundle of (model, scaffold, benchmark) inputs and emits an attribution decomposition of any benchmark gain into ascent-axis, scaffolding-axis, and compounding (interaction) shares, with vendor-opacity caveats. This appendix sketches the prototype's input schema, the decomposition math, and the output formats, and then reports an illustrative reference run on a calibrated synthetic playground to make the output schema concrete. The prototype implements the bounded reporting standard only; it does not compute Turing degrees or verify the formal jump-theorem claim of Theorem~\ref{thm:degree-bounded}, and the appendix is precise about which rows of Table~\ref{tab:position-translation} have code-side correspondents and which (e.g., the jump $A_n'$) by design do not.
 
 \paragraph{Inputs (input schema).} A practitioner provides:
 \begin{itemize}
@@ -418,7 +418,7 @@ Aggregating to sums of squares on the full-data scale and adding the within-cell
 \item The compounding share is an empirical signal, not a proof of Proposition~\ref{prop:compounding}: a non-zero $\gamma_{ij}$ matrix is consistent with the proposition; a zero matrix on a particular benchmark is silent on the proposition because the absence of measurable interaction may reflect the chosen scaffold range rather than additivity in principle.
 \end{itemize}
 
-\paragraph{Reconstruction notes.} The schema, decomposition math, and output formats above fully specify the prototype; a coding agent can reconstruct it directly from this appendix and Table~\ref{tab:position-translation}. Two design choices are worth flagging for the reconstruction. The four shares should be reported with bootstrap confidence intervals---a small percentile bootstrap over seeds suffices when $n_{\text{seeds}} \geq 5$, with an explicit insufficient-seeds flag otherwise---so that the noise floor does not silently absorb the structural decomposition. The closed-weight caveat block---a brief footnote-style note explicitly stating that the attribution depends on observable behavior only and that the actual internal causes of model-axis improvement are not externally verifiable---should fire whenever any model in the matrix has unverifiable internals, so that the ascent-axis attribution is not over-read as a claim about the internal causes of model-axis improvement.
+\paragraph{Reconstruction notes.} The schema, decomposition math, and output formats above fully specify the prototype; the prototype is reconstructible directly from this appendix and Table~\ref{tab:position-translation}. Two design choices are worth flagging for the reconstruction. The four shares should be reported with bootstrap confidence intervals---a small percentile bootstrap over seeds suffices when $n_{\text{seeds}} \geq 5$, with an explicit insufficient-seeds flag otherwise---so that the noise floor does not silently absorb the structural decomposition. The closed-weight caveat block---a brief footnote-style note explicitly stating that the attribution depends on observable behavior only and that the actual internal causes of model-axis improvement are not externally verifiable---should fire whenever any model in the matrix has unverifiable internals, so that the ascent-axis attribution is not over-read as a claim about the internal causes of model-axis improvement.
 
 \paragraph{Illustrative reference run.}\label{par:playground-run}
 To make the output schema concrete, this subsection reports an illustrative reference run on a calibrated synthetic playground of 4 model generations $\times$ 4 scaffold generations $\times$ 28 categorized benchmark instances $\times$ 10 seeds (160 cells total). The numbers below come from a synthetic mock, not real models or benchmarks; they exist to demonstrate the four-share decomposition and to show that per-category attribution surfaces axis-dominance variation when underlying capability and lift profiles vary. The cell-mean matrix from one such run is reported in Table~\ref{tab:playground-cells}.
@@ -488,27 +488,27 @@ Justification: \S\ref{sec:formal} states each definition immediately above the r
 \item \textbf{Experimental result reproducibility}\\
 Question: Does the paper fully disclose all the information needed to reproduce the main experimental results?\\
 Answer: \textbf{[N/A]}\\
-Justification: This is a position paper with no original experiments. The empirical illustrations in Figure~\ref{fig:two-cases} report numbers verbatim from \citet{DeepSeek2025R1}, \citet{Trinh2024AlphaGeometry}, and \citet{Chervonyi2025AlphaGeometry2} and are reproduced by reading those sources.
+Justification: This is a position paper with no benchmark experiments, real datasets, model artifacts, or released code; the empirical illustrations in Figure~\ref{fig:two-cases} report numbers verbatim from \citet{DeepSeek2025R1}, \citet{Trinh2024AlphaGeometry}, and \citet{Chervonyi2025AlphaGeometry2} and are reproduced by reading those sources. Appendix~\ref{app:tool} includes a fully specified illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
 
 \item \textbf{Open access to data and code}\\
 Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?\\
 Answer: \textbf{[N/A]}\\
-Justification: No code or data is introduced or required.
+Justification: No benchmark experiments, real datasets, model artifacts, or released code are introduced. Appendix~\ref{app:tool} includes a fully specified illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
 
 \item \textbf{Experimental setting/details}\\
 Question: Does the paper specify all the training and test details necessary to understand the results?\\
 Answer: \textbf{[N/A]}\\
-Justification: No experiments are conducted in this paper.
+Justification: No benchmark experiments are conducted, so there are no training or test details to report. Appendix~\ref{app:tool} specifies an illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
 
 \item \textbf{Experiment statistical significance}\\
 Question: Does the paper report error bars suitably and correctly?\\
 Answer: \textbf{[N/A]}\\
-Justification: No experiments are conducted in this paper.
+Justification: No benchmark experiments are conducted, so there are no statistical significance results to report. Appendix~\ref{app:tool} includes a synthetic mock reference run solely to demonstrate the output schema; no empirical claim depends on those numbers.
 
 \item \textbf{Experiments compute resources}\\
 Question: For each experiment, does the paper provide sufficient information on the computer resources?\\
 Answer: \textbf{[N/A]}\\
-Justification: No experiments are conducted in this paper.
+Justification: No benchmark experiments are conducted, so there are no compute resources to report. Appendix~\ref{app:tool} specifies an illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim depends on those numbers.
 
 \item \textbf{Code of ethics}\\
 Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?\\
@@ -533,7 +533,7 @@ Justification: No code, data, or model assets from third parties are used. Publi
 \item \textbf{New assets}\\
 Question: Are new assets introduced in the paper well documented?\\
 Answer: \textbf{[N/A]}\\
-Justification: No new assets are introduced.
+Justification: No dataset, model, or benchmark asset is introduced. Appendix~\ref{app:tool} specifies a lightweight reporting prototype and synthetic illustrative example only for reconstructibility of the reporting standard; they are not required to reproduce the theoretical claims.
 
 \item \textbf{Crowdsourcing and research with human subjects}\\
 Question: For crowdsourcing experiments and research with human subjects, does the paper include full instructions, screenshots, and compensation details?\\
