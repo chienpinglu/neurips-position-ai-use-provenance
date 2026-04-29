@@ -367,7 +367,7 @@ The construct-by-construct correspondence forward-pointed from \S\ref{sec:formal
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}>{\raggedright\arraybackslash}p{0.42\linewidth}@{}}
 \toprule
-\textbf{Computability construct} & \textbf{ML construct} & \textbf{Python schema (\texttt{tools/two\_axis\_attribution/})} \\
+\textbf{Computability construct} & \textbf{ML construct} & \textbf{Python schema (sketch)} \\
 \midrule
 Effective procedure & Scaffold, prompt chain, tool loop, verifier loop, or agent workflow & \texttt{ScaffoldSpec.builder} (higher-order function: \texttt{ModelSpec}\,$\to$\,(\texttt{Instance}\,$\to$\,\texttt{Solution})) \\
 Oracle $A_n$ & Fixed deployed model or heterogeneous deployed stack & \texttt{ModelSpec} (its \texttt{callable} carries the opaque behavior; \texttt{metadata} carries release date, vendor, params, and other auxiliary data) \\
@@ -383,13 +383,13 @@ Jump $A_n'$ & Outer reference point for an idealized forever-stabilized revision
 \end{tabular}
 \renewcommand{\arraystretch}{1}
 \vspace{0.8ex}
-\caption{Conceptual dictionary for the formal backbone: a two-column construct-by-construct correspondence with ML practice plus a third column naming the prototype data model in \texttt{tools/two\_axis\_attribution/} (Appendix~\ref{app:tool}) for each construct. The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
+\caption{Conceptual dictionary for the formal backbone: a construct-by-construct correspondence between computability theory, ML practice, and the prototype data model an implementer can derive from this paper for each construct (Appendix~\ref{app:tool}). The point is not that present-day systems instantiate literal oracle degrees, but that ML already contains the same structural roles: procedures, callable resources, reachable tasks, external guidance, and successor systems.}
 \label{tab:position-translation}
 \end{table}
 
 \section{Operationalizing the reporting standard}\label{app:tool}
 
-The framework's reporting standard---separate scaffolding-axis gains from ascent-axis gains, surface their compounding rather than collapsing them---admits a direct code-side artifact. We sketch one here and then report numbers from a reference run on a synthetic playground. The artifact is an ablation-matrix orchestrator that takes a small bundle of (model, scaffold, benchmark) inputs and emits an attribution decomposition of any benchmark gain into ascent-axis, scaffolding-axis, and compounding (interaction) shares, with vendor-opacity caveats. A reference implementation is shipped under \texttt{tools/two\_axis\_attribution/} in the position-paper repository; the discussion below is independent of that implementation and applies to any tool that follows the same shape.
+A coding agent reading this paper can prototype the framework's reporting standard---separate scaffolding-axis gains from ascent-axis gains, surface their compounding rather than collapsing them---directly from Table~\ref{tab:position-translation}. The artifact is an ablation-matrix orchestrator that takes a small bundle of (model, scaffold, benchmark) inputs and emits an attribution decomposition of any benchmark gain into ascent-axis, scaffolding-axis, and compounding (interaction) shares, with vendor-opacity caveats. This appendix sketches the prototype's input schema, the decomposition math, and the output formats, and then reports an illustrative reference run on a calibrated synthetic playground to make the output schema concrete. The prototype implements the bounded reporting standard only; it does not compute Turing degrees or verify the formal jump-theorem claim of Theorem~\ref{thm:degree-bounded}, and the appendix is precise about which rows of Table~\ref{tab:position-translation} have code-side correspondents and which (e.g., the jump $A_n'$) by design do not.
 
 \paragraph{Inputs (input schema).} A practitioner provides:
 \begin{itemize}
@@ -426,10 +426,10 @@ Aggregating to sums of squares on the full-data scale and adding the within-cell
 \item The compounding share is an empirical signal, not a proof of Proposition~\ref{prop:compounding}: a non-zero $\gamma_{ij}$ matrix is consistent with the proposition; a zero matrix on a particular benchmark is silent on the proposition because the absence of measurable interaction may reflect the chosen scaffold range rather than additivity in principle.
 \end{itemize}
 
-\paragraph{Reference implementation.} A working prototype lives at \texttt{tools/two\_axis\_attribution/} in the position-paper repository. The prototype ships a synthetic playground (4 model generations $\times$ 4 scaffold generations $\times$ 28 instances across 4 categories) calibrated so the attribution shares come out non-trivial in all four components, demonstrating that the decomposition is not a rounding artifact: both axes are visibly present, per-category shares diverge, and a small but stable compounding residual witnesses non-additive interaction. The playground is illustrative; it is not a primary-source empirical study and the prototype's value is the operational shape, not the synthetic numbers it produces.
+\paragraph{Reconstruction notes.} The schema, decomposition math, and output formats above fully specify the prototype; a coding agent can reconstruct it directly from this appendix and Table~\ref{tab:position-translation}. Two design choices are worth flagging for the reconstruction. The four shares should be reported with bootstrap confidence intervals---a small percentile bootstrap over seeds suffices when $n_{\text{seeds}} \geq 5$, with an explicit insufficient-seeds flag otherwise---so that the noise floor does not silently absorb the structural decomposition. The closed-weight caveat block---a brief footnote-style note paralleling the Claude Code appendix's footnote on opacity (Appendix~\ref{app:claude-code})---should fire whenever any model in the matrix has unverifiable internals, so that the ascent-axis attribution is not over-read as a claim about the internal causes of model-axis improvement.
 
-\paragraph{Reference run on the synthetic playground.}\label{par:playground-run}
-The reference implementation ships a synthetic playground of 4 model generations $\times$ 4 scaffold generations $\times$ 28 categorized benchmark instances $\times$ 10 seeds (160 cells total). Capability vectors and a productivity-bell scaffold-lift function are calibrated so the four shares land in the regime the framework predicts for a healthy staircase; per-category capability profiles vary so different categories surface different axis dominance. The cell-mean matrix from one such run is reported in Table~\ref{tab:playground-cells}.
+\paragraph{Illustrative reference run.}\label{par:playground-run}
+To make the output schema concrete, this subsection reports an illustrative reference run on a calibrated synthetic playground of 4 model generations $\times$ 4 scaffold generations $\times$ 28 categorized benchmark instances $\times$ 10 seeds (160 cells total). The numbers below come from a synthetic mock, not real models or benchmarks; they exist to demonstrate the four-share decomposition and to show that per-category attribution surfaces axis-dominance variation when underlying capability and lift profiles vary. The cell-mean matrix from one such run is reported in Table~\ref{tab:playground-cells}.
 
 \begin{table}[ht]
 \centering
@@ -473,9 +473,7 @@ category & $n$ & grand mean & ascent & scaffold & compound \\
 
 The top three (model, scaffold) cells by interaction magnitude are: amplification at \texttt{mock\_v4\_2025\_sep}~$\times$~\texttt{agent\_v2} ($\gamma = +0.184$, the strongest cell, where a frontier model and a verifier-loop harness compound); amplification at \texttt{mock\_v1\_2024\_jan}~$\times$~\texttt{bare\_call} ($\gamma = +0.093$, matched-generation alignment at the bottom of the staircase); and substitution at \texttt{mock\_v2\_2024\_jun}~$\times$~\texttt{agent\_v2} ($\gamma = -0.090$, where an advanced harness's lift is partially absorbed by an under-floor model). Mostly-positive $\gamma$ along matched-generation cells is the empirical pattern Proposition~\ref{prop:compounding} predicts; isolated negative cells flag specific (model, scaffold) pairs where the harness is engineering ahead of the model rather than amplifying it.
 
-These numbers come from a synthetic playground, not real models or benchmarks; they exist to demonstrate the tool's output schema and to show that the four-share decomposition produces interpretable structure when the underlying matrix has it. Three of the four mock models are tagged closed-weight to exercise the vendor-opacity caveat block, which fires correctly in the report. The shares should not be read as quantitative claims about any real ML system. The decomposition's value on real data depends entirely on the practitioner's ability to actually run a non-degenerate (model $\times$ scaffold) ablation matrix.
-
-Source, README, runnable example, and tests are at \texttt{tools/two\_axis\_attribution/} in the same repository as this paper.
+Three of the four mock models are tagged closed-weight to exercise the vendor-opacity caveat block, which fires correctly in the report. The shares above should not be read as quantitative claims about any real ML system: the decomposition's value on real data depends entirely on the practitioner's ability to run a non-degenerate (model $\times$ scaffold) ablation matrix, and the synthetic numbers exist only to make the output schema legible.
 
 \section*{NeurIPS Paper Checklist}
 
