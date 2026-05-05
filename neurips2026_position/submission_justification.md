@@ -21,7 +21,7 @@ do not introduce new theorems in computability theory or new algorithms. As a Ma
 submission it would lack the new technical contribution that track requires; as a
 Datasets & Benchmarks submission it has no benchmark or dataset. The contribution
 is a framework, an attribution lens, falsifiable reporting predictions, and explicit
-engagement with three named opposing views.
+engagement with six opposing views.
 
 ---
 
@@ -35,8 +35,8 @@ strictly stronger successor, $A_0 <_T A_1$)—rather than collapsing them into a
 "capability" trend. The thesis is summarised in less than three sentences in the
 abstract and the bold "Central position" box on page 1, the title states the
 position ("Scaffolding is not Ascent: Two Axes of ML Progress and the Turing
-Jumps"), Section 5 ("Counterarguments") engages three
-named opposing views in the main body rather than the appendix, and the paper
+Jumps"), Section 5 ("Counterarguments") engages six opposing views in the main
+body rather than the appendix, and the paper
 closes with falsifiable reporting predictions.
 
 The formal backbone (Theorem 1, Propositions 1–4) is in service of the position, not
@@ -64,13 +64,10 @@ NeurIPS blog) is directly aligned with this paper's mode of argument.
   box (currently line 52 of `main.tex`) satisfies this.
 - The Counterarguments section must be in the main body, not in an appendix
   (currently §5; satisfied).
-- File ordering in the PDF (per 2026 Main Track Handbook): content → references
-  → appendices → checklist (currently satisfied: pages 1–9 content, 9–11 refs,
-  11–12 appendices, 12–14 checklist; total 14 pages after Table 1 moved to
-  Appendix B).
-- The NeurIPS Paper Checklist is mandatory; missing it = desk reject. (Currently
-  drafted at the end of `main.tex`. Re-verify against the official 2026 checklist
-  in the released style files when those are posted; the current draft is
-  faithful to the 2025 checklist, which is the latest published version.)
+- File ordering in the PDF: content → references → appendices (currently
+  satisfied: pages 1–8 content, references begin on page 9, appendices run
+  through page 15).
+- The 2026 Position Track CFP says no paper checklist is required for Position
+  Papers, so the checklist has been omitted from the submission PDF.
 - Submission deadline: full paper + supplementary, May 6, 2026 AOE (per 2026 CFP).
 - Track-specific link: <https://neurips.cc/Conferences/2026/CallForPositionPapers>.

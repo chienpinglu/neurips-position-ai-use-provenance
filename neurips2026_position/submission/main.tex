@@ -62,7 +62,7 @@ Once comparison ranges across models, scaffolds, tool interfaces, training parad
 
 The paper supplies that vocabulary with three ingredients from classical computability theory, plus one ML-specific twist. First, scaffolding is an \emph{effective procedure} in Turing's original sense \citep{Turing1936}: prompting, retrieval, tools, verifier loops, and inference-time chains are mechanical ways of combining available steps. Second, the procedure is \emph{relative to a fixed resource}, in Turing's later oracle sense \citep{Turing1939,Rogers1967,Soare2016}: a deployed model is represented as a callable oracle $A$. It is a comparison model, not a measurement model: its job is to keep attribution boundaries fixed, not to assign literal Turing degrees to named systems. Real ML systems are finite and computable; the oracle abstraction treats a deployed system as a fixed resource over an open-ended task family. Formally, $A_n$ should be read as the idealized oracle induced by a fixed deployment over an open-ended task family, not as the finite weight file or server artifact itself. This is the same idealizing move by which a finite Turing-machine description is studied through the unbounded language or function it induces. Third, relative computability gives a layer $\mathcal{C}(A)$ of tasks reachable from that resource and a canonical reference point $A'$, the jump, lying strictly above it. Among these three ingredients, the jump is the load-bearing classical import: oracles and reducibility supply vocabulary, but it is the jump that makes the trajectory-level prediction (Proposition~\ref{prop:compounding}, part~(ii)) unconditional in $n$ rather than a step-by-step iteration. The ML-specific twist is that deployed resources form a progression. Training, distillation, RL post-training, and retraining can produce stronger successors, so the single-oracle picture becomes a sequence $A_0, A_1, A_2,\ldots$, each with its own layer.\footnote{Concretely, a progression $A_0, A_1, A_2, \ldots$ with each $A_{k+1} \T A_k'$ has a Turing-degree limit (e.g., $\emptyset^{(\omega)}$ when $A_0 = \emptyset$ and each step is the jump); classical ``named'' oracles such as $K = \emptyset'$ are particular finite-stage members rather than a unique terminal object.} The framing is descriptive: no named model is identified with a specific oracle.
 
-What is currently bundled as ``ML progress''---often under one headline number or product claim---then decomposes into two distinct events. \emph{Scaffolding} (also: within-layer activity) is inference-time behavior generated under one fixed deployment: prompting, reflection, reranking, verifier-guided correction, fixed tool-use loops, retrieval state, working memory, and related procedures already wired into the system. This is the substance behind product names like ``reasoning mode,'' ``deep research,'' and ``agent mode.'' \emph{Ascent} (also: successor-stage internalization)\footnote{This paper develops the unbounded oracle picture: fixed Turing oracles, strict Turing-degree increase, and the jump theorem as a canonical outside for each fixed layer. A companion paper (anonymized for review) gives the bounded analogue via the polynomial hierarchy for inference-time scaffolds with explicit resource budgets.} is the production of a stronger successor system by finetuning, distillation, retraining, RL post-training, or related processes that bake previously external guidance into the next deployment. Both are progress, but they carry different evidential force: training-time scaling, test-time scaling, and agentic benchmark gains from fixed tool-use loops should not be reported as the same kind of evidence.
+What is currently bundled as ``ML progress''---often under one headline number or product claim---then decomposes into two distinct events. \emph{Scaffolding} (also: within-layer activity) is inference-time behavior generated under one fixed deployment: prompting, reflection, reranking, verifier-guided correction, fixed tool-use loops, retrieval state, working memory, and related procedures already wired into the system. This is the substance behind product names like ``reasoning mode,'' ``deep research,'' and ``agent mode.'' \emph{Ascent} (also: successor-stage internalization)\footnote{This paper develops the unbounded oracle picture: fixed Turing oracles, strict Turing-degree increase, and the jump theorem as a canonical outside for each fixed layer. A companion paper (anonymized for review) gives the bounded, resource-sensitive analogue via the polynomial hierarchy for inference-time scaffolds with explicit verification depth and support budgets. The two analyses serve different roles: the unbounded model isolates the attribution boundary between fixed deployed resources and successor-stage ascent, while the bounded model refines finite scaffolding behavior inside that boundary.} is the production of a stronger successor system by finetuning, distillation, retraining, RL post-training, or related processes that bake previously external guidance into the next deployment. Both are progress, but they carry different evidential force: training-time scaling, test-time scaling, and agentic benchmark gains from fixed tool-use loops should not be reported as the same kind of evidence.
 
 The two axes also have different historical resonance. Scaffolding continues the conventional computing progression that has run since Turing's 1936 analysis of computability: procedures running on a fixed substrate, with engineering above the substrate. Ascent is newer in engineering practice. It mechanizes movement up the ladder of relative computability, the framework Turing opened in his 1939 ordinal-logics paper. That framework stayed largely inside recursion theory for a structural reason: just as Turing's 1936 framework needed a universal computing substrate, the 1939 framework needs a universal \emph{answering} substrate, one system queryable across domains. Databases, expert systems, search engines, and classifiers never had that form. LLMs, with their ask-anything interaction pattern, are the first engineered class to approximate it. The chatbot lineage therefore has a second significance: what looked like a product category also supplies the answering-machine role that relative computability needed in order to become operational. Once both lineages are operational together, they compound: each ascent strictly enlarges the layer scaffolding can then exercise, while scaffolding reveals capabilities later ascent can internalize. This compounding is a structural feature of the current phase of computing, not of earlier phases that lacked a universal answering substrate. It also reverses a familiar reading: where the 1936 undecidability result has typically entered AI discourse as a ceiling on what any single machine can decide, the 1939 relativized form used here gives the same theorem a complementary role---the iterated structure that turns per-machine ceilings into a non-trivial trajectory across degrees. \emph{The same theorem, used in two different roles.} The point is made explicit in \S\ref{sec:formal} (``The jump as boundary, not limit'').
 
@@ -442,7 +442,7 @@ model $\backslash$ scaffold & \texttt{bare\_call} & \texttt{react\_v1} & \texttt
 \label{tab:playground-cells}
 \end{table}
 
-The four global attribution shares with bootstrap 95\% confidence intervals are: ascent $32.2\%$ [$26.0\%$, $39.0\%$]; scaffold $29.5\%$ [$23.6\%$, $36.6\%$]; compound $17.3\%$ [$14.4\%$, $23.5\%$]; noise $21.0\%$ [$14.5\%$, $19.7\%$]. Both axes are materially present, the compounding residual is non-trivial, and the noise floor is small enough that the structural decomposition is not swallowed by seed variation. Per-category shares are reported in Table~\ref{tab:playground-categories}.
+The four global attribution shares with bootstrap 95\% confidence intervals are: ascent $32.2\%$ [$26.0\%$, $39.0\%$]; scaffold $29.5\%$ [$23.6\%$, $36.6\%$]; compound $17.3\%$ [$14.4\%$, $23.5\%$]; noise $21.0\%$ [$14.5\%$, $27.1\%$]. Both axes are materially present, the compounding residual is non-trivial, and the noise floor is small enough that the structural decomposition is not swallowed by seed variation. Per-category shares are reported in Table~\ref{tab:playground-categories}.
 
 \begin{table}[ht]
 \centering
@@ -462,7 +462,7 @@ category & $n$ & grand mean & ascent & scaffold & compound \\
 \label{tab:playground-categories}
 \end{table}
 
-The top three (model, scaffold) cells by interaction magnitude are: amplification at \texttt{mock\_v4\_2025\_sep}~$\times$~\texttt{agent\_v2} ($\gamma = +0.184$, the strongest cell, where a frontier model and a verifier-loop harness compound); amplification at \texttt{mock\_v1\_2024\_jan}~$\times$~\texttt{bare\_call} ($\gamma = +0.093$, matched-generation alignment at the bottom of the staircase); and substitution at \texttt{mock\_v2\_2024\_jun}~$\times$~\texttt{agent\_v2} ($\gamma = -0.090$, where an advanced harness's lift is partially absorbed by an under-floor model). Mostly-positive $\gamma$ along matched-generation cells is the empirical pattern Proposition~\ref{prop:compounding} predicts; isolated negative cells flag specific (model, scaffold) pairs where the harness is engineering ahead of the model rather than amplifying it.
+The top three (model, scaffold) cells by interaction magnitude are: amplification at \texttt{mock\_v4\_2025\_sep}~$\times$~\texttt{agent\_v2} ($\gamma = +0.184$, the strongest cell, where a frontier model and a verifier-loop harness compound); amplification at \texttt{mock\_v1\_2024\_jan}~$\times$~\texttt{bare\_call} ($\gamma = +0.093$, matched-generation alignment at the bottom of the staircase); and substitution at \texttt{mock\_v2\_2024\_jun}~$\times$~\texttt{agent\_v2} ($\gamma = -0.090$, where an advanced harness's lift is partially absorbed by an underpowered model). Mostly-positive $\gamma$ along matched-generation cells is the empirical pattern Proposition~\ref{prop:compounding} predicts; isolated negative cells flag specific (model, scaffold) pairs where the harness is engineering ahead of the model rather than amplifying it.
 
 Three of the four mock models are tagged closed-weight to exercise the vendor-opacity caveat block, which fires correctly in the report. The shares above should not be read as quantitative claims about any real ML system: the decomposition's value on real data depends entirely on the practitioner's ability to run a non-degenerate (model $\times$ scaffold) ablation matrix, and the synthetic numbers exist only to make the output schema legible.
 
@@ -491,89 +491,5 @@ R1 & 79.8 & n/r \\
 \emph{What they do not.} The interaction term $\gamma_{ij}$ requires at least a fully populated 2$\times$2 sub-matrix; the published cells form an L-shape (the cons@64 column is reported only for R1-Zero, not for V3 or R1), so no $\gamma$ can be estimated from the cells in Table~\ref{tab:realdata-cells} alone. The full four-share decomposition---ascent, scaffold, compound, noise---additionally requires balanced per-instance scores so that the seed-noise residual can be estimated by bootstrap, and the public release publishes aggregate pass@1 and cons@64 numbers rather than the per-AIME-instance breakdown. Both apparatus checks are silent here for absence of the relevant cells, not for any failure of the apparatus itself.
 
 \emph{Reporting-gap framing.} What the public data does not allow is the full four-share decomposition of any (model~$\times$~scaffold~$\times$~benchmark) ablation matrix on a current frontier system. The cells absent from Table~\ref{tab:realdata-cells} are therefore a finding, not merely an absence: public reports do not yet provide the axis-controlled matrix needed to attribute gains. A reader can verify the framework's apparatus on the cells that are reported (above), but cannot replicate the four-share decomposition end-to-end on any current public release. This is not a limitation of the framework; it is the empirical condition the reporting standard is designed to change.
-
-\section*{NeurIPS Paper Checklist}
-
-\begin{enumerate}
-\item \textbf{Claims}\\
-Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?\\
-Answer: \textbf{[Yes]}\\
-Justification: The abstract opens with an explicit position statement and the bold ``Central position'' box on page~1 (\S\ref{sec:position}) summarises the position. The formal backbone (\S\ref{sec:formal}: Lemma~\ref{thm:degree-bounded}, Propositions~\ref{prop:internalization-ascent}--\ref{prop:compounding}) and the three named opposing views (\S\ref{sec:counter}) are exactly the contributions claimed.
-
-\item \textbf{Limitations}\\
-Question: Does the paper discuss the limitations of the work performed by the authors?\\
-Answer: \textbf{[Yes]}\\
-Justification: \S\ref{sec:counter} (``Counterarguments'') engages three opposing views as ``axis collapses'' rather than strawmen. \S\ref{sec:position} states the architectural feature (fixed-oracle deployment) on which the framework relies and explicitly places continuous-learning scenarios outside its scope; the footnote in \S\ref{sec:formal} parks the relativized-limit edge case without smuggling it into the main two-way distinction.
-
-\item \textbf{Theory assumptions and proofs}\\
-Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?\\
-Answer: \textbf{[Yes]}\\
-Justification: \S\ref{sec:formal} states each definition immediately above the result that uses it, and gives complete proofs for Lemma~\ref{thm:degree-bounded} and Propositions~\ref{prop:internalization-ascent} and~\ref{prop:compounding}. The two structurally simpler propositions (within-layer closure; finite internal iteration does not realize ascent) have one-sentence justifications inline. The single classical input---the relativized Turing jump theorem---is invoked by name with citation \citep{Soare2016}, not re-proved.
-
-\item \textbf{Experimental result reproducibility}\\
-Question: Does the paper fully disclose all the information needed to reproduce the main experimental results?\\
-Answer: \textbf{[N/A]}\\
-Justification: This is a position paper with no benchmark experiments, real datasets, model artifacts, or released code; the empirical illustrations in Figure~\ref{fig:two-cases} report numbers verbatim from \citet{DeepSeek2025R1}, \citet{Trinh2024AlphaGeometry}, and \citet{Chervonyi2025AlphaGeometry2} and are reproduced by reading those sources. Appendix~\ref{app:tool} includes a fully specified illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
-
-\item \textbf{Open access to data and code}\\
-Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?\\
-Answer: \textbf{[N/A]}\\
-Justification: No benchmark experiments, real datasets, model artifacts, or released code are introduced. Appendix~\ref{app:tool} includes a fully specified illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
-
-\item \textbf{Experimental setting/details}\\
-Question: Does the paper specify all the training and test details necessary to understand the results?\\
-Answer: \textbf{[N/A]}\\
-Justification: No benchmark experiments are conducted, so there are no training or test details to report. Appendix~\ref{app:tool} specifies an illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim or theoretical result depends on those synthetic numbers.
-
-\item \textbf{Experiment statistical significance}\\
-Question: Does the paper report error bars suitably and correctly?\\
-Answer: \textbf{[N/A]}\\
-Justification: No benchmark experiments are conducted, so there are no statistical significance results to report. Appendix~\ref{app:tool} includes a synthetic mock reference run solely to demonstrate the output schema; no empirical claim depends on those numbers.
-
-\item \textbf{Experiments compute resources}\\
-Question: For each experiment, does the paper provide sufficient information on the computer resources?\\
-Answer: \textbf{[N/A]}\\
-Justification: No benchmark experiments are conducted, so there are no compute resources to report. Appendix~\ref{app:tool} specifies an illustrative reporting prototype and a synthetic mock reference run solely to demonstrate the output schema; no empirical claim depends on those numbers.
-
-\item \textbf{Code of ethics}\\
-Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?\\
-Answer: \textbf{[Yes]}\\
-Justification: The authors have reviewed the NeurIPS Code of Ethics. The paper introduces no datasets, models, or experiments and concerns the structural attribution of progress, which involves no human subjects or sensitive data.
-
-\item \textbf{Broader impacts}\\
-Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?\\
-Answer: \textbf{[Yes]}\\
-Justification: The paper's positive impact is its operational use as an attribution lens for capability evaluation, benchmark reporting, and frontier safety reasoning, articulated throughout (abstract, \S\ref{sec:position}, \S\ref{sec:counter}, \S\ref{sec:conclusion}). Because the paper introduces no models or datasets, there is no direct path to negative deployment harm; the residual risk is mis-citation as an authority on what AI ``can'' or ``cannot'' do, which the framing in \S\ref{sec:formal} (``the jump as boundary, not limit'') is designed to forestall.
-
-\item \textbf{Safeguards}\\
-Question: Does the paper describe safeguards for responsible release of data or models with high risk for misuse?\\
-Answer: \textbf{[N/A]}\\
-Justification: No models or data are released.
-
-\item \textbf{Licenses for existing assets}\\
-Question: Are the creators or original owners of assets properly credited and are licenses respected?\\
-Answer: \textbf{[N/A]}\\
-Justification: No code, data, or model assets from third parties are used. Published case-study numbers are cited via the bibliography.
-
-\item \textbf{New assets}\\
-Question: Are new assets introduced in the paper well documented?\\
-Answer: \textbf{[N/A]}\\
-Justification: No dataset, model, or benchmark asset is introduced. Appendix~\ref{app:tool} specifies a lightweight reporting prototype and synthetic illustrative example only for reconstructibility of the reporting standard; they are not required to reproduce the theoretical claims.
-
-\item \textbf{Crowdsourcing and research with human subjects}\\
-Question: For crowdsourcing experiments and research with human subjects, does the paper include full instructions, screenshots, and compensation details?\\
-Answer: \textbf{[N/A]}\\
-Justification: No crowdsourcing or human-subjects research.
-
-\item \textbf{Institutional Review Board (IRB) approvals or equivalent}\\
-Question: Does the paper describe potential risks incurred by study participants and IRB approvals?\\
-Answer: \textbf{[N/A]}\\
-Justification: No human-subjects research.
-
-\item \textbf{Declaration of LLM usage}\\
-Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?\\
-Answer: \textbf{[N/A]}\\
-Justification: LLMs were used only for writing assistance, editing, and structural refinement of prose. The core methodology---applying classical computability theory (Turing degrees, principal ideals, the relativized jump theorem) to organise ML progress---is conceptual and not LLM-generated; no LLM is part of the framework, the propositions, or their proofs.
-\end{enumerate}
 
 \end{document}
