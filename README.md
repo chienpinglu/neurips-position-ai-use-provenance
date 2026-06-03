@@ -56,8 +56,10 @@ It already contains the substantive formal core later used in position-paper for
   guidance forces ascent to a strictly stronger relative level.
 
 The later NeurIPS submission changes the presentation, framing, title, examples,
-and position-track argument, but the pre-AI checkpoint already contains the core
-technical apparatus and proof structure.
+and position-track argument. This is not offered as evidence that the older
+manuscripts were already the submitted position paper under another title.
+Rather, the older checkpoints show that the core technical apparatus and proof
+structure existed before the position-track rewrite.
 
 ## Supporting Manuscript Provenance
 
@@ -68,6 +70,25 @@ The filtered history also preserves earlier and parallel manuscript snapshots:
 | `72d905b2112164d823a1f00bca594610ec2dfb92` | `436b622e7b8a8acb5d493f65b9e23354d9c870f6` | 2026-03-30 | [`arxiv2/what_is_intelligence.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/72d905b2112164d823a1f00bca594610ec2dfb92/arxiv2/what_is_intelligence.tex), titled **What Is Intelligence? A Limiting-Process Interpretation of Turing's Relative Uncomputability** |
 | `aa80234ade07d7b8334d79950a8defc83b4bd7e4` | `42afa4d41bc81b69d380b3f50751934427266f2e` | 2026-04-10 | [`arxiv/what_is_intelligence.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/aa80234ade07d7b8334d79950a8defc83b4bd7e4/arxiv/what_is_intelligence.tex), titled **The Computational Boundary of Inference: Capability Internalization, Training, and the Turing Jump** |
 | `bd2a2c72db4fc790a2f339ed8afad2d5b16510ed` | `29b034569fafdcace58d813e651cfd0c36358983` | 2026-04-22 | NeurIPS position paper reframed around the two axes of ML progress |
+
+The theme changes across these snapshots are material and intentional:
+
+- The March `arxiv2` line asks the broad question **What Is Intelligence?** and
+  develops a limiting-process interpretation of relative uncomputability. It
+  already introduces the idea of a "step above" an oracle and
+  "step-mechanization" across stronger layers.
+- The April computational-boundary / iteration-not-ascent line becomes much
+  narrower and more theorem-driven. Its emphasis is the negative separation:
+  finite internal iteration and self-modification remain inside
+  `C(A) = {B : B <=_T A}`, while stabilized revision is governed by `A'` and
+  successor-stage internalization is the route to genuine ascent.
+- The final NeurIPS position-paper line is different again. It is not simply
+  anti-iteration or anti-scaffolding. It reframes the prior formal material into
+  a balanced two-axis account: scaffolding explores the reach of a fixed
+  deployment, ascent produces a stronger successor that internalizes previously
+  external support, and the two axes compound. This later reframe is visible in
+  the post-checkpoint human revision history and is the actual submitted
+  position-paper theme.
 
 The April 2026 arXiv preprint corresponding to the computational-boundary line is
 publicly available at:
