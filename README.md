@@ -20,14 +20,14 @@ maps the original commit hashes to the filtered hashes used in this repository.
 | Role | Filtered commit | Original commit | Date | Evidence |
 | --- | --- | --- | --- | --- |
 | Pre-AI substantive checkpoint | `d00a8791fe1558a568d571d824215afe4f80b8db` | `8c0edb31f88b97da1dd0282aec1ddca86a904de2` | 2026-04-13 09:01 +0800 | [`main.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/d00a8791fe1558a568d571d824215afe4f80b8db/main.tex), [`main.pdf`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/d00a8791fe1558a568d571d824215afe4f80b8db/main.pdf) |
-| Candidate post-AI checkpoint | `f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3` | `8d065acbaf0b6854a092e86fcc1f3a7894947606` | 2026-04-16 10:33 +0800 | [`main.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3/neurips2026_position/submission/main.tex), [`main.pdf`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3/neurips2026_position/submission/main.pdf) |
+| Post-AI checkpoint | `f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3` | `8d065acbaf0b6854a092e86fcc1f3a7894947606` | 2026-04-16 10:33 +0800 | [`main.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3/neurips2026_position/submission/main.tex), [`main.pdf`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3/neurips2026_position/submission/main.pdf) |
 | Final submitted source/PDF | `53ac54e0efce1f0e52348a95eb4ca66c3d9a106d` | `9096f3845eb5b3434c8e446a6cb5492c9cb0d26e` | 2026-05-05 09:03 +0800 | [`main.tex`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/53ac54e0efce1f0e52348a95eb4ca66c3d9a106d/neurips2026_position/submission/main.tex), [`main.pdf`](https://github.com/chienpinglu/neurips-position-ai-use-provenance/blob/53ac54e0efce1f0e52348a95eb4ca66c3d9a106d/neurips2026_position/submission/main.pdf) |
 
 ## Compare Links
 
-- Pre-AI to candidate post-AI:
+- Pre-AI to post-AI:
   https://github.com/chienpinglu/neurips-position-ai-use-provenance/compare/d00a8791fe1558a568d571d824215afe4f80b8db...f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3
-- Candidate post-AI to final submitted version:
+- Post-AI to final submitted version:
   https://github.com/chienpinglu/neurips-position-ai-use-provenance/compare/f5a9e3a60cb40659dfd3824ef08923afa8eaeeb3...53ac54e0efce1f0e52348a95eb4ca66c3d9a106d
 - Pre-AI to final submitted version:
   https://github.com/chienpinglu/neurips-position-ai-use-provenance/compare/d00a8791fe1558a568d571d824215afe4f80b8db...53ac54e0efce1f0e52348a95eb4ca66c3d9a106d
@@ -96,7 +96,7 @@ publicly available at:
 - https://arxiv.org/abs/2605.27381
 - https://arxiv.org/pdf/2605.27381
 
-## Human Verification After The Candidate Post-AI Checkpoint
+## Human Verification After The Post-AI Checkpoint
 
 After `f5a9e3a`, the repository records extensive subsequent manuscript revision
 before final submission. These later commits include the two-axis framing, the
